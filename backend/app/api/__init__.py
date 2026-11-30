@@ -293,12 +293,14 @@ async def api_cases_create(
     session: AsyncSession = Depends(get_session),
 ) -> CreateCaseResponse:
     """Insert a new case row and return its UUID."""
-    client_ip = _client_ip(request)
-    if not check_rate_limit(client_ip, limit=30, window_seconds=3600):
+    # Separate bucket per endpoint: sharing one per IP made each case's
+    # create call eat into the 20-run quota, halving it to 10 cases/hour.
+    key = f"case-create:{_client_ip(request)}"
+    if not check_rate_limit(key, limit=30, window_seconds=3600):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Rate limit exceeded — 30 case creations per hour per IP",
-            headers={"Retry-After": str(retry_after_seconds(client_ip))},
+            headers={"Retry-After": str(retry_after_seconds(key))},
         )
     case = Case(
         id=str(uuid.uuid4()),
@@ -327,12 +329,12 @@ async def api_cases_run(
     Returns immediately; subscribe to ``GET /api/cases/{id}/events`` for
     real-time SSE progress.
     """
-    client_ip = _client_ip(request)
-    if not check_rate_limit(client_ip, limit=20, window_seconds=3600):
+    key = f"pipeline-run:{_client_ip(request)}"
+    if not check_rate_limit(key, limit=20, window_seconds=3600):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Rate limit exceeded — 20 pipeline runs per hour per IP",
-            headers={"Retry-After": str(retry_after_seconds(client_ip))},
+            headers={"Retry-After": str(retry_after_seconds(key))},
         )
     result = await session.execute(select(Case).where(Case.id == case_id))
     case = result.scalar_one_or_none()
