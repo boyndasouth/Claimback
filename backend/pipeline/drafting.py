@@ -108,6 +108,7 @@ async def _persist_draft(
     case_id: str,
     draft: AppealDraft,
     grounding_report: GroundingReport | None,
+    case_facts: dict[str, str] | None = None,
 ) -> None:
     """Insert or update the Draft row for ``(case_id, draft.version)``.
 
@@ -117,7 +118,9 @@ async def _persist_draft(
     the one with a null report. Now the second call updates the first row.
 
     The JSONB also carries the draft's citations (with source text), which the
-    draft API reads from ``grounding_report["citations"]`` for citation hovers.
+    draft API reads from ``grounding_report["citations"]`` for citation hovers,
+    and the case record the checker used (``case_facts``), so re-verifying a
+    user-edited draft checks it against the same facts.
     """
     from sqlalchemy import select
 
@@ -132,6 +135,8 @@ async def _persist_draft(
     report["citations"] = {
         key: src.model_dump(mode="json") for key, src in draft.citations.items()
     }
+    if case_facts:
+        report["case_facts"] = case_facts
 
     async with AsyncSessionFactory() as session:
         row = (
@@ -216,16 +221,20 @@ async def run_drafting_stage(
         checklist = eb_result.output
 
     # ── Step 2: Writer ⇄ Guardian loop ────────────────────────────────────────
-    writer_input: WriterInput | WriterRetryInput = WriterInput(
+    base_input = WriterInput(
         checklist=checklist,
         claim=claim,
         clauses=clauses,
         issues=issues,
         plan=appeal_plan,
     )
+    writer_input: WriterInput | WriterRetryInput = base_input
     draft: AppealDraft | None = None
     grounding_report: GroundingReport | None = None
     rewrite_count = 0
+    from agents.appeal_writer import case_facts
+
+    facts = case_facts(base_input)
 
     for n in range(MAX_REWRITES + 1):
         # Signal: Writer pass starting
@@ -242,22 +251,14 @@ async def run_drafting_stage(
             draft = aw_result.output
 
         # Persist this draft version
-        await _persist_draft(ctx.case_id, draft, grounding_report=None)
+        await _persist_draft(ctx.case_id, draft, grounding_report=None, case_facts=facts)
 
         # Signal: Guardian check starting
         await on_status(CaseStatus.VERIFYING, {"iteration": n})
 
         # Guardian (Agent 11)
         all_sources: list[SourceRef] = list(draft.citations.values())
-        from agents.appeal_writer import case_facts
-
-        checker_input = CheckerInput(
-            draft=draft,
-            sources=all_sources,
-            case_facts=case_facts(
-                writer_input if isinstance(writer_input, WriterInput) else writer_input.base
-            ),
-        )
+        checker_input = CheckerInput(draft=draft, sources=all_sources, case_facts=facts)
         _gc_hash = hash_input(checker_input)
         _cached_gc = await get_cached_result(ctx.case_id, "groundedness_checker", _gc_hash)
         if _cached_gc:
@@ -270,7 +271,7 @@ async def run_drafting_stage(
             grounding_report = gc_result.output
 
         # Update draft in DB with grounding report
-        await _persist_draft(ctx.case_id, draft, grounding_report)
+        await _persist_draft(ctx.case_id, draft, grounding_report, case_facts=facts)
 
         if grounding_report.passed:
             break

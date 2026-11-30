@@ -293,12 +293,14 @@ async def api_cases_create(
     session: AsyncSession = Depends(get_session),
 ) -> CreateCaseResponse:
     """Insert a new case row and return its UUID."""
-    client_ip = _client_ip(request)
-    if not check_rate_limit(client_ip, limit=30, window_seconds=3600):
+    # Separate bucket per endpoint: sharing one per IP made each case's
+    # create call eat into the 20-run quota, halving it to 10 cases/hour.
+    key = f"case-create:{_client_ip(request)}"
+    if not check_rate_limit(key, limit=30, window_seconds=3600):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Rate limit exceeded — 30 case creations per hour per IP",
-            headers={"Retry-After": str(retry_after_seconds(client_ip))},
+            headers={"Retry-After": str(retry_after_seconds(key))},
         )
     case = Case(
         id=str(uuid.uuid4()),
@@ -327,12 +329,12 @@ async def api_cases_run(
     Returns immediately; subscribe to ``GET /api/cases/{id}/events`` for
     real-time SSE progress.
     """
-    client_ip = _client_ip(request)
-    if not check_rate_limit(client_ip, limit=20, window_seconds=3600):
+    key = f"pipeline-run:{_client_ip(request)}"
+    if not check_rate_limit(key, limit=20, window_seconds=3600):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Rate limit exceeded — 20 pipeline runs per hour per IP",
-            headers={"Retry-After": str(retry_after_seconds(client_ip))},
+            headers={"Retry-After": str(retry_after_seconds(key))},
         )
     result = await session.execute(select(Case).where(Case.id == case_id))
     case = result.scalar_one_or_none()
@@ -529,8 +531,10 @@ async def api_cases_patch_draft(
     existing_draft = draft_result.scalar_one_or_none()
     new_version = (existing_draft.version + 1) if existing_draft else 1
     inherited_citations: dict[str, Any] = {}
+    inherited_facts: dict[str, str] = {}
     if existing_draft and isinstance(existing_draft.grounding_report, dict):
         inherited_citations = existing_draft.grounding_report.get("citations") or {}
+        inherited_facts = existing_draft.grounding_report.get("case_facts") or {}
 
     # Persist user-edited draft; citations carry over so hovers and the
     # re-check still have the original sources.
@@ -544,6 +548,7 @@ async def api_cases_patch_draft(
             "flagged_spans": [],
             "pending": True,
             "citations": inherited_citations,
+            "case_facts": inherited_facts,
         },
     )
     session.add(new_draft)
@@ -556,6 +561,7 @@ async def api_cases_patch_draft(
         draft_id=new_draft.id,
         body_markdown=body.body_markdown,
         citations_json=inherited_citations,
+        case_facts=inherited_facts,
     )
 
     # Reload draft to get persisted grounding_report
@@ -568,11 +574,14 @@ async def _reverify_draft(
     draft_id: str,
     body_markdown: str,
     citations_json: dict[str, Any] | None = None,
+    case_facts: dict[str, str] | None = None,
 ) -> None:
     """Synchronously re-run the Groundedness Checker and persist the result.
 
-    The edited draft is checked against the citations inherited from the
-    previous version; checking against no sources would flag every sentence.
+    The edited draft is checked against the citations and case record
+    inherited from the previous version; without them the checker flags
+    every policy sentence as uncited and every deadline or claim fact as
+    unsupported. Drafts saved before ``case_facts`` was stored get none.
     """
     from sqlalchemy import update
 
@@ -598,7 +607,9 @@ async def _reverify_draft(
         citations=citations,
         version=0,
     )
-    checker_input = CheckerInput(draft=draft_obj, sources=list(citations.values()))
+    checker_input = CheckerInput(
+        draft=draft_obj, sources=list(citations.values()), case_facts=case_facts or {}
+    )
     try:
         result = await checker.run(checker_input, ctx)
         gr = result.output
@@ -613,6 +624,7 @@ async def _reverify_draft(
                         "citations": {
                             k: v.model_dump(mode="json") for k, v in citations.items()
                         },
+                        "case_facts": case_facts or {},
                     }
                 )
             )

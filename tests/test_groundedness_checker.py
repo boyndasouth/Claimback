@@ -246,8 +246,8 @@ class TestFaithfulQuote:
 
         for span in (
             "BluePeak Health will issue a decision within 30 days for post‑service claims [S1].",
-            "The Plan uses nationally recognized clinical guidelines (InterQual, MCG Health) "
-            "in evaluating medical necessity [S4].",
+            ("The Plan uses nationally recognized clinical guidelines (InterQual, MCG Health) "
+             "in evaluating medical necessity [S4]."),
         ):
             assert _is_faithful_quote(span, _quote_sources()), span
 
@@ -285,6 +285,69 @@ class TestFaithfulQuote:
         mock_client.generate = AsyncMock(return_value=(json.dumps({"flagged_spans": [
             {"span": quote, "supported": False, "reason": "does not exclusively apply"},
             {"span": bad, "supported": False, "reason": "not in inputs"},
+        ]}), 10, 5))
+        with patch("agents.groundedness_checker.get_client", return_value=mock_client):
+            out = asyncio.run(GroundednessChecker().run(inp, _make_ctx())).output
+
+        assert [s.span for s in out.flagged_spans] == [bad]
+
+
+_FACTS = {
+    "denial_date": "2026-02-14",
+    "internal_appeal_deadline": "2027-04-01",
+    "external_review_available": "True",
+    "external_review_deadline": "2027-05-16",
+    "expedited_review_eligible": "False",
+}
+
+
+class TestRecordDateSentence:
+    def test_deadline_sentences_matching_record_are_excused(self) -> None:
+        from agents.groundedness_checker import _is_record_date_sentence
+
+        for span in (
+            "I understand I have the right to request an external independent review by 2027‑05‑16.",
+            ("Please note that this appeal is being submitted before the internal‑appeal "
+             "deadline of **April 1, 2027**."),
+            ("The internal appeal deadline is April 1 2027, and an external review may be "
+             "requested by 16 May 2027."),
+            "I must submit this written appeal by April 1st, 2027 [S1].",
+        ):
+            assert _is_record_date_sentence(span, _FACTS), span
+
+    def test_wrong_date_or_extra_claims_are_not_excused(self) -> None:
+        from agents.groundedness_checker import _is_record_date_sentence
+
+        for span in (
+            "I may request an external review by May 30, 2027.",            # wrong date
+            "I am submitting this appeal within sixty days, before April 1, 2027.",
+            "The appeal must be filed within 90 days, by April 1, 2027 [S1].",
+            "I am requesting an expedited review before April 1, 2027.",     # ineligible
+            "Prior authorization was obtained before April 1, 2027.",
+            "The plan always pays in full.",                                  # no date
+        ):
+            assert not _is_record_date_sentence(span, _FACTS), span
+
+    def test_external_review_needs_availability(self) -> None:
+        from agents.groundedness_checker import _is_record_date_sentence
+
+        facts = {**_FACTS, "external_review_available": "False"}
+        assert not _is_record_date_sentence(
+            "I may request an external review by May 16, 2027.", facts)
+
+    def test_checker_drops_record_date_flag(self) -> None:
+        import asyncio
+
+        from agents.groundedness_checker import GroundednessChecker
+
+        ok = "My internal appeal deadline is April 1, 2027."
+        bad = "My internal appeal deadline is April 15, 2027."
+        inp = _make_checker_input()
+        inp.case_facts = _FACTS
+        mock_client = MagicMock()
+        mock_client.generate = AsyncMock(return_value=(json.dumps({"flagged_spans": [
+            {"span": ok, "supported": False, "reason": "2027-04-01, not April 1 2027"},
+            {"span": bad, "supported": False, "reason": "record says 2027-04-01"},
         ]}), 10, 5))
         with patch("agents.groundedness_checker.get_client", return_value=mock_client):
             out = asyncio.run(GroundednessChecker().run(inp, _make_ctx())).output

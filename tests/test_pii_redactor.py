@@ -220,3 +220,49 @@ class TestPiiRedactor:
             await agent.run(_PII_CLAIM, ctx)
 
         assert captured_case_ids == ["case-002"]
+
+
+class TestNerMapCleaning:
+    _TEXT = "This service is specifically excluded from coverage under the member's benefit plan."
+
+    def test_whole_field_token_is_dropped(self):
+        """The model tokenising the entire denial reason must not wipe it."""
+        from agents.pii_redactor import _clean_ner_map
+
+        assert _clean_ner_map({self._TEXT: "[DENIAL_REASON_TEXT_1]"}, self._TEXT) == {}
+        # Even under a PII type, a span covering most of the field is not PII.
+        assert _clean_ner_map({self._TEXT: "[PERSON_1]"}, self._TEXT) == {}
+
+    def test_real_pii_spans_kept(self):
+        from agents.pii_redactor import _clean_ner_map
+
+        text = "Patient Jane Doe at 12 Elm Street, member ID ABC123456, was denied."
+        out = _clean_ner_map({
+            "Jane Doe": "[PERSON_1]",
+            "12 Elm Street": "[ADDRESS_1]",
+            "ABC123456": "[INSURANCE_ID_1]",
+            "BlueCross": "[PAYER_1]",          # not a PII type
+            "$350.00": "[AMOUNT_1]",           # money, never PII
+        }, text)
+        assert out == {
+            "Jane Doe": "[PERSON_1]",
+            "12 Elm Street": "[ADDRESS_1]",
+            "ABC123456": "[INSURANCE_ID_1]",
+        }
+
+    async def test_redactor_keeps_denial_reason_when_model_tokenises_it(self):
+        from agents.pii_redactor import PiiRedactor
+
+        claim = _PII_CLAIM.model_copy(update={"denial_reason_text": self._TEXT})
+
+        async def _mock_generate(model_tier, prompt, **kw):
+            return json.dumps({self._TEXT: "[DENIAL_REASON_TEXT_1]"}), 5, 5
+
+        with (
+            patch("agents.pii_redactor.get_client") as mock_get,
+            patch("agents.pii_redactor._upsert_pii_vault", new_callable=AsyncMock),
+        ):
+            mock_get.return_value = MagicMock(generate=_mock_generate)
+            result = await PiiRedactor().run(claim, _make_ctx())
+
+        assert result.output.denial_reason_text == self._TEXT

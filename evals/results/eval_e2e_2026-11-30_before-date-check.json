@@ -1,0 +1,1408 @@
+{
+  "timestamp": "2026-11-30T07:07:10.851495Z",
+  "n_cases": 20,
+  "n_completed": 20,
+  "metrics": {
+    "p95_latency_s": 96.6,
+    "median_latency_s": 74.5,
+    "max_latency_s": 98.6,
+    "mean_cost_usd": 0.003708,
+    "mean_tokens_in": 17353,
+    "mean_tokens_out": 6575
+  },
+  "targets": {
+    "p95_latency_s": 120.0
+  },
+  "passed": {
+    "p95_latency_s": true
+  },
+  "statuses": {
+    "needs_human_review": 16,
+    "awaiting_approval": 4
+  },
+  "cost_note": "flat per-token rate from services/tracing.py, not per-model pricing",
+  "case_results": [
+    {
+      "fixture_case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "category": "not_covered_benefit",
+      "case_id": "705df2ec-a6a1-4296-8040-6fd8b21bdbae",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 96.5,
+      "tokens_in": 19186,
+      "tokens_out": 7905,
+      "cost_usd": 0.004289,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 589,
+          "tokens_out": 40,
+          "cost_usd": 7.1e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 739,
+          "tokens_out": 157,
+          "cost_usd": 0.000121
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 6798,
+          "tokens_out": 1106,
+          "cost_usd": 0.001011
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1600,
+          "tokens_out": 240,
+          "cost_usd": 0.000232
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8248,
+          "tokens_out": 6083,
+          "cost_usd": 0.002649
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1212,
+          "tokens_out": 279,
+          "cost_usd": 0.000205
+        }
+      }
+    },
+    {
+      "fixture_case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "category": "out_of_network",
+      "case_id": "5ccea4e2-0c4a-4d2d-ae49-a567593d38cb",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 74.5,
+      "tokens_in": 16065,
+      "tokens_out": 6992,
+      "cost_usd": 0.003703,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 581,
+          "tokens_out": 40,
+          "cost_usd": 7e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 731,
+          "tokens_out": 144,
+          "cost_usd": 0.000116
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 5664,
+          "tokens_out": 455,
+          "cost_usd": 0.0007019999999999999
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1193,
+          "tokens_out": 281,
+          "cost_usd": 0.000204
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1194,
+          "tokens_out": 272,
+          "cost_usd": 0.000201
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 6702,
+          "tokens_out": 5800,
+          "cost_usd": 0.00241
+        }
+      }
+    },
+    {
+      "fixture_case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "category": "not_covered_benefit",
+      "case_id": "90a1e13e-9265-41a6-96fe-516926dfb324",
+      "status": "awaiting_approval",
+      "timed_out": false,
+      "latency_s": 74.5,
+      "tokens_in": 16389,
+      "tokens_out": 6438,
+      "cost_usd": 0.003568,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "followup_tracker": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 569,
+          "tokens_out": 42,
+          "cost_usd": 6.9e-05
+        },
+        "success_scorer": {
+          "calls": 1,
+          "tokens_in": 301,
+          "tokens_out": 130,
+          "cost_usd": 6.9e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 4934,
+          "tokens_out": 478,
+          "cost_usd": 0.0006360000000000001
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 719,
+          "tokens_out": 136,
+          "cost_usd": 0.000113
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1195,
+          "tokens_out": 262,
+          "cost_usd": 0.000198
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1338,
+          "tokens_out": 285,
+          "cost_usd": 0.000219
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 7333,
+          "tokens_out": 5105,
+          "cost_usd": 0.002264
+        }
+      }
+    },
+    {
+      "fixture_case_id": "04c4f46a-e461-0160-134d-695aba388c8f",
+      "category": "medical_necessity",
+      "case_id": "14464072-a47f-4fe1-9f69-271a2602a814",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 78.5,
+      "tokens_in": 18813,
+      "tokens_out": 6571,
+      "cost_usd": 0.003853,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 600,
+          "tokens_out": 37,
+          "cost_usd": 7.1e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 743,
+          "tokens_out": 112,
+          "cost_usd": 0.000108
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 6493,
+          "tokens_out": 572,
+          "cost_usd": 0.000821
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1195,
+          "tokens_out": 282,
+          "cost_usd": 0.000204
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1603,
+          "tokens_out": 302,
+          "cost_usd": 0.000251
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8179,
+          "tokens_out": 5266,
+          "cost_usd": 0.002398
+        }
+      }
+    },
+    {
+      "fixture_case_id": "06969d48-18d4-2238-331d-e35c7af6cd41",
+      "category": "not_covered_benefit",
+      "case_id": "2a9a4097-8aa4-43b4-abf5-234158328af0",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 64.4,
+      "tokens_in": 17753,
+      "tokens_out": 5475,
+      "cost_usd": 0.003419,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 722,
+          "tokens_out": 2,
+          "cost_usd": 7.3e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 579,
+          "tokens_out": 37,
+          "cost_usd": 6.9e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 6410,
+          "tokens_out": 650,
+          "cost_usd": 0.000837
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1446,
+          "tokens_out": 238,
+          "cost_usd": 0.000216
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1197,
+          "tokens_out": 264,
+          "cost_usd": 0.000199
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 7399,
+          "tokens_out": 4284,
+          "cost_usd": 0.002025
+        }
+      }
+    },
+    {
+      "fixture_case_id": "07d2fd4d-ae61-716a-1fb6-21aeec4e8cbb",
+      "category": "administrative",
+      "case_id": "0747db6c-d2c7-4ee2-b493-1182894888a3",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 96.6,
+      "tokens_in": 18895,
+      "tokens_out": 8852,
+      "cost_usd": 0.004545,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 584,
+          "tokens_out": 41,
+          "cost_usd": 7.1e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 5864,
+          "tokens_out": 599,
+          "cost_usd": 0.000766
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 729,
+          "tokens_out": 110,
+          "cost_usd": 0.000106
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1184,
+          "tokens_out": 270,
+          "cost_usd": 0.000199
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1307,
+          "tokens_out": 305,
+          "cost_usd": 0.000222
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 9227,
+          "tokens_out": 7527,
+          "cost_usd": 0.003181
+        }
+      }
+    },
+    {
+      "fixture_case_id": "07e3c39a-a925-2745-d276-9c9665262474",
+      "category": "administrative",
+      "case_id": "5f703fe5-4d1b-4c3c-8830-f74c6035b47e",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 62.4,
+      "tokens_in": 20654,
+      "tokens_out": 5968,
+      "cost_usd": 0.003854,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 737,
+          "tokens_out": 2,
+          "cost_usd": 7.4e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 594,
+          "tokens_out": 31,
+          "cost_usd": 6.9e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 8270,
+          "tokens_out": 668,
+          "cost_usd": 0.001027
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1195,
+          "tokens_out": 276,
+          "cost_usd": 0.000202
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1591,
+          "tokens_out": 344,
+          "cost_usd": 0.000262
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8267,
+          "tokens_out": 4647,
+          "cost_usd": 0.0022199999999999998
+        }
+      }
+    },
+    {
+      "fixture_case_id": "084a6780-9136-f1f8-f310-46dc6202bee6",
+      "category": "administrative",
+      "case_id": "2e5ac5e2-ab78-4965-945b-51f44869c204",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 84.5,
+      "tokens_in": 19138,
+      "tokens_out": 7318,
+      "cost_usd": 0.004109,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 599,
+          "tokens_out": 35,
+          "cost_usd": 7e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 745,
+          "tokens_out": 83,
+          "cost_usd": 9.9e-05
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1499,
+          "tokens_out": 346,
+          "cost_usd": 0.000254
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 6831,
+          "tokens_out": 992,
+          "cost_usd": 0.000981
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1200,
+          "tokens_out": 281,
+          "cost_usd": 0.000204
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8264,
+          "tokens_out": 5581,
+          "cost_usd": 0.0025009999999999998
+        }
+      }
+    },
+    {
+      "fixture_case_id": "0c472187-fea3-5d37-980b-68530c7031eb",
+      "category": "coding_error",
+      "case_id": "9535911e-5eaa-47fc-8e1a-2b2d9e8b1400",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 98.6,
+      "tokens_in": 18275,
+      "tokens_out": 6547,
+      "cost_usd": 0.003792,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 714,
+          "tokens_out": 2,
+          "cost_usd": 7.2e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 571,
+          "tokens_out": 45,
+          "cost_usd": 7.1e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 6566,
+          "tokens_out": 767,
+          "cost_usd": 0.000887
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1199,
+          "tokens_out": 257,
+          "cost_usd": 0.000197
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1455,
+          "tokens_out": 305,
+          "cost_usd": 0.000237
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 7770,
+          "tokens_out": 5171,
+          "cost_usd": 0.002328
+        }
+      }
+    },
+    {
+      "fixture_case_id": "0cf697a5-7603-c36c-f139-4e3c0aee2557",
+      "category": "prior_authorization",
+      "case_id": "93f361de-0513-4a0c-aec0-92da138e1e6e",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 76.5,
+      "tokens_in": 15718,
+      "tokens_out": 7289,
+      "cost_usd": 0.003758,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 570,
+          "tokens_out": 40,
+          "cost_usd": 6.9e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 717,
+          "tokens_out": 118,
+          "cost_usd": 0.000107
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1154,
+          "tokens_out": 322,
+          "cost_usd": 0.000212
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1184,
+          "tokens_out": 260,
+          "cost_usd": 0.000196
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 5346,
+          "tokens_out": 704,
+          "cost_usd": 0.000746
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 6747,
+          "tokens_out": 5845,
+          "cost_usd": 0.002428
+        }
+      }
+    },
+    {
+      "fixture_case_id": "0f037337-b9f6-143b-b238-305621ec4754",
+      "category": "prior_authorization",
+      "case_id": "43902128-a2ab-491f-a9eb-c0e73c328365",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 66.4,
+      "tokens_in": 18327,
+      "tokens_out": 6638,
+      "cost_usd": 0.003826,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 733,
+          "tokens_out": 2,
+          "cost_usd": 7.4e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 590,
+          "tokens_out": 37,
+          "cost_usd": 7e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 7091,
+          "tokens_out": 580,
+          "cost_usd": 0.000883
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1361,
+          "tokens_out": 295,
+          "cost_usd": 0.000225
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1193,
+          "tokens_out": 274,
+          "cost_usd": 0.000202
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 7359,
+          "tokens_out": 5450,
+          "cost_usd": 0.002372
+        }
+      }
+    },
+    {
+      "fixture_case_id": "11df12d7-dd30-de89-22f2-35f2e11b868d",
+      "category": "out_of_network",
+      "case_id": "6263f460-69b0-4775-82e8-b87a6d40d759",
+      "status": "awaiting_approval",
+      "timed_out": false,
+      "latency_s": 58.4,
+      "tokens_in": 13050,
+      "tokens_out": 6064,
+      "cost_usd": 0.003125,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "followup_tracker": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 720,
+          "tokens_out": 2,
+          "cost_usd": 7.3e-05
+        },
+        "groundedness_checker": {
+          "calls": 2,
+          "tokens_in": 3204,
+          "tokens_out": 209,
+          "cost_usd": 0.000383
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 577,
+          "tokens_out": 36,
+          "cost_usd": 6.8e-05
+        },
+        "success_scorer": {
+          "calls": 1,
+          "tokens_in": 297,
+          "tokens_out": 130,
+          "cost_usd": 6.9e-05
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1209,
+          "tokens_out": 263,
+          "cost_usd": 0.0002
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1168,
+          "tokens_out": 234,
+          "cost_usd": 0.000187
+        },
+        "appeal_writer": {
+          "calls": 2,
+          "tokens_in": 5875,
+          "tokens_out": 5190,
+          "cost_usd": 0.0021449999999999998
+        }
+      }
+    },
+    {
+      "fixture_case_id": "12a4def0-c4bb-b7a9-d988-68dd9c7c7377",
+      "category": "not_covered_benefit",
+      "case_id": "87af934b-d382-4c1e-a8d7-2034bbc43c77",
+      "status": "awaiting_approval",
+      "timed_out": false,
+      "latency_s": 50.3,
+      "tokens_in": 11551,
+      "tokens_out": 5033,
+      "cost_usd": 0.002665,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "groundedness_checker": {
+          "calls": 2,
+          "tokens_in": 3693,
+          "tokens_out": 229,
+          "cost_usd": 0.000438
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 570,
+          "tokens_out": 43,
+          "cost_usd": 7e-05
+        },
+        "success_scorer": {
+          "calls": 1,
+          "tokens_in": 301,
+          "tokens_out": 124,
+          "cost_usd": 6.7e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 721,
+          "tokens_out": 148,
+          "cost_usd": 0.000116
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1036,
+          "tokens_out": 283,
+          "cost_usd": 0.000189
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1189,
+          "tokens_out": 264,
+          "cost_usd": 0.000198
+        },
+        "appeal_writer": {
+          "calls": 2,
+          "tokens_in": 4041,
+          "tokens_out": 3942,
+          "cost_usd": 0.001587
+        }
+      }
+    },
+    {
+      "fixture_case_id": "14e286e5-ac89-36bc-0cbd-3c039e2aa4ac",
+      "category": "administrative",
+      "case_id": "ae47267e-69c0-4d8f-84fb-5cee718b4323",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 68.4,
+      "tokens_in": 16312,
+      "tokens_out": 6977,
+      "cost_usd": 0.003724,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 728,
+          "tokens_out": 2,
+          "cost_usd": 7.3e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 585,
+          "tokens_out": 38,
+          "cost_usd": 7e-05
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1200,
+          "tokens_out": 269,
+          "cost_usd": 0.000201
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 5876,
+          "tokens_out": 796,
+          "cost_usd": 0.000826
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1184,
+          "tokens_out": 245,
+          "cost_usd": 0.000192
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 6739,
+          "tokens_out": 5627,
+          "cost_usd": 0.0023620000000000004
+        }
+      }
+    },
+    {
+      "fixture_case_id": "15c1604f-ea16-3354-a35f-c9c198049562",
+      "category": "not_covered_benefit",
+      "case_id": "6e2af652-2258-42b6-976f-0be5937cf1dc",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 66.4,
+      "tokens_in": 20651,
+      "tokens_out": 6023,
+      "cost_usd": 0.003871,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 590,
+          "tokens_out": 40,
+          "cost_usd": 7.1e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 733,
+          "tokens_out": 97,
+          "cost_usd": 0.000102
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 7803,
+          "tokens_out": 793,
+          "cost_usd": 0.001018
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1231,
+          "tokens_out": 274,
+          "cost_usd": 0.000205
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1786,
+          "tokens_out": 313,
+          "cost_usd": 0.000273
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8508,
+          "tokens_out": 4506,
+          "cost_usd": 0.002202
+        }
+      }
+    },
+    {
+      "fixture_case_id": "18e63a55-77e0-ee02-b2d7-692aeb70bda9",
+      "category": "prior_authorization",
+      "case_id": "d66ab7ca-03f9-4200-bc70-a6ec08814923",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 68.5,
+      "tokens_in": 19463,
+      "tokens_out": 6021,
+      "cost_usd": 0.003752,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 746,
+          "tokens_out": 2,
+          "cost_usd": 7.5e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 603,
+          "tokens_out": 41,
+          "cost_usd": 7.3e-05
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 7289,
+          "tokens_out": 809,
+          "cost_usd": 0.0009709999999999999
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1198,
+          "tokens_out": 285,
+          "cost_usd": 0.000205
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1470,
+          "tokens_out": 372,
+          "cost_usd": 0.000259
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8157,
+          "tokens_out": 4512,
+          "cost_usd": 0.002169
+        }
+      }
+    },
+    {
+      "fixture_case_id": "1cc464ed-15f7-ef61-da4e-c04cba7e1b86",
+      "category": "medical_necessity",
+      "case_id": "78da953a-3be7-4655-b99f-1396f6fab448",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 90.6,
+      "tokens_in": 20290,
+      "tokens_out": 6953,
+      "cost_usd": 0.004116,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 743,
+          "tokens_out": 2,
+          "cost_usd": 7.5e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 600,
+          "tokens_out": 37,
+          "cost_usd": 7.1e-05
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1581,
+          "tokens_out": 336,
+          "cost_usd": 0.000259
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1201,
+          "tokens_out": 282,
+          "cost_usd": 0.000205
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 7917,
+          "tokens_out": 699,
+          "cost_usd": 0.001002
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8248,
+          "tokens_out": 5597,
+          "cost_usd": 0.002504
+        }
+      }
+    },
+    {
+      "fixture_case_id": "1e38f711-e2ec-13f4-bba1-aed944cdbfdd",
+      "category": "administrative",
+      "case_id": "849f69ad-39d4-436d-b8ac-00a3d6c22ffa",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 78.5,
+      "tokens_in": 18880,
+      "tokens_out": 6912,
+      "cost_usd": 0.003962,
+      "by_agent": {
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 725,
+          "tokens_out": 2,
+          "cost_usd": 7.3e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 582,
+          "tokens_out": 31,
+          "cost_usd": 6.8e-05
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1187,
+          "tokens_out": 266,
+          "cost_usd": 0.000199
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 7809,
+          "tokens_out": 700,
+          "cost_usd": 0.000991
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1377,
+          "tokens_out": 242,
+          "cost_usd": 0.00021
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 7200,
+          "tokens_out": 5671,
+          "cost_usd": 0.002421
+        }
+      }
+    },
+    {
+      "fixture_case_id": "1f8b4af1-96bc-532d-ac11-7babd6642fe8",
+      "category": "administrative",
+      "case_id": "a649f24c-3442-4684-9054-ecda2cef728c",
+      "status": "awaiting_approval",
+      "timed_out": false,
+      "latency_s": 74.5,
+      "tokens_in": 9709,
+      "tokens_out": 3109,
+      "cost_usd": 0.001903,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "followup_tracker": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 743,
+          "tokens_out": 2,
+          "cost_usd": 7.5e-05
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 600,
+          "tokens_out": 31,
+          "cost_usd": 6.9e-05
+        },
+        "success_scorer": {
+          "calls": 1,
+          "tokens_in": 296,
+          "tokens_out": 125,
+          "cost_usd": 6.7e-05
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1214,
+          "tokens_out": 282,
+          "cost_usd": 0.000206
+        },
+        "groundedness_checker": {
+          "calls": 1,
+          "tokens_in": 3124,
+          "tokens_out": 512,
+          "cost_usd": 0.000466
+        },
+        "appeal_writer": {
+          "calls": 1,
+          "tokens_in": 2155,
+          "tokens_out": 1915,
+          "cost_usd": 0.00079
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1577,
+          "tokens_out": 242,
+          "cost_usd": 0.00023
+        }
+      }
+    },
+    {
+      "fixture_case_id": "200b2903-4642-6c45-8d03-f17af4d375c1",
+      "category": "administrative",
+      "case_id": "0aa43b54-aa43-429d-990a-d85b4d0b350e",
+      "status": "needs_human_review",
+      "timed_out": false,
+      "latency_s": 82.5,
+      "tokens_in": 17939,
+      "tokens_out": 8417,
+      "cost_usd": 0.00432,
+      "by_agent": {
+        "code_validator": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "regulation_deadline": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "policy_retriever": {
+          "calls": 1,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        "denial_classifier": {
+          "calls": 1,
+          "tokens_in": 592,
+          "tokens_out": 35,
+          "cost_usd": 7e-05
+        },
+        "pii_redactor": {
+          "calls": 1,
+          "tokens_in": 738,
+          "tokens_out": 103,
+          "cost_usd": 0.000105
+        },
+        "document_extractor": {
+          "calls": 1,
+          "tokens_in": 1193,
+          "tokens_out": 274,
+          "cost_usd": 0.000202
+        },
+        "evidence_builder": {
+          "calls": 1,
+          "tokens_in": 1514,
+          "tokens_out": 346,
+          "cost_usd": 0.000255
+        },
+        "groundedness_checker": {
+          "calls": 3,
+          "tokens_in": 5806,
+          "tokens_out": 1052,
+          "cost_usd": 0.000896
+        },
+        "appeal_writer": {
+          "calls": 3,
+          "tokens_in": 8096,
+          "tokens_out": 6607,
+          "cost_usd": 0.002792
+        }
+      }
+    }
+  ]
+}

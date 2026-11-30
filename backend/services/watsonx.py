@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -93,6 +94,11 @@ _TIMEOUT_SECONDS = 30.0
 # Per-tier overrides. The drafting tier is a reasoning model writing a full
 # letter; under load it ran past 30 s and every retry timed out.
 _TIER_TIMEOUT_SECONDS: dict[str, float] = {"drafting": 120.0}
+# Per-tier chat parameters. gpt-oss reasoning effort trades latency for
+# quality (20 live cases, 2026-11-30): "medium" (the model default) gives
+# p95 258 s, 9/20 approved; "low" gives p95 109 s, 4/20 approved and lower
+# letter-quality scores. See README "Measured Eval Results".
+_TIER_CHAT_PARAMS: dict[str, dict[str, Any]] = {"drafting": {"reasoning_effort": "medium"}}
 
 
 def _is_transient(exc: BaseException) -> bool:
@@ -130,6 +136,43 @@ class WatsonxClient:
             raise RuntimeError(
                 "WATSONX_API_KEY and WATSONX_PROJECT_ID must be set before initialising WatsonxClient"
             )
+        # One SDK client and one model handle per model id, reused across calls.
+        # Building an APIClient fetches an IAM token, the project and the model
+        # list (~2 s); a case makes ~15 calls. The SDK refreshes the token itself.
+        self._sdk_lock = threading.Lock()
+        self._sdk_client: Any = None
+        self._models: dict[tuple[str, str], Any] = {}
+
+    def _get_sdk_client(self) -> Any:
+        with self._sdk_lock:
+            if self._sdk_client is None:
+                from ibm_watsonx_ai import APIClient, Credentials
+
+                creds = Credentials(url=self._url, api_key=self._api_key)
+                self._sdk_client = APIClient(credentials=creds, project_id=self._project_id)
+            return self._sdk_client
+
+    def _get_model(self, kind: str, model_id: str) -> Any:
+        """Cached ``ModelInference`` (kind="chat") or ``Embeddings`` (kind="embed")."""
+        client = self._get_sdk_client()
+        with self._sdk_lock:
+            model = self._models.get((kind, model_id))
+            if model is None:
+                if kind == "chat":
+                    from ibm_watsonx_ai.foundation_models import ModelInference
+
+                    model = ModelInference(model_id=model_id, api_client=client)
+                else:
+                    from ibm_watsonx_ai.foundation_models.embeddings import Embeddings
+
+                    # Safety net for the model's 512-token limit: truncate instead of 400.
+                    model = Embeddings(
+                        model_id=model_id,
+                        api_client=client,
+                        params={"truncate_input_tokens": 512},
+                    )
+                self._models[(kind, model_id)] = model
+            return model
 
     # ------------------------------------------------------------------
     # Public API
@@ -238,21 +281,8 @@ class WatsonxClient:
         model_id = MODEL_IDS[tier]
 
         def _sync_embed() -> list[list[float]]:
-            from ibm_watsonx_ai import APIClient, Credentials
-            from ibm_watsonx_ai.foundation_models.embeddings import (
-                Embeddings,
-            )
-
-            creds = Credentials(url=self._url, api_key=self._api_key)
-            client = APIClient(credentials=creds, project_id=self._project_id)
-            # Safety net for the model's 512-token limit: truncate instead of 400.
-            emb = Embeddings(
-                model_id=model_id,
-                api_client=client,
-                params={"truncate_input_tokens": 512},
-            )
-            response = emb.embed_documents(texts)
-            # response is list[list[float]] (one vector per text)
+            emb = self._get_model("embed", model_id)
+            response: list[list[float]] = emb.embed_documents(texts)  # one vector per text
             return response
 
         loop = asyncio.get_event_loop()
@@ -294,19 +324,14 @@ class WatsonxClient:
         model_id = MODEL_IDS[model_tier]
 
         def _sync_call() -> tuple[str, int, int]:
-            from ibm_watsonx_ai import APIClient, Credentials
-            from ibm_watsonx_ai.foundation_models import ModelInference
-
-            creds = Credentials(url=self._url, api_key=self._api_key)
-            client = APIClient(credentials=creds, project_id=self._project_id)
-            model = ModelInference(model_id=model_id, api_client=client)
+            model = self._get_model("chat", model_id)
 
             # Chat API (/ml/v1/text/chat). The old /text/generation endpoint is
             # deprecated and feeds instruct models a raw string, so they tend to
             # continue the document instead of following the instructions.
             response = model.chat(
                 messages=[{"role": "user", "content": prompt}],
-                params=_to_chat_params(kwargs),
+                params={**_to_chat_params(kwargs), **_TIER_CHAT_PARAMS.get(model_tier, {})},
             )
 
             generated = response["choices"][0]["message"].get("content") or ""

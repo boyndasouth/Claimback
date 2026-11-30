@@ -107,24 +107,44 @@ def _apply_regex_pass(text: str, counters: dict[str, int]) -> tuple[str, dict[st
 
 
 _MONEY_OR_NUMBER = re.compile(r"^\$?\s*[\d,]+(\.\d+)?$")
+# Token types the NER prompt asks for, plus close synonyms the model uses.
+_PII_TOKEN_TYPES = frozenset({
+    "PERSON", "NAME", "PATIENT", "PROVIDER", "DOB", "SSN", "MRN", "ADDRESS",
+    "PHONE", "EMAIL", "INSURANCE_ID", "MEMBER_ID", "SUBSCRIBER_ID", "GROUP_ID", "NPI",
+})
+_TOKEN_TYPE_RE = re.compile(r"^\[([A-Z_]+?)(?:_\d+)?\]$")
+# A real PII span is short; one covering most of the free text is the model
+# tokenising the whole field (e.g. "[DENIAL_REASON_TEXT_1]").
+_MAX_SPAN_SHARE = 0.5
 
 
-def _clean_ner_map(raw: object) -> dict[str, str]:
+def _clean_ner_map(raw: object, text: str = "") -> dict[str, str]:
     """Keep only usable original→token pairs from the model's NER output.
 
-    Drops non-string entries, very short spans (would over-match), and plain
-    money/number values — dollar amounts are not PII and are needed downstream.
+    Drops non-string entries, very short spans (would over-match), plain
+    money/number values (not PII, needed downstream), tokens whose type is not
+    a PII category, and spans covering most of *text*. The model sometimes
+    returned the whole denial reason as one span tokenised as
+    ``[DENIAL_REASON_TEXT_1]``, which left the classifier nothing to classify.
     """
     if not isinstance(raw, dict):
         return {}
     cleaned: dict[str, str] = {}
+    dropped = 0
     for original, token in raw.items():
         if not isinstance(original, str) or not isinstance(token, str):
             continue
         original = original.strip()
         if len(original) < 3 or _MONEY_OR_NUMBER.match(original):
             continue
-        cleaned[original] = token
+        m = _TOKEN_TYPE_RE.match(token.strip())
+        too_long = bool(text) and len(original) > 30 and len(original) > _MAX_SPAN_SHARE * len(text)
+        if m is None or m.group(1) not in _PII_TOKEN_TYPES or too_long:
+            dropped += 1  # never log the span itself: it may be PII
+            continue
+        cleaned[original] = token.strip()
+    if dropped:
+        logger.info("PiiRedactor: dropped %d NER entr(ies) that were not PII spans", dropped)
     return cleaned
 
 
@@ -195,7 +215,7 @@ class PiiRedactor:
                 max_new_tokens=512,
             )
             json_str = _extract_json_block(generated_text)
-            ner_map = _clean_ner_map(json.loads(json_str))
+            ner_map = _clean_ner_map(json.loads(json_str), claim_dict["denial_reason_text"])
             # Merge NER tokens into token_map (NER wins on conflicts)
             token_map.update(ner_map)
 

@@ -92,6 +92,71 @@ def _is_faithful_quote(span: str, sources: dict[str, SourceRef]) -> bool:
     return covered / len(span_bigrams) >= _QUOTE_BIGRAM_COVERAGE
 
 
+_MONTHS = {
+    m: i
+    for i, names in enumerate(
+        [("jan", "january"), ("feb", "february"), ("mar", "march"), ("apr", "april"),
+         ("may",), ("jun", "june"), ("jul", "july"), ("aug", "august"),
+         ("sep", "sept", "september"), ("oct", "october"), ("nov", "november"),
+         ("dec", "december")],
+        start=1,
+    )
+    for m in names
+}
+_MONTH_RE = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_DATE_RES = (
+    # 2027-05-16
+    (re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"), lambda g: (g[0], g[1], g[2])),
+    # May 16, 2027 / May 16 2027 / May 16th, 2027
+    (re.compile(rf"\b({_MONTH_RE})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b"),
+     lambda g: (g[2], _MONTHS[g[0]], g[1])),
+    # 16 May 2027
+    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_RE})\.?,?\s+(\d{{4}})\b"),
+     lambda g: (g[2], _MONTHS[g[1]], g[0])),
+)
+_NUMBER_WORDS = re.compile(
+    r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|"
+    r"twenty|thirty|forty|forty-five|fifty|sixty|seventy|eighty|ninety|hundred)\b"
+)
+# Claims a date match can't vouch for; the judge's verdict stands on these.
+_RISKY = ("prior authoriz", "prior-authoriz", "attached", "enclosed")
+
+
+def _is_record_date_sentence(span: str, case_facts: dict[str, str]) -> bool:
+    """True when *span* only states dates that match the case record.
+
+    The judge rejects deadline sentences whose reason itself says the record
+    supports them ("2027-05-16, not May 16 2027"). Such a flag is dropped
+    when every date in the span is a case-record date, the span has no other
+    number (a "within 90 days" claim still needs its source), and it makes
+    no claim the dates can't cover: prior authorization, attachments,
+    expedited review when ineligible, external review when unavailable.
+    """
+    record_dates = set()
+    for key, value in case_facts.items():
+        if key.endswith(("_deadline", "_date")):
+            m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value.strip())
+            if m:
+                record_dates.add(tuple(int(x) for x in m.groups()))
+    text = _TAG_RE.sub(" ", span).replace("**", "").replace("‑", "-").replace(" ", " ")
+    text = text.lower()
+    found: list[tuple[int, int, int]] = []
+    for pattern, order in _DATE_RES:
+        for m in pattern.finditer(text):
+            y, mo, d = order(m.groups())
+            found.append((int(y), int(mo), int(d)))
+        text = pattern.sub(" ", text)
+    if not found or not set(found) <= record_dates:
+        return False
+    if re.search(r"\d", text) or _NUMBER_WORDS.search(text):
+        return False
+    if any(r in text for r in _RISKY):
+        return False
+    if "expedit" in text and case_facts.get("expedited_review_eligible") != "True":
+        return False
+    return not ("external" in text and case_facts.get("external_review_available") != "True")
+
+
 class GroundednessChecker:
     """Agent 11 — Groundedness Checker.
 
@@ -169,13 +234,16 @@ class GroundednessChecker:
             ]
             # The judge also rejects near-verbatim quotes of the cited source
             # ("repetition", "does not exclusively apply"); drop those.
+            # It also rejects deadline sentences that match the case record.
             kept = [
                 s for s in flagged_spans
                 if not _is_faithful_quote(s.span, sources_for_template)
+                and not _is_record_date_sentence(s.span, input.case_facts)
             ]
             if len(kept) < len(flagged_spans):
                 logger.info(
-                    "GroundednessChecker: dropped %d flag(s) on faithful quotes",
+                    "GroundednessChecker: dropped %d flag(s) on faithful quotes "
+                    "or record-matching dates",
                     len(flagged_spans) - len(kept),
                 )
             flagged_spans = kept
