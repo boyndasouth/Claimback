@@ -393,8 +393,8 @@ orchestrate agents import -f orchestrate/agents/claimback_supervisor.yaml
 | Day | Done when |
 |---|---|
 | **1** ✅ | `make data` produces 250 cases; `/health` live on Render |
-| 2 | Agents 3–5 + `/tools` OpenAPI; extraction + classification evals run locally |
-| 3 | Agents 6–8 (RAG, codes, deadlines); recall@5 and deadline metrics reported |
+| **2** ✅ | Agents 3–5 + `/tools` OpenAPI; extraction + classification evals run locally |
+| **3** ✅ | Agents 6–8 (RAG, codes, deadlines); recall@5 and deadline metrics reported |
 | **4** ✅ | Orchestrate supervisor, collaborators, approval flow; `make orchestrate-import`; chat can create a case and fetch status |
 | 5 | Full pipeline → approved draft for a sample case |
 | 6 | Frontend on Vercel; trace view; evals in CI |
