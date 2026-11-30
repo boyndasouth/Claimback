@@ -1,0 +1,352 @@
+{
+  "case": {
+    "case_id": "ed077813-c05a-4ec6-b762-3eb794018992",
+    "status": "ready_to_send",
+    "category": "prior_authorization",
+    "success_prob": 0.3623104441111736,
+    "draft": "# November 30, 2026\n\n**Re:** Claim CLM-0F037337 \u2013 Service Date 2026-08-18 \u2013 CPT 99214, 83036\n\nDear BluePeak Health Appeals Department,\n\nI am writing to appeal the denial dated September\u00a025,\u00a02026.\n\nThe denial states that prior authorization was denied and the service was performed without an approved authorization. The plan requires prior authorization for certain services before they are rendered, and failure to obtain required prior authorization may result in denial of the claim [S1].\n\nI understand I must submit this written appeal within\u00a0180\u00a0days of receiving the denial notice [S2].\n\nIf this internal appeal is denied, I may request an independent external review through a state\u2011approved Independent Review Organization within\u00a030\u00a0days of the internal decision [S4].\n\n**Supporting documents I will provide:**\n\n- A physician\u2019s letter confirming medical necessity for the services rendered.\n- Documentation of any prior\u2011authorization request submitted.\n- Evidence that the claim was filed within any applicable timely\u2011filing window.\n- Complete CPT\u2011ICD\u201110 code pairings for each service.\n- Any additional documentation supporting clinical justification.\n\nI respectfully request that BluePeak Health reverse the denial and reprocess claim CLM-0F037337 for the amount billed.\n\nThis appeal is being submitted before the internal deadline of March\u00a024\u00a02027, and I will comply with any further deadlines for an external review by May\u00a023\u00a02027 if necessary.\n\nSincerely,\n[Patient name]",
+    "draft_version": 3,
+    "grounding_passed": true
+  },
+  "trace": {
+    "case_id": "ed077813-c05a-4ec6-b762-3eb794018992",
+    "agents": [
+      {
+        "agent": "regulation_deadline",
+        "input_hash": "2ecea7f612685a90",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "code_validator",
+        "input_hash": "c42d00af25a74b42",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "followup_tracker",
+        "input_hash": "2e0d87cb27c9fa78",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 15,
+        "cost_usd": 0.0,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "policy_retriever",
+        "input_hash": "c42d00af25a74b42",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 155,
+        "cost_usd": 0.0,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "pii_redactor",
+        "input_hash": "c42d00af25a74b42",
+        "tokens_in": 733,
+        "tokens_out": 2,
+        "latency_ms": 203,
+        "cost_usd": 7.4e-05,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "denial_classifier",
+        "input_hash": "c42d00af25a74b42",
+        "tokens_in": 590,
+        "tokens_out": 37,
+        "latency_ms": 547,
+        "cost_usd": 7e-05,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "success_scorer",
+        "input_hash": "3f25f4313e362b92",
+        "tokens_in": 297,
+        "tokens_out": 98,
+        "latency_ms": 983,
+        "cost_usd": 5.9e-05,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "32822f086cfb818d",
+        "tokens_in": 2062,
+        "tokens_out": 108,
+        "latency_ms": 2141,
+        "cost_usd": 0.000239,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "document_extractor",
+        "input_hash": "8a142b95df826ef6",
+        "tokens_in": 1193,
+        "tokens_out": 274,
+        "latency_ms": 2905,
+        "cost_usd": 0.000202,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "evidence_builder",
+        "input_hash": "7da2da1272bf7edb",
+        "tokens_in": 1361,
+        "tokens_out": 346,
+        "latency_ms": 3203,
+        "cost_usd": 0.00024,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "02176fab56b4dc00",
+        "tokens_in": 2305,
+        "tokens_out": 186,
+        "latency_ms": 3718,
+        "cost_usd": 0.000286,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "6da5b2ebcec309d1",
+        "tokens_in": 2222,
+        "tokens_out": 263,
+        "latency_ms": 4452,
+        "cost_usd": 0.000301,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "256fa3b6e04a93fb",
+        "tokens_in": 2046,
+        "tokens_out": 1683,
+        "latency_ms": 9531,
+        "cost_usd": 0.000709,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "d92bde501d9ae0c9",
+        "tokens_in": 2586,
+        "tokens_out": 1817,
+        "latency_ms": 9952,
+        "cost_usd": 0.000804,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "ffc423df83c93ef7",
+        "tokens_in": 2685,
+        "tokens_out": 1724,
+        "latency_ms": 10781,
+        "cost_usd": 0.000786,
+        "trace_id": "055d1fbf-40e8-491f-8fdc-766fb6551c17"
+      }
+    ]
+  },
+  "summary": {
+    "explanation": "The denial cites missing/invalid prior authorization as the reason for claim denial.",
+    "appeal_plan": {
+      "internal_appeal_deadline": "2027-03-24",
+      "external_review_available": true,
+      "external_review_deadline": "2027-05-23",
+      "expedited_eligible": false,
+      "rule_sources": [
+        {
+          "clause_id": "US",
+          "doc_id": "state_rules_fixture",
+          "section": "Federal ERISA Default",
+          "text": "Internal appeal deadline: 180 days. External review: 60 days."
+        }
+      ]
+    },
+    "evidence_checklist": {
+      "items": [
+        {
+          "item_id": "E1",
+          "description": "Obtain physician letter confirming medical necessity",
+          "rationale": "Denial cites lack of supporting diagnosis; physician attestation rebuts this.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E2",
+          "description": "Gather documentation of prior authorization request",
+          "rationale": "Policy requires PA for advanced imaging; show request and insurer's response.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E3",
+          "description": "Provide evidence of timely filing (within 90 days)",
+          "rationale": "Untimely filing could be secondary denial reason; prove submission compliance.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E4",
+          "description": "Submit complete CPT-ICD-10 code pairings",
+          "rationale": "CPT 83036 lacks valid ICD-10 pairing; provide appropriate diagnosis code.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E5",
+          "description": "Document clinical justification for elective procedure",
+          "rationale": "Elective services need PA; explain medical necessity beyond standard criteria.",
+          "priority": "low"
+        },
+        {
+          "item_id": "E6",
+          "description": "Include any appeals deadlines met or pending",
+          "rationale": "Appeal must be filed within 180 days; show compliance with internal appeal timeline.",
+          "priority": "low"
+        }
+      ]
+    },
+    "code_issues": [
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "83036",
+        "icd10_code": null,
+        "message": "CPT 83036 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:83036",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 83036 has no entries in the valid_pairs reference table."
+        }
+      }
+    ],
+    "success_estimate": {
+      "probability": 0.3623104441111736,
+      "top_factors": [
+        [
+          "billed_amount",
+          -0.1347
+        ],
+        [
+          "cat_prior_authorization",
+          0.0053
+        ],
+        [
+          "plan_marketplace",
+          0.0014
+        ]
+      ],
+      "explanation": "This appeal has a 36.2% probability of success, which is considered low, based on a statistical estimate derived from synthetic training data. The billed amount of $7,352.51 significantly lowers the chances of success due to its substantial negative impact, while the denial category being prior authorization and the plan type being marketplace contribute slightly positive impacts, albeit minimal, to the overall probability. Since expedited review is not eligible, this further diminishes the likelihood of a favorable outcome."
+    }
+  },
+  "draft": {
+    "case_id": "ed077813-c05a-4ec6-b762-3eb794018992",
+    "version": 3,
+    "body_markdown": "# November 30, 2026\n\n**Re:** Claim CLM-0F037337 \u2013 Service Date 2026-08-18 \u2013 CPT 99214, 83036\n\nDear BluePeak Health Appeals Department,\n\nI am writing to appeal the denial dated September\u00a025,\u00a02026.\n\nThe denial states that prior authorization was denied and the service was performed without an approved authorization. The plan requires prior authorization for certain services before they are rendered, and failure to obtain required prior authorization may result in denial of the claim [S1].\n\nI understand I must submit this written appeal within\u00a0180\u00a0days of receiving the denial notice [S2].\n\nIf this internal appeal is denied, I may request an independent external review through a state\u2011approved Independent Review Organization within\u00a030\u00a0days of the internal decision [S4].\n\n**Supporting documents I will provide:**\n\n- A physician\u2019s letter confirming medical necessity for the services rendered.\n- Documentation of any prior\u2011authorization request submitted.\n- Evidence that the claim was filed within any applicable timely\u2011filing window.\n- Complete CPT\u2011ICD\u201110 code pairings for each service.\n- Any additional documentation supporting clinical justification.\n\nI respectfully request that BluePeak Health reverse the denial and reprocess claim CLM-0F037337 for the amount billed.\n\nThis appeal is being submitted before the internal deadline of March\u00a024\u00a02027, and I will comply with any further deadlines for an external review by May\u00a023\u00a02027 if necessary.\n\nSincerely,\n[Patient name]",
+    "citations": {
+      "S1": {
+        "text": "Section 3: Prior Authorization Requirements\nCertain services require prior authorization (\"PA\") before the service is rendered. Failure to obtain required prior authorization may result in denial of the claim. Services requiring prior authorization include but are not limited to: Service Category Examples PA Required Advanced Diagnostic Imaging MRI, CT scan (non-emergency) Yes Inpatient Admission Elective hospital stays Yes Outpatient Surgery Elective procedures Yes (select) Specialty Drugs Biologics, oncology agents Yes Durable Medical Equipment Wheelchairs, CPAP devices Yes (>$500) Home Health Care Skilled nursing, PT/OT at home Yes Skilled Nursing Facility Post-acute skilled care Yes Behavioral Health (inpatient) Psychiatric hospitalization Yes Preventive Services USPSTF Grade A/B screenings No Emergency Services ER visits, ambulance No To request prior authorization, contact BluePeak Health Utilization Management at 1-800-555-0100 or submit electronically via the provider portal. Decisions are made within 3 business days for standard requests and within 1 business day for urgent requests. Expedited review is available when the standard timeframe could seriously jeopardize the member's health.",
+        "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+        "section": "Section 3: Prior Authorization Requirements",
+        "clause_id": "45205698-8aa9-492b-ab59-49b49c1fb6b6"
+      },
+      "S2": {
+        "text": "9.1 Internal Appeal\nYou must submit a written appeal within 180 days of receiving the denial notice. BluePeak Health will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+        "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+        "section": "9.1 Internal Appeal",
+        "clause_id": "b2ce0ba5-49a9-4e31-a2a7-1ffa17f0c7f4"
+      },
+      "S4": {
+        "text": "9.2 External Independent Review\nAfter exhausting the internal appeal process, you may request an independent external review through the state-approved Independent Review Organization (IRO) within 30 days of the internal appeal denial. The IRO's decision is binding on BluePeak Health.",
+        "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+        "section": "9.2 External Independent Review",
+        "clause_id": "bf3105a0-0e21-4c08-bab9-d558807649f6"
+      }
+    },
+    "grounding_report": {
+      "passed": true,
+      "citations": {
+        "S1": {
+          "text": "Section 3: Prior Authorization Requirements\nCertain services require prior authorization (\"PA\") before the service is rendered. Failure to obtain required prior authorization may result in denial of the claim. Services requiring prior authorization include but are not limited to: Service Category Examples PA Required Advanced Diagnostic Imaging MRI, CT scan (non-emergency) Yes Inpatient Admission Elective hospital stays Yes Outpatient Surgery Elective procedures Yes (select) Specialty Drugs Biologics, oncology agents Yes Durable Medical Equipment Wheelchairs, CPAP devices Yes (>$500) Home Health Care Skilled nursing, PT/OT at home Yes Skilled Nursing Facility Post-acute skilled care Yes Behavioral Health (inpatient) Psychiatric hospitalization Yes Preventive Services USPSTF Grade A/B screenings No Emergency Services ER visits, ambulance No To request prior authorization, contact BluePeak Health Utilization Management at 1-800-555-0100 or submit electronically via the provider portal. Decisions are made within 3 business days for standard requests and within 1 business day for urgent requests. Expedited review is available when the standard timeframe could seriously jeopardize the member's health.",
+          "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+          "section": "Section 3: Prior Authorization Requirements",
+          "clause_id": "45205698-8aa9-492b-ab59-49b49c1fb6b6"
+        },
+        "S2": {
+          "text": "9.1 Internal Appeal\nYou must submit a written appeal within 180 days of receiving the denial notice. BluePeak Health will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+          "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+          "section": "9.1 Internal Appeal",
+          "clause_id": "b2ce0ba5-49a9-4e31-a2a7-1ffa17f0c7f4"
+        },
+        "S4": {
+          "text": "9.2 External Independent Review\nAfter exhausting the internal appeal process, you may request an independent external review through the state-approved Independent Review Organization (IRO) within 30 days of the internal appeal denial. The IRO's decision is binding on BluePeak Health.",
+          "doc_id": "436e1d57-7fd8-50ec-86cd-42487b1291d6",
+          "section": "9.2 External Independent Review",
+          "clause_id": "bf3105a0-0e21-4c08-bab9-d558807649f6"
+        }
+      },
+      "case_facts": {
+        "payer": "BluePeak Health",
+        "claim_id": "CLM-0F037337",
+        "cpt_codes": "99214, 83036",
+        "plan_type": "marketplace",
+        "denial_date": "2026-09-25",
+        "evidence_E1": "Obtain physician letter confirming medical necessity (high priority)",
+        "evidence_E2": "Gather documentation of prior authorization request (high priority)",
+        "evidence_E3": "Provide evidence of timely filing (within 90 days) (medium priority)",
+        "evidence_E4": "Submit complete CPT-ICD-10 code pairings (medium priority)",
+        "evidence_E5": "Document clinical justification for elective procedure (low priority)",
+        "evidence_E6": "Include any appeals deadlines met or pending (low priority)",
+        "icd10_codes": "E11.9, E11.9",
+        "service_date": "2026-08-18",
+        "billed_amount": "7352.51",
+        "coding_issue_1": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"83036\", \"icd10_code\": null, \"message\": \"CPT 83036 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:83036\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 83036 has no entries in the valid_pairs reference table.\"}}",
+        "denial_reason_code": "CO-15",
+        "denial_reason_text": "Denial Reason: Prior authorization was denied; service performed without an approved authorization.",
+        "external_review_deadline": "2027-05-23",
+        "internal_appeal_deadline": "2027-03-24",
+        "expedited_review_eligible": "False",
+        "external_review_available": "True"
+      },
+      "flagged_spans": [],
+      "groundedness_score": 1.0
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 0,
+      "type": "status",
+      "status": "EXTRACTING"
+    },
+    {
+      "elapsed_ms": 12000,
+      "type": "status",
+      "status": "ANALYZING"
+    },
+    {
+      "elapsed_ms": 24000,
+      "type": "status",
+      "status": "DRAFTING"
+    },
+    {
+      "elapsed_ms": 36000,
+      "type": "status",
+      "status": "VERIFYING"
+    },
+    {
+      "elapsed_ms": 48000,
+      "type": "status",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "elapsed_ms": 60000,
+      "type": "done",
+      "status": "AWAITING_APPROVAL",
+      "success_prob": 0.3623104441111736
+    },
+    {
+      "elapsed_ms": 72000,
+      "type": "status",
+      "status": "READY_TO_SEND"
+    }
+  ]
+}

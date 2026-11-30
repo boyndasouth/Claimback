@@ -8,7 +8,7 @@
   "servers": [
     {
       "url": "http://localhost:8000",
-      "description": "Deployed backend — set TOOLS_BASE_URL to the Render URL (e.g. https://claimback-api.onrender.com)"
+      "description": "Deployed backend — replaced at import time by scripts/orchestrate-import.ps1 -BackendUrl <Render URL> (e.g. https://claimback-backend-xxxx.onrender.com; copy it from the Render service page, Render adds a suffix)"
     }
   ],
   "paths": {

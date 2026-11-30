@@ -1,7 +1,17 @@
 """pytest configuration."""
 from __future__ import annotations
 
+import pathlib
+import sys
+
 import pytest
+
+# Import the backend from this checkout. Without this, a test file that doesn't
+# add the path itself can pick up another checkout's backend through an
+# editable install (e.g. when running tests from a git worktree).
+_BACKEND = str(pathlib.Path(__file__).resolve().parent.parent / "backend")
+if sys.path[:1] != [_BACKEND]:
+    sys.path.insert(0, _BACKEND)
 
 
 # Make all async tests run automatically with asyncio — equivalent to

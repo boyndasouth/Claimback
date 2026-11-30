@@ -98,6 +98,9 @@ class TestTraceDecorator:
         run = next(o for o in added_objects if isinstance(o, AgentRun))
         assert run.agent == "persist_test"
         assert run.case_id == "case-123"
+        assert run.started_at is not None
+        assert run.started_at.tzinfo is not None
+
 
     async def test_exception_is_reraised(self):
         """Exceptions from the wrapped function must propagate."""
@@ -135,3 +138,16 @@ class TestTraceDecorator:
         lf = tr._get_langfuse()
 
         assert lf is None
+
+
+def test_run_order_is_start_time_with_old_rows_last():
+    """The trace timeline sorts by real start time; pre-0003 rows (NULL) go last."""
+    from db.models import AgentRun
+    from services.tracing import run_order
+    from sqlalchemy import select
+    from sqlalchemy.dialects import postgresql
+
+    sql = str(
+        select(AgentRun.id).order_by(*run_order()).compile(dialect=postgresql.dialect())
+    )
+    assert "ORDER BY agent_runs.started_at ASC NULLS LAST, agent_runs.latency_ms" in sql

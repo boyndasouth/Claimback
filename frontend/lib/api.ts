@@ -17,6 +17,12 @@ export const REPLAY_MODE =
 
 // ── Shared types (mirroring §6 Pydantic models) ───────────────────────────────
 
+/** Why a case went to human review before any draft existed. */
+export interface Escalation {
+  agent: string | null;
+  error: string | null;
+}
+
 export interface CaseStateResponse {
   case_id: string;
   status: string;
@@ -25,6 +31,8 @@ export interface CaseStateResponse {
   draft: string | null;
   draft_version: number | null;
   grounding_passed: boolean | null;
+  /** Set only for needs_human_review cases with no draft. */
+  escalation?: Escalation | null;
 }
 
 export interface SourceRef {
@@ -103,6 +111,8 @@ export interface TraceAgent {
   latency_ms: number;
   cost_usd: number | null;
   trace_id: string;
+  /** ISO start time; null for runs recorded before start times were stored. */
+  started_at?: string | null;
 }
 
 export interface TraceResponse {
@@ -128,8 +138,15 @@ export interface ReplayFixture {
   events: ReplayEvent[];
 }
 
+export interface ReplayCaseDetail {
+  case_id: string;
+  category: string | null;
+  status: string | null;
+}
+
 export interface ReplayListResponse {
   cases: string[];
+  details?: ReplayCaseDetail[];
 }
 
 export interface EvalsMetrics {
@@ -147,8 +164,20 @@ export interface EvalsResults {
   case_results?: unknown[];
 }
 
+/** Where an eval run happened: by hand on a laptop, or in GitHub Actions. */
+export interface EvalsRunSource {
+  kind: "local" | "ci";
+  workflow?: string | null;
+  event?: string | null;
+  ref?: string | null;
+  sha?: string | null;
+  run_id?: string | null;
+  run_url?: string | null;
+}
+
 export interface EvalsLatestResponse {
   file?: string;
+  source?: EvalsRunSource;
   results?: EvalsResults;
   error?: string;
 }

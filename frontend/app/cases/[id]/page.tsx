@@ -9,9 +9,11 @@ import {
   getReplayTrace,
   REPLAY_MODE,
   type CaseSummary,
+  type Escalation,
   type ReplayEvent,
 } from "@/lib/api";
-import ProgressStepper from "@/components/ProgressStepper";
+import EscalationNotice from "@/components/EscalationNotice";
+import ProgressStepper, { stepsCompletedBefore } from "@/components/ProgressStepper";
 import SuccessGauge from "@/components/SuccessGauge";
 
 const TERMINAL_STATUSES = new Set([
@@ -40,6 +42,8 @@ export default function CasePage({ params }: PageProps) {
   const [status, setStatus] = useState("CREATED");
   const [summary, setSummary] = useState<CaseSummary | null>(null);
   const [sseError, setSseError] = useState<string | null>(null);
+  // Set when the case went to human review before any draft was written.
+  const [escalation, setEscalation] = useState<Escalation | null>(null);
   const esRef = useRef<EventSource | null>(null);
 
   // Fetch summary whenever a stage completes
@@ -140,6 +144,20 @@ export default function CasePage({ params }: PageProps) {
   const isFailed = status === "NEEDS_HUMAN_REVIEW";
   const isApproved = status === "READY_TO_SEND";
 
+  // On escalation, ask the backend whether a draft exists and, if not, why.
+  useEffect(() => {
+    if (!isFailed) return;
+    let cancelled = false;
+    getCase(id)
+      .then((c) => {
+        if (!cancelled) setEscalation(c.escalation ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [id, isFailed]);
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-6">
       {/* Replay mode banner */}
@@ -166,7 +184,10 @@ export default function CasePage({ params }: PageProps) {
         <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-4">
           Analysis progress
         </div>
-        <ProgressStepper status={status} />
+        <ProgressStepper
+          status={status}
+          completedSteps={escalation ? stepsCompletedBefore(escalation.agent) : undefined}
+        />
 
         {sseError && (
           <div className="mt-4 rounded-md bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
@@ -181,7 +202,13 @@ export default function CasePage({ params }: PageProps) {
           </div>
         )}
 
-        {isTerminal && (
+        {isTerminal && escalation && (
+          <div className="mt-5">
+            <EscalationNotice caseId={id} escalation={escalation} />
+          </div>
+        )}
+
+        {isTerminal && !escalation && (
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             {isFailed ? (
               <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-800 flex-1">

@@ -37,6 +37,7 @@ sys.path.insert(0, str(_REPO_ROOT / "backend"))
 from db import AsyncSessionFactory
 from db.models import AgentRun, Case, Draft
 from services.case_summary import get_case_summary
+from services.tracing import run_order
 
 logger = logging.getLogger("record_replay")
 
@@ -62,31 +63,39 @@ def _make_events(case_status: str, success_prob: float | None) -> list[dict]:
 
     The events array mirrors what the SSE stream emits during a live pipeline
     run so the frontend's replay mode can replay the progress stepper.
+    Postgres stores statuses lowercase (``awaiting_approval``); the events use
+    the uppercase form the UI compares against.
     """
+    status = str(case_status).upper()
     events: list[dict] = []
     elapsed = 0
 
-    # Emit each intermediate status up to the final recorded status
-    for step_status in _PIPELINE_STATUSES:
-        events.append({"elapsed_ms": elapsed, "type": "status", "status": step_status})
-        elapsed += _STEP_MS
-        if step_status == case_status:
-            break
-
-    # Terminal "done" event when pipeline succeeded
-    if case_status == "AWAITING_APPROVAL":
+    if status == "NEEDS_HUMAN_REVIEW":
+        # Escalated runs: show the first step, then the escalation.
+        events.append({"elapsed_ms": 0, "type": "status", "status": _PIPELINE_STATUSES[0]})
         events.append({
-            "elapsed_ms": elapsed,
-            "type": "done",
-            "status": "AWAITING_APPROVAL",
-            "success_prob": success_prob,
-        })
-    elif case_status == "NEEDS_HUMAN_REVIEW":
-        events.append({
-            "elapsed_ms": elapsed,
+            "elapsed_ms": _STEP_MS,
             "type": "needs_review",
             "status": "NEEDS_HUMAN_REVIEW",
         })
+        return events
+
+    # Every other recorded status got through drafting to approval.
+    for step_status in _PIPELINE_STATUSES:
+        events.append({"elapsed_ms": elapsed, "type": "status", "status": step_status})
+        elapsed += _STEP_MS
+        if step_status == status:
+            break
+
+    events.append({
+        "elapsed_ms": elapsed,
+        "type": "done",
+        "status": "AWAITING_APPROVAL",
+        "success_prob": success_prob,
+    })
+    if status in ("READY_TO_SEND", "CLOSED"):
+        # The user approved the draft after the pipeline finished.
+        events.append({"elapsed_ms": elapsed + _STEP_MS, "type": "status", "status": status})
 
     return events
 
@@ -105,7 +114,7 @@ async def _record_case(case_id: str) -> None:
         runs_result = await session.execute(
             select(AgentRun)
             .where(AgentRun.case_id == case_id)
-            .order_by(AgentRun.latency_ms)
+            .order_by(*run_order())
         )
         runs = runs_result.scalars().all()
 
@@ -118,6 +127,7 @@ async def _record_case(case_id: str) -> None:
                 "latency_ms": r.latency_ms,
                 "cost_usd": float(r.cost_usd) if r.cost_usd is not None else None,
                 "trace_id": r.trace_id,
+                "started_at": r.started_at.isoformat() if r.started_at else None,
             }
             for r in runs
         ]

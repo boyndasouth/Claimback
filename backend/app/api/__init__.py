@@ -36,7 +36,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import CaseContext, CaseStatus
 from db import get_session
 from db.models import AgentRun, Case, Draft
+from services.approval import approval_blocker
+from services.intake import create_case
 from services.rate_limiter import check_rate_limit, retry_after_seconds
+from services.tracing import run_order
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +82,13 @@ class RunPipelineRequest(BaseModel):
     denial_text: str = ""
 
 
+class Escalation(BaseModel):
+    """Why a case went to human review before any draft existed."""
+
+    agent: str | None = None  # the failing agent, if a traced run recorded the error
+    error: str | None = None  # that run's error, trimmed for display
+
+
 class CaseStateResponse(BaseModel):
     case_id: str
     status: str
@@ -87,6 +97,8 @@ class CaseStateResponse(BaseModel):
     draft: str | None = None
     draft_version: int | None = None
     grounding_passed: bool | None = None
+    # Set only for needs_human_review cases that have no draft.
+    escalation: Escalation | None = None
 
 
 class PatchDraftRequest(BaseModel):
@@ -304,14 +316,8 @@ async def api_cases_create(
             detail="Rate limit exceeded — 30 case creations per hour per IP",
             headers={"Retry-After": str(retry_after_seconds(key))},
         )
-    case = Case(
-        id=str(uuid.uuid4()),
-        user_id=body.user_id,
-        status=CaseStatus.CREATED,
-    )
-    session.add(case)
-    await session.commit()
-    return CreateCaseResponse(case_id=case.id, status=case.status)
+    case_id = await create_case(session, body.user_id, source="api")
+    return CreateCaseResponse(case_id=case_id, status=CaseStatus.CREATED)
 
 
 @router.post(
@@ -413,6 +419,10 @@ async def api_cases_get(
     if draft and draft.grounding_report:
         grounding_passed = bool(draft.grounding_report.get("passed"))
 
+    escalation: Escalation | None = None
+    if case.status == CaseStatus.NEEDS_HUMAN_REVIEW and draft is None:
+        escalation = await _find_escalation(case_id, session)
+
     return CaseStateResponse(
         case_id=case.id,
         status=case.status,
@@ -421,7 +431,36 @@ async def api_cases_get(
         draft=draft.body if draft else None,
         draft_version=draft.version if draft else None,
         grounding_passed=grounding_passed,
+        escalation=escalation,
     )
+
+
+# Pydantic validation errors echo the offending value; drop it, and the docs
+# link, before an error is shown in the UI.
+_INPUT_VALUE = re.compile(r",\s*input_value=.*?, input_type=\w+")
+_DOCS_LINE = re.compile(r"\n\s*For further information visit \S+")
+_MAX_ERROR_CHARS = 300
+
+
+def _display_error(raw: str) -> str:
+    text = _DOCS_LINE.sub("", _INPUT_VALUE.sub("", raw)).strip()
+    if len(text) > _MAX_ERROR_CHARS:
+        text = text[: _MAX_ERROR_CHARS - 1].rstrip() + "…"
+    return text
+
+
+async def _find_escalation(case_id: str, session: AsyncSession) -> Escalation:
+    """Name the last traced agent run that failed, if any."""
+    runs = (
+        await session.execute(
+            select(AgentRun).where(AgentRun.case_id == case_id).order_by(*run_order())
+        )
+    ).scalars().all()
+    for run in reversed(runs):
+        error = run.output.get("error") if isinstance(run.output, dict) else None
+        if error:
+            return Escalation(agent=run.agent, error=_display_error(str(error)))
+    return Escalation()
 
 
 @router.get(
@@ -671,6 +710,9 @@ async def api_cases_approve(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="No draft found for this case",
         )
+    blocker = approval_blocker(case, draft)
+    if blocker is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=blocker)
 
     draft.approved_by = body.approved_by
     draft.approved_at = datetime.now(UTC)
@@ -689,7 +731,10 @@ async def api_cases_trace(
     case_id: str,
     session: AsyncSession = Depends(get_session),
 ) -> dict[str, Any]:
-    """Return all agent_runs for this case, ordered by latency for timeline view."""
+    """Return all agent_runs for this case in the order they started.
+
+    Runs recorded before ``started_at`` existed sort last (by latency).
+    """
     result = await session.execute(select(Case).where(Case.id == case_id))
     case = result.scalar_one_or_none()
     if case is None:
@@ -698,7 +743,7 @@ async def api_cases_trace(
     runs_result = await session.execute(
         select(AgentRun)
         .where(AgentRun.case_id == case_id)
-        .order_by(AgentRun.latency_ms)
+        .order_by(*run_order())
     )
     runs = runs_result.scalars().all()
 
@@ -713,6 +758,7 @@ async def api_cases_trace(
                 "latency_ms": r.latency_ms,
                 "cost_usd": float(r.cost_usd) if r.cost_usd is not None else None,
                 "trace_id": r.trace_id,
+                "started_at": r.started_at.isoformat() if r.started_at else None,
             }
             for r in runs
         ],
@@ -731,6 +777,10 @@ async def api_evals_latest() -> dict[str, Any]:
     main runs; ``eval_e2e_*`` / ``eval_writer_guardian_*`` / ``eval_scorer_*``
     have other metrics. Sorted by name, which is the run time: file mtimes are
     all equal after a fresh clone.
+
+    ``source`` says where that run happened: ``{"kind": "local"}`` for a run
+    someone committed by hand, or ``{"kind": "ci", "run_url": ...}`` for one the
+    nightly evals-full workflow committed.
     """
     if not _EVALS_RESULTS.exists():
         return {"error": "No eval results found", "results": []}
@@ -746,9 +796,11 @@ async def api_evals_latest() -> dict[str, Any]:
     latest = result_files[0]
     try:
         data = json.loads(latest.read_text(encoding="utf-8"))
-        return {"file": latest.name, "results": data}
     except Exception as exc:
         return {"error": str(exc), "file": latest.name}
+    # Runs saved before evals.run recorded a source were all local runs.
+    source = data.get("source") if isinstance(data, dict) else None
+    return {"file": latest.name, "source": source or {"kind": "local"}, "results": data}
 
 
 # ── Replay endpoints (§7.1, Day 7) ────────────────────────────────────────────
@@ -761,12 +813,29 @@ _REPLAY_DIR = _REPO_ROOT / "replay"
     operation_id="api_replay_list",
     summary="List available replay fixture case IDs",
 )
-async def api_replay_list() -> dict[str, list[str]]:
-    """Return a list of case IDs that have recorded replay fixtures."""
+async def api_replay_list() -> dict[str, Any]:
+    """Return the case IDs that have recorded replay fixtures.
+
+    ``details`` carries each fixture's denial category and final status so the
+    replay picker can label the recorded cases instead of showing bare UUIDs.
+    """
     if not _REPLAY_DIR.exists():
-        return {"cases": []}
-    cases = [p.stem for p in sorted(_REPLAY_DIR.glob("*.json"))]
-    return {"cases": cases}
+        return {"cases": [], "details": []}
+    cases: list[str] = []
+    details: list[dict[str, Any]] = []
+    for path in sorted(_REPLAY_DIR.glob("*.json")):
+        cases.append(path.stem)
+        try:
+            case = json.loads(path.read_text(encoding="utf-8")).get("case", {})
+        except Exception as exc:
+            logger.warning("Unreadable replay fixture %s: %s", path, exc)
+            case = {}
+        details.append({
+            "case_id": path.stem,
+            "category": case.get("category"),
+            "status": case.get("status"),
+        })
+    return {"cases": cases, "details": details}
 
 
 @router.get(

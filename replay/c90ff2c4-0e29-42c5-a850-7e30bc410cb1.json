@@ -1,0 +1,328 @@
+{
+  "case": {
+    "case_id": "c90ff2c4-0e29-42c5-a850-7e30bc410cb1",
+    "status": "awaiting_approval",
+    "category": "out_of_network",
+    "success_prob": 0.3820058600325137,
+    "draft": "Date: November 30, 2026\n\nRe: Claim CLM-027E789C \u2013 Service Date 2025-09-02 \u2013 CPT 74177, 88141\n\nI am writing to appeal the denial dated 2025\u201110\u201117.\n\n### Grounds for Appeal\nThe denial states that the facility where services were rendered is not an approved in\u2011network facility. Under my plan, out\u2011of\u2011network specialist services are covered only for emergency conditions or when no in\u2011network provider is reasonably available [S1]. The plan also specifies that a referral from my primary care physician is not required for specialist visits [S1]. Accordingly, I request that the claim be reviewed under the provision allowing out\u2011of\u2011network coverage when an in\u2011network provider is not reasonably available.\n\n### Supporting Documents I Will Provide\n| Item | Description |\n|------|-------------|\n| E2 | Documentation showing that no in\u2011network provider was reasonably available for CPT\u202f74177 and CPT\u202f88141 on the service date |\n| E1 | Letter from my primary care physician confirming that a referral was not required |\n| E3 | Updated claim with a valid ICD\u201110 diagnosis code supporting CPT\u202f88141 |\n| E4 | Statement confirming compliance with the internal appeal timeframe |\n| E5 | Summary of out\u2011of\u2011pocket costs and deductible payments |\n\n### Requested Action\nPlease reverse the denial and reprocess Claim CLM-027E789C according to my plan\u2019s benefit provisions.\n\n### Deadlines and Next Steps\nA written appeal must be submitted within 60 days of receiving the denial notice [S5]. The internal appeal deadline for this case is April\u202f15,\u202f2026. If this decision remains unfavorable, I understand I have the right to request an external review by May\u202f30,\u202f2026.\n\nSincerely,\n[Patient name]",
+    "draft_version": 3,
+    "grounding_passed": true
+  },
+  "trace": {
+    "case_id": "c90ff2c4-0e29-42c5-a850-7e30bc410cb1",
+    "agents": [
+      {
+        "agent": "regulation_deadline",
+        "input_hash": "dba00405c5da3a9a",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "code_validator",
+        "input_hash": "5567972bc24dc016",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "followup_tracker",
+        "input_hash": "959277b1657f4f18",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 16,
+        "cost_usd": 0.0,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "policy_retriever",
+        "input_hash": "5567972bc24dc016",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 141,
+        "cost_usd": 0.0,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "denial_classifier",
+        "input_hash": "5567972bc24dc016",
+        "tokens_in": 588,
+        "tokens_out": 41,
+        "latency_ms": 500,
+        "cost_usd": 7.1e-05,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "pii_redactor",
+        "input_hash": "5567972bc24dc016",
+        "tokens_in": 731,
+        "tokens_out": 144,
+        "latency_ms": 1656,
+        "cost_usd": 0.000116,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "success_scorer",
+        "input_hash": "4eb44eaec755f2dd",
+        "tokens_in": 297,
+        "tokens_out": 144,
+        "latency_ms": 1766,
+        "cost_usd": 7.3e-05,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "evidence_builder",
+        "input_hash": "d2690b59e20e486f",
+        "tokens_in": 1292,
+        "tokens_out": 307,
+        "latency_ms": 3391,
+        "cost_usd": 0.000221,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "document_extractor",
+        "input_hash": "652b8cd48b920864",
+        "tokens_in": 1194,
+        "tokens_out": 272,
+        "latency_ms": 3530,
+        "cost_usd": 0.000201,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "f59e6c18a39dc57d",
+        "tokens_in": 1842,
+        "tokens_out": 237,
+        "latency_ms": 4282,
+        "cost_usd": 0.000255,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "bdcaf365f6eb0e9f",
+        "tokens_in": 1923,
+        "tokens_out": 255,
+        "latency_ms": 4405,
+        "cost_usd": 0.000269,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "0a0824ed4e911d91",
+        "tokens_in": 2078,
+        "tokens_out": 356,
+        "latency_ms": 7063,
+        "cost_usd": 0.000315,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "9df859891880182a",
+        "tokens_in": 2518,
+        "tokens_out": 1669,
+        "latency_ms": 16875,
+        "cost_usd": 0.000752,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "e4df6956a045896d",
+        "tokens_in": 1947,
+        "tokens_out": 1679,
+        "latency_ms": 65235,
+        "cost_usd": 0.000698,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "3c66508e0b3c6a62",
+        "tokens_in": 2717,
+        "tokens_out": 2196,
+        "latency_ms": 110375,
+        "cost_usd": 0.000931,
+        "trace_id": "6b1b4d49-6eb9-427e-9bfa-5671f36cacf3"
+      }
+    ]
+  },
+  "summary": {
+    "explanation": "The denial cites the facility as not an approved in-network provider, directly referencing CO-100.",
+    "appeal_plan": {
+      "internal_appeal_deadline": "2026-04-15",
+      "external_review_available": true,
+      "external_review_deadline": "2026-05-30",
+      "expedited_eligible": false,
+      "rule_sources": [
+        {
+          "clause_id": "NY",
+          "doc_id": "state_rules_fixture",
+          "section": "New York",
+          "text": "Internal appeal deadline: 180 days. External review: 45 days."
+        }
+      ]
+    },
+    "evidence_checklist": {
+      "items": [
+        {
+          "item_id": "E1",
+          "description": "Obtain referral letter from PCP",
+          "rationale": "Clause 2.3 requires referral for in-network specialist; out-of-network claim lacks this.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E2",
+          "description": "Gather documentation of no in-network availability",
+          "rationale": "Clause 2.3 allows out-of-network only when no in-network provider is reasonably available.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E3",
+          "description": "Submit CPT 88141 with valid ICD-10 code",
+          "rationale": "Coding issue shows no diagnosis supports 88141; provide appropriate diagnosis.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E4",
+          "description": "File appeal within 60 days of denial",
+          "rationale": "Clause 9.1 mandates 60-day written appeal to avoid untimely denial (CO-29).",
+          "priority": "high"
+        },
+        {
+          "item_id": "E5",
+          "description": "Include out-of-pocket costs and deductible payments",
+          "rationale": "Clause 7 shows high out-of-network costs; demonstrate financial hardship.",
+          "priority": "low"
+        }
+      ]
+    },
+    "code_issues": [
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "88141",
+        "icd10_code": null,
+        "message": "CPT 88141 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:88141",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 88141 has no entries in the valid_pairs reference table."
+        }
+      }
+    ],
+    "success_estimate": {
+      "probability": 0.3820058600325137,
+      "top_factors": [
+        [
+          "plan_employer",
+          -0.1018
+        ],
+        [
+          "billed_amount",
+          0.085
+        ],
+        [
+          "cat_out_of_network",
+          0.0
+        ]
+      ],
+      "explanation": "This appeal has a 38.2% probability of success, which is considered low, based on a statistical estimate derived from synthetic training data. The primary factor lowering the likelihood of success is the plan being employer-provided, which has a negative impact of -0.102, indicating that employer-sponsored plans tend to have less favorable outcomes in appeals. Conversely, the billed amount of $3,476.66 positively influences the probability with an impact of +0.085, suggesting that higher billed amounts may be more likely to be reconsidered. Additionally, the denial category being \"out_of_network\" has a neutral impact of +0.000, meaning it neither significantly helps nor hinders the appeal's success."
+    }
+  },
+  "draft": {
+    "case_id": "c90ff2c4-0e29-42c5-a850-7e30bc410cb1",
+    "version": 3,
+    "body_markdown": "Date: November 30, 2026\n\nRe: Claim CLM-027E789C \u2013 Service Date 2025-09-02 \u2013 CPT 74177, 88141\n\nI am writing to appeal the denial dated 2025\u201110\u201117.\n\n### Grounds for Appeal\nThe denial states that the facility where services were rendered is not an approved in\u2011network facility. Under my plan, out\u2011of\u2011network specialist services are covered only for emergency conditions or when no in\u2011network provider is reasonably available [S1]. The plan also specifies that a referral from my primary care physician is not required for specialist visits [S1]. Accordingly, I request that the claim be reviewed under the provision allowing out\u2011of\u2011network coverage when an in\u2011network provider is not reasonably available.\n\n### Supporting Documents I Will Provide\n| Item | Description |\n|------|-------------|\n| E2 | Documentation showing that no in\u2011network provider was reasonably available for CPT\u202f74177 and CPT\u202f88141 on the service date |\n| E1 | Letter from my primary care physician confirming that a referral was not required |\n| E3 | Updated claim with a valid ICD\u201110 diagnosis code supporting CPT\u202f88141 |\n| E4 | Statement confirming compliance with the internal appeal timeframe |\n| E5 | Summary of out\u2011of\u2011pocket costs and deductible payments |\n\n### Requested Action\nPlease reverse the denial and reprocess Claim CLM-027E789C according to my plan\u2019s benefit provisions.\n\n### Deadlines and Next Steps\nA written appeal must be submitted within 60 days of receiving the denial notice [S5]. The internal appeal deadline for this case is April\u202f15,\u202f2026. If this decision remains unfavorable, I understand I have the right to request an external review by May\u202f30,\u202f2026.\n\nSincerely,\n[Patient name]",
+    "citations": {
+      "S1": {
+        "text": "2.3 Specialist Services\nVisits to in-network specialists are covered. A referral from your primary care physician (PCP) is not required for specialist visits. Out-of-network specialist services are covered only for emergency conditions or when no in-network provider is reasonably available.",
+        "doc_id": "8e4ceeeb-ea2d-523f-a0f9-d68835139118",
+        "section": "2.3 Specialist Services",
+        "clause_id": "2a64f8e9-89ea-4cc8-a899-f101c025071b"
+      },
+      "S5": {
+        "text": "9.1 Internal Appeal\nYou must submit a written appeal within 60 days of receiving the denial notice. Summit Care Insurance will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+        "doc_id": "8e4ceeeb-ea2d-523f-a0f9-d68835139118",
+        "section": "9.1 Internal Appeal",
+        "clause_id": "d73b1996-11bd-4443-81c0-b642324cca12"
+      }
+    },
+    "grounding_report": {
+      "passed": true,
+      "citations": {
+        "S1": {
+          "text": "2.3 Specialist Services\nVisits to in-network specialists are covered. A referral from your primary care physician (PCP) is not required for specialist visits. Out-of-network specialist services are covered only for emergency conditions or when no in-network provider is reasonably available.",
+          "doc_id": "8e4ceeeb-ea2d-523f-a0f9-d68835139118",
+          "section": "2.3 Specialist Services",
+          "clause_id": "2a64f8e9-89ea-4cc8-a899-f101c025071b"
+        },
+        "S5": {
+          "text": "9.1 Internal Appeal\nYou must submit a written appeal within 60 days of receiving the denial notice. Summit Care Insurance will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+          "doc_id": "8e4ceeeb-ea2d-523f-a0f9-d68835139118",
+          "section": "9.1 Internal Appeal",
+          "clause_id": "d73b1996-11bd-4443-81c0-b642324cca12"
+        }
+      },
+      "case_facts": {
+        "payer": "Summit Care Insurance",
+        "claim_id": "CLM-027E789C",
+        "cpt_codes": "74177, 88141",
+        "plan_type": "employer",
+        "denial_date": "2025-10-17",
+        "evidence_E1": "Obtain referral letter from PCP (high priority)",
+        "evidence_E2": "Gather documentation of no in-network availability (high priority)",
+        "evidence_E3": "Submit CPT 88141 with valid ICD-10 code (medium priority)",
+        "evidence_E4": "File appeal within 60 days of denial (high priority)",
+        "evidence_E5": "Include out-of-pocket costs and deductible payments (low priority)",
+        "icd10_codes": "C18.9, C18.9",
+        "service_date": "2025-09-02",
+        "billed_amount": "3476.66",
+        "coding_issue_1": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"88141\", \"icd10_code\": null, \"message\": \"CPT 88141 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:88141\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 88141 has no entries in the valid_pairs reference table.\"}}",
+        "denial_reason_code": "CO-100",
+        "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+        "external_review_deadline": "2026-05-30",
+        "internal_appeal_deadline": "2026-04-15",
+        "expedited_review_eligible": "False",
+        "external_review_available": "True"
+      },
+      "flagged_spans": [],
+      "groundedness_score": 1.0
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 0,
+      "type": "status",
+      "status": "EXTRACTING"
+    },
+    {
+      "elapsed_ms": 12000,
+      "type": "status",
+      "status": "ANALYZING"
+    },
+    {
+      "elapsed_ms": 24000,
+      "type": "status",
+      "status": "DRAFTING"
+    },
+    {
+      "elapsed_ms": 36000,
+      "type": "status",
+      "status": "VERIFYING"
+    },
+    {
+      "elapsed_ms": 48000,
+      "type": "status",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "elapsed_ms": 60000,
+      "type": "done",
+      "status": "AWAITING_APPROVAL",
+      "success_prob": 0.3820058600325137
+    }
+  ]
+}

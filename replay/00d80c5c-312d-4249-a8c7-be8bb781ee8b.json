@@ -1,0 +1,354 @@
+{
+  "case": {
+    "case_id": "00d80c5c-312d-4249-a8c7-be8bb781ee8b",
+    "status": "awaiting_approval",
+    "category": "administrative",
+    "success_prob": 0.3602071841178969,
+    "draft": "November 30, 2026\n\nRe: Claim ID CLM-084A6780\nDate of Service: July\u00a01\u00a02026\nCPT Codes: 76817,\u00a099429,\u00a099348\n\nDear Meridian Insurance Group,\n\nI am writing to appeal the denial dated July\u00a023\u00a02026.\n\nThe plan requires that claims be submitted within ninety (90) days of the date of service [S1]. I will provide copies of the original claim forms and submission timestamps to demonstrate compliance with this requirement.\n\nYou must submit a written appeal within sixty (60) days of receiving the denial notice [S2]. This letter is being sent before the internal\u2011appeal deadline of January\u00a019\u00a02027 as required [S2]. If this internal appeal does not result in a favorable decision, I understand I have the right to request an independent external review by March\u00a020\u00a02027 [S5].\n\nTo support this appeal I will provide:\n* The denial notice.\n* All claim forms that were submitted within the required ninety\u2011day window.\n* A physician\u2019s letter confirming medical necessity of the services.\n* Documentation of all dates of service and claim submission timestamps.\n* Copies of any Explanation of Benefits (EOB) statements received.\n\nBased on the above, I respectfully request that Meridian Insurance Group reverse the denial and reprocess Claim ID CLM\u2011084A6780 for payment in full.\n\nPlease confirm receipt of this appeal and advise me of any additional information needed.\n\nSincerely,\n\n[Patient name]",
+    "draft_version": 3,
+    "grounding_passed": true
+  },
+  "trace": {
+    "case_id": "00d80c5c-312d-4249-a8c7-be8bb781ee8b",
+    "agents": [
+      {
+        "agent": "regulation_deadline",
+        "input_hash": "53a60aaf742898e6",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "code_validator",
+        "input_hash": "e8e9c9735a022294",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "followup_tracker",
+        "input_hash": "e3e5ead01a63ff7c",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 16,
+        "cost_usd": 0.0,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "policy_retriever",
+        "input_hash": "e8e9c9735a022294",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 157,
+        "cost_usd": 0.0,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "pii_redactor",
+        "input_hash": "e8e9c9735a022294",
+        "tokens_in": 745,
+        "tokens_out": 2,
+        "latency_ms": 187,
+        "cost_usd": 7.5e-05,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "denial_classifier",
+        "input_hash": "e8e9c9735a022294",
+        "tokens_in": 599,
+        "tokens_out": 35,
+        "latency_ms": 483,
+        "cost_usd": 7e-05,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "b0424bc80653a3d1",
+        "tokens_in": 1966,
+        "tokens_out": 74,
+        "latency_ms": 1452,
+        "cost_usd": 0.000219,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "success_scorer",
+        "input_hash": "57051357ddcc9ebe",
+        "tokens_in": 295,
+        "tokens_out": 136,
+        "latency_ms": 1890,
+        "cost_usd": 7e-05,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "evidence_builder",
+        "input_hash": "a91dbcdf2b98d9d5",
+        "tokens_in": 1499,
+        "tokens_out": 303,
+        "latency_ms": 2953,
+        "cost_usd": 0.000241,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "document_extractor",
+        "input_hash": "28420d1cf66fa20a",
+        "tokens_in": 1200,
+        "tokens_out": 281,
+        "latency_ms": 3483,
+        "cost_usd": 0.000204,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "99c4f6b912034015",
+        "tokens_in": 2022,
+        "tokens_out": 230,
+        "latency_ms": 3858,
+        "cost_usd": 0.000271,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "f8b4c65194e9f8cf",
+        "tokens_in": 2027,
+        "tokens_out": 253,
+        "latency_ms": 14297,
+        "cost_usd": 0.000279,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "175342d4bcbd7008",
+        "tokens_in": 2757,
+        "tokens_out": 1461,
+        "latency_ms": 44047,
+        "cost_usd": 0.000714,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "90165248a537f5e4",
+        "tokens_in": 2160,
+        "tokens_out": 1847,
+        "latency_ms": 53985,
+        "cost_usd": 0.00077,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "8119c59e1c4592f1",
+        "tokens_in": 2729,
+        "tokens_out": 1982,
+        "latency_ms": 67733,
+        "cost_usd": 0.000867,
+        "trace_id": "a69f9361-48d3-491b-a32a-06ad1dbed67f"
+      }
+    ]
+  },
+  "summary": {
+    "explanation": "Denial cites missing or illegible required fields on the claim form.",
+    "appeal_plan": {
+      "internal_appeal_deadline": "2027-01-19",
+      "external_review_available": true,
+      "external_review_deadline": "2027-03-20",
+      "expedited_eligible": false,
+      "rule_sources": [
+        {
+          "clause_id": "US",
+          "doc_id": "state_rules_fixture",
+          "section": "Federal ERISA Default",
+          "text": "Internal appeal deadline: 180 days. External review: 60 days."
+        }
+      ]
+    },
+    "evidence_checklist": {
+      "items": [
+        {
+          "item_id": "E1",
+          "description": "Gather denial notice with CO-29 code",
+          "rationale": "Denial Code CO-29 proves untimely filing; shows insurer's administrative error.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E2",
+          "description": "Collect all claim forms submitted within 90 days",
+          "rationale": "Policy requires submission within 90 days; evidence refutes untimely claim claim.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E3",
+          "description": "Obtain physician's letter confirming medical necessity",
+          "rationale": "Policy defines 'medically necessary' services; physician attestation supports coverage.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E4",
+          "description": "Document all dates of service and claim submission dates",
+          "rationale": "Policy mandates 90-day filing; timestamps prove compliance or insurer delay.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E5",
+          "description": "Provide copies of Explanation of Benefits (EOB) showing denial",
+          "rationale": "EOB clarifies denial reason; required for internal appeal per Section 9.1.",
+          "priority": "low"
+        }
+      ]
+    },
+    "code_issues": [
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "99429",
+        "icd10_code": null,
+        "message": "CPT 99429 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:99429",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 99429 has no entries in the valid_pairs reference table."
+        }
+      },
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "99348",
+        "icd10_code": null,
+        "message": "CPT 99348 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:99348",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 99348 has no entries in the valid_pairs reference table."
+        }
+      }
+    ],
+    "success_estimate": {
+      "probability": 0.3602071841178969,
+      "top_factors": [
+        [
+          "plan_employer",
+          -0.1212
+        ],
+        [
+          "billed_amount",
+          0.0247
+        ],
+        [
+          "cat_administrative",
+          0.0
+        ]
+      ],
+      "explanation": "This appeal has a 36.0% probability of success, which is considered low, primarily due to the administrative nature of the denial, which statistically has little impact on the outcome. The billed amount of $5,573.83 slightly increases the likelihood of success, as higher amounts tend to be reviewed more favorably. However, the fact that the plan is provided through an employer decreases the probability, as employer plans often face stricter criteria. Additionally, the absence of expedited review eligibility further lowers the chances, as expedited reviews are typically more likely to succeed. This estimate is based on statistical analysis from synthetic training data and does not predict the insurer's final decision."
+    }
+  },
+  "draft": {
+    "case_id": "00d80c5c-312d-4249-a8c7-be8bb781ee8b",
+    "version": 3,
+    "body_markdown": "November 30, 2026\n\nRe: Claim ID CLM-084A6780\nDate of Service: July\u00a01\u00a02026\nCPT Codes: 76817,\u00a099429,\u00a099348\n\nDear Meridian Insurance Group,\n\nI am writing to appeal the denial dated July\u00a023\u00a02026.\n\nThe plan requires that claims be submitted within ninety (90) days of the date of service [S1]. I will provide copies of the original claim forms and submission timestamps to demonstrate compliance with this requirement.\n\nYou must submit a written appeal within sixty (60) days of receiving the denial notice [S2]. This letter is being sent before the internal\u2011appeal deadline of January\u00a019\u00a02027 as required [S2]. If this internal appeal does not result in a favorable decision, I understand I have the right to request an independent external review by March\u00a020\u00a02027 [S5].\n\nTo support this appeal I will provide:\n* The denial notice.\n* All claim forms that were submitted within the required ninety\u2011day window.\n* A physician\u2019s letter confirming medical necessity of the services.\n* Documentation of all dates of service and claim submission timestamps.\n* Copies of any Explanation of Benefits (EOB) statements received.\n\nBased on the above, I respectfully request that Meridian Insurance Group reverse the denial and reprocess Claim ID CLM\u2011084A6780 for payment in full.\n\nPlease confirm receipt of this appeal and advise me of any additional information needed.\n\nSincerely,\n\n[Patient name]",
+    "citations": {
+      "S1": {
+        "text": "Section 8: Claims Submission\nIn-network providers submit claims directly to Meridian Insurance Group. Members using out-of-network providers may need to submit claims within 90 days of the date of service. Failure to file within this period may result in denial of the claim as untimely (Denial Code: CO-29).",
+        "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+        "section": "Section 8: Claims Submission",
+        "clause_id": "b72b3e5d-e5f7-4f77-8a85-750379b555aa"
+      },
+      "S2": {
+        "text": "9.1 Internal Appeal\nYou must submit a written appeal within 60 days of receiving the denial notice. Meridian Insurance Group will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+        "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+        "section": "9.1 Internal Appeal",
+        "clause_id": "d4f06edc-54db-4c75-9f81-513e578e71bc"
+      },
+      "S5": {
+        "text": "Section 9: Grievances and Appeals\nIf your claim is denied, you have the right to file an internal appeal and, if applicable, request an independent external review.",
+        "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+        "section": "Section 9: Grievances and Appeals",
+        "clause_id": "18e0544c-30c0-46dc-a26b-3e3f656a61b4"
+      }
+    },
+    "grounding_report": {
+      "passed": true,
+      "citations": {
+        "S1": {
+          "text": "Section 8: Claims Submission\nIn-network providers submit claims directly to Meridian Insurance Group. Members using out-of-network providers may need to submit claims within 90 days of the date of service. Failure to file within this period may result in denial of the claim as untimely (Denial Code: CO-29).",
+          "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+          "section": "Section 8: Claims Submission",
+          "clause_id": "b72b3e5d-e5f7-4f77-8a85-750379b555aa"
+        },
+        "S2": {
+          "text": "9.1 Internal Appeal\nYou must submit a written appeal within 60 days of receiving the denial notice. Meridian Insurance Group will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+          "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+          "section": "9.1 Internal Appeal",
+          "clause_id": "d4f06edc-54db-4c75-9f81-513e578e71bc"
+        },
+        "S5": {
+          "text": "Section 9: Grievances and Appeals\nIf your claim is denied, you have the right to file an internal appeal and, if applicable, request an independent external review.",
+          "doc_id": "308b8aac-6d88-5ee2-ac22-ce86133949c7",
+          "section": "Section 9: Grievances and Appeals",
+          "clause_id": "18e0544c-30c0-46dc-a26b-3e3f656a61b4"
+        }
+      },
+      "case_facts": {
+        "payer": "Meridian Insurance Group",
+        "claim_id": "CLM-084A6780",
+        "cpt_codes": "76817, 99429, 99348",
+        "plan_type": "employer",
+        "denial_date": "2026-07-23",
+        "evidence_E1": "Gather denial notice with CO-29 code (high priority)",
+        "evidence_E2": "Collect all claim forms submitted within 90 days (high priority)",
+        "evidence_E3": "Obtain physician's letter confirming medical necessity (medium priority)",
+        "evidence_E4": "Document all dates of service and claim submission dates (medium priority)",
+        "evidence_E5": "Provide copies of Explanation of Benefits (EOB) showing denial (low priority)",
+        "icd10_codes": "O34.21, O34.21, O34.21",
+        "service_date": "2026-07-01",
+        "billed_amount": "5573.83",
+        "coding_issue_1": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"99429\", \"icd10_code\": null, \"message\": \"CPT 99429 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:99429\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 99429 has no entries in the valid_pairs reference table.\"}}",
+        "coding_issue_2": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"99348\", \"icd10_code\": null, \"message\": \"CPT 99348 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:99348\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 99348 has no entries in the valid_pairs reference table.\"}}",
+        "denial_reason_code": "CO-125",
+        "denial_reason_text": "Claim form is incomplete \u2014 required fields are missing or illegible.",
+        "external_review_deadline": "2027-03-20",
+        "internal_appeal_deadline": "2027-01-19",
+        "expedited_review_eligible": "False",
+        "external_review_available": "True"
+      },
+      "flagged_spans": [],
+      "groundedness_score": 1.0
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 0,
+      "type": "status",
+      "status": "EXTRACTING"
+    },
+    {
+      "elapsed_ms": 12000,
+      "type": "status",
+      "status": "ANALYZING"
+    },
+    {
+      "elapsed_ms": 24000,
+      "type": "status",
+      "status": "DRAFTING"
+    },
+    {
+      "elapsed_ms": 36000,
+      "type": "status",
+      "status": "VERIFYING"
+    },
+    {
+      "elapsed_ms": 48000,
+      "type": "status",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "elapsed_ms": 60000,
+      "type": "done",
+      "status": "AWAITING_APPROVAL",
+      "success_prob": 0.3602071841178969
+    }
+  ]
+}

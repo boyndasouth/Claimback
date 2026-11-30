@@ -107,6 +107,10 @@ class AgentRun(Base):
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     cost_usd: Mapped[float | None] = mapped_column(Numeric(12, 6), nullable=True)
     trace_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    # When the agent started (UTC). NULL for rows recorded before migration 0003.
+    started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     case: Mapped[Case] = relationship(back_populates="agent_runs")
 

@@ -10,6 +10,12 @@ function formatMs(ms: number): string {
   return `${ms}ms`;
 }
 
+/** Start offset of a run from the first timed run, e.g. "+12.4s". */
+function formatOffset(startedAt: string | null | undefined, t0: number | null): string {
+  if (!startedAt || t0 === null) return "—";
+  return `+${formatMs(Math.max(0, Date.parse(startedAt) - t0))}`;
+}
+
 function formatCost(usd: number | null): string {
   if (usd === null) return "—";
   if (usd < 0.001) return "<$0.001";
@@ -36,6 +42,11 @@ export default async function TracePage({ params }: PageProps) {
     0
   );
   const totalLatency = agents.reduce((s, a) => s + a.latency_ms, 0);
+  const startTimes = agents
+    .map((a) => (a.started_at ? Date.parse(a.started_at) : NaN))
+    .filter((t) => !Number.isNaN(t));
+  const t0 = startTimes.length > 0 ? Math.min(...startTimes) : null;
+  const untimedRuns = agents.filter((a) => !a.started_at).length;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
@@ -61,6 +72,22 @@ export default async function TracePage({ params }: PageProps) {
         </div>
       )}
 
+      {/* Agent 1 of 13 (SPEC §5) runs inside watsonx Orchestrate, out of the
+          backend's sight, so it has no row here. */}
+      <div className="rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-600">
+        <span className="font-semibold text-gray-800">Supervisor</span>{" "}
+        runs in watsonx Orchestrate, not traced here. It routes chat turns to
+        the tools below; its own steps are visible only in Orchestrate.
+      </div>
+
+      {untimedRuns > 0 && agents.length > 0 && (
+        <p className="text-xs text-gray-500">
+          {untimedRuns === agents.length
+            ? "These runs were recorded before start times were stored, so they are ordered by latency, not run order."
+            : `${untimedRuns} run(s) were recorded before start times were stored; they are listed last, by latency.`}
+        </p>
+      )}
+
       {agents.length === 0 && !fetchError && (
         <div className="card text-sm text-gray-500">
           No agent runs recorded yet. The pipeline may not have completed.
@@ -74,6 +101,7 @@ export default async function TracePage({ params }: PageProps) {
               <tr>
                 <th className="px-4 py-3 text-left">#</th>
                 <th className="px-4 py-3 text-left">Agent</th>
+                <th className="px-4 py-3 text-right">Started</th>
                 <th className="px-4 py-3 text-right">Tokens in</th>
                 <th className="px-4 py-3 text-right">Tokens out</th>
                 <th className="px-4 py-3 text-right">Latency</th>
@@ -83,12 +111,20 @@ export default async function TracePage({ params }: PageProps) {
             </thead>
             <tbody className="divide-y divide-gray-100 bg-white">
               {agents.map((agent, i) => (
-                <tr key={agent.trace_id} className="hover:bg-gray-50">
+                <tr key={`${agent.trace_id}-${i}`} className="hover:bg-gray-50">
                   <td className="px-4 py-3 text-gray-400 tabular-nums">
                     {i + 1}
                   </td>
                   <td className="px-4 py-3 font-medium text-gray-900">
                     {agent.agent}
+                    {agent.agent === "intake" && (
+                      <span className="ml-2 text-xs font-normal text-gray-400">
+                        case created, no model call
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums text-gray-500">
+                    {formatOffset(agent.started_at, t0)}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums text-gray-700">
                     {agent.tokens_in.toLocaleString()}
@@ -110,7 +146,7 @@ export default async function TracePage({ params }: PageProps) {
             </tbody>
             <tfoot className="bg-gray-50 font-semibold text-xs">
               <tr>
-                <td className="px-4 py-3 text-gray-500 uppercase tracking-wide" colSpan={2}>
+                <td className="px-4 py-3 text-gray-500 uppercase tracking-wide" colSpan={3}>
                   Total
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-gray-900">
@@ -139,8 +175,8 @@ export default async function TracePage({ params }: PageProps) {
             Input hashes (idempotency keys)
           </summary>
           <ul className="mt-3 space-y-1 font-mono text-gray-500">
-            {agents.map((a) => (
-              <li key={a.trace_id}>
+            {agents.map((a, i) => (
+              <li key={`${a.trace_id}-${i}`}>
                 <span className="font-semibold text-gray-700">{a.agent}</span>:{" "}
                 {a.input_hash}
               </li>

@@ -7,20 +7,31 @@ import {
   runPipeline,
   listReplayCases,
   REPLAY_MODE,
+  type ReplayCaseDetail,
 } from "@/lib/api";
 import { SAMPLE_DENIAL } from "@/lib/sampleDenial";
 
 
 // ── Replay-mode case picker ───────────────────────────────────────────────────
 
+function humanise(value: string): string {
+  const words = value.replace(/_/g, " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 function ReplayPicker() {
   const router = useRouter();
-  const [cases, setCases] = useState<string[]>([]);
+  const [cases, setCases] = useState<ReplayCaseDetail[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     listReplayCases()
-      .then((r) => setCases(r.cases))
+      .then((r) =>
+        setCases(
+          r.details ??
+            r.cases.map((case_id) => ({ case_id, category: null, status: null })),
+        ),
+      )
       .catch(() => setCases([]))
       .finally(() => setLoading(false));
   }, []);
@@ -51,15 +62,22 @@ function ReplayPicker() {
         </div>
       ) : (
         <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 overflow-hidden">
-          {cases.map((caseId) => (
-            <li key={caseId}>
+          {cases.map((c) => (
+            <li key={c.case_id}>
               <button
-                onClick={() => router.push(`/cases/${caseId}`)}
+                onClick={() => router.push(`/cases/${c.case_id}`)}
                 className="w-full text-left px-4 py-3 text-sm hover:bg-gray-50 transition-colors"
               >
-                <span className="font-mono text-gray-700">{caseId}</span>
-                <span className="ml-3 text-xs text-gray-400">
-                  → View analysis &amp; draft
+                <span className="font-medium text-gray-900">
+                  {c.category ? humanise(c.category) : "Recorded case"}
+                </span>
+                {c.status && (
+                  <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600">
+                    {humanise(c.status)}
+                  </span>
+                )}
+                <span className="block font-mono text-xs text-gray-400 mt-0.5">
+                  {c.case_id}
                 </span>
               </button>
             </li>

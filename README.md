@@ -243,6 +243,8 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 - Success Scorer, 50 held-out cases: `evals/results/eval_scorer_2026-11-29.json`
 - End-to-end latency and cost, 20 cases through the live API (`python evals/eval_e2e.py --n 20`, 2026-11-30): `evals/results/eval_e2e_2026-11-30_record-date-check.json` (with the record-date check); before it: `evals/results/eval_e2e_2026-11-30_before-date-check.json`, where 16 of 20 escalated to human review; the Guardian flags on those are mostly deadline sentences whose own reason says the case record supports them, plus some real writer drift (added filing-limit or prior-authorization claims, expedited requests when ineligible).
 
+**The `/evals` page** shows the newest main run (`python -m evals.run`, timestamp-named file) in `evals/results/` and says where it came from: a local run committed by hand, or a CI run. The nightly `evals-full` workflow commits its main result file to the default branch, and each result records its source (workflow, event, run URL), so once it has run with the watsonx secrets set, the page shows that run with a link to it. The CI run uses 30 cases and SQLite with no ingested policies, so its retrieval-dependent numbers are not comparable with the 200-case local runs above. The smoke job in `ci.yml` uses synthetic fixtures without watsonx and only uploads an artifact; it never reaches the page.
+
 ---
 
 ## Limitations
@@ -270,11 +272,23 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 1. Set `NEXT_PUBLIC_REPLAY_MODE=true` in Vercel → Settings → Environment Variables.
 2. Redeploy. The `/cases/new` page will show a sample-case picker instead of the upload form.
 
+**What's recorded:** five real pipeline runs, each saved as `replay/<case_id>.json` and labelled in the picker by denial category:
+
+| Case ID | Category | Final status |
+|---|---|---|
+| `ed077813-c05a-4ec6-b762-3eb794018992` | prior_authorization | ready_to_send (approved in the UI) |
+| `1431c3ad-3f15-4894-acb7-b4f7e001a5e3` | medical_necessity | awaiting_approval |
+| `c90ff2c4-0e29-42c5-a850-7e30bc410cb1` | out_of_network | awaiting_approval |
+| `00d80c5c-312d-4249-a8c7-be8bb781ee8b` | administrative | awaiting_approval |
+| `3b310a85-eefd-4b2a-9498-5721068f6a29` | not_covered_benefit | awaiting_approval |
+
+The case, trace, summary and draft (with citations) come straight from Postgres. The progress `events` are synthetic: evenly spaced status steps, because live SSE timings are not stored.
+
 **How to record new fixtures:**
 1. Run a live pipeline with watsonx credentials active: `make dev` then submit a case.
 2. Note the case UUID from the API response.
 3. `make record-replay CASE_IDS="<uuid1> <uuid2> <uuid3> <uuid4> <uuid5>"`
-4. Commit the resulting `replay/*.json` files to git.
+4. Delete any fixtures you no longer want listed, then commit the resulting `replay/*.json` files to git.
 
 ---
 
@@ -307,11 +321,11 @@ Open `orchestrate/tools/claimback_openapi.json` and replace the placeholder
 
 ```json
 "servers": [
-  { "url": "https://claimback-api.onrender.com", "description": "..." }
+  { "url": "https://claimback-backend-xxxx.onrender.com", "description": "..." }
 ]
 ```
 
-For local testing use `http://localhost:8000`. Commit the change before importing.
+Render adds a random suffix to the service name, so copy the exact URL from the service page in the Render dashboard (`https://claimback-backend-<suffix>.onrender.com`); `claimback-backend.onrender.com` without it is not your service. Orchestrate runs in IBM's cloud and can't reach `http://localhost:8000`, so local testing of the chat needs a public URL (a tunnel). Commit the change before importing.
 
 Alternatively, regenerate the file from a running backend:
 
@@ -372,7 +386,19 @@ Open the Orchestrate chat interface and send these messages in order:
 
 4. "Explain the denial for case <case_id>"
    → Should return the denial category and plain-language explanation
+
+5. "Show me the appeal draft for case <case_id>"   (once status is awaiting_approval)
+   → Should return the draft verbatim
+
+6. "I approve the draft for case <case_id>"
+   → explainer_agent calls case_approve; status becomes ready_to_send
 ```
+
+Approval goes through `explainer_agent`, which only calls `case_approve` on an
+explicit approval for an `awaiting_approval` case whose draft passed the
+groundedness check. Checked on 2026-11-30 against the Render backend: a sample
+letter sent in the embedded chat reached `awaiting_approval`, and the approval
+message moved it to `ready_to_send`.
 
 This confirms the Day 4 acceptance criterion: create → run → status → explain all
 route through the supervisor → collaborator → backend tool chain.
@@ -424,7 +450,7 @@ See [`SPEC.md`](SPEC.md) for full technical specification.
 
    | Variable | Value |
    |---|---|
-   | `NEXT_PUBLIC_API_URL` | Your Render backend URL, e.g. `https://claimback-api.onrender.com` |
+   | `NEXT_PUBLIC_API_URL` | Your Render backend URL, e.g. `https://claimback-backend-xxxx.onrender.com` |
    | `NEXT_PUBLIC_REPLAY_MODE` | `false` (set to `true` after trial expires) |
    | `NEXT_PUBLIC_WXO_ORCHESTRATION_ID`, `NEXT_PUBLIC_WXO_HOST_URL`, `NEXT_PUBLIC_WXO_CRN`, `NEXT_PUBLIC_WXO_AGENT_ID`, `NEXT_PUBLIC_WXO_AGENT_ENVIRONMENT_ID` | From the Orchestrate embed snippet (optional — see "Embedded Orchestrate chat") |
 
