@@ -28,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import CaseContext, CaseStatus
 from db import get_session
 from db.models import Case, Draft, Reminder
+from services.intake import create_case
 
 from .auth import verify_api_key
 
@@ -248,14 +249,8 @@ async def case_create(
     session: AsyncSession = Depends(get_session),
 ) -> CaseCreateResponse:
     """Insert a new case row and return its UUID."""
-    case = Case(
-        id=str(uuid.uuid4()),
-        user_id=body.user_id,
-        status=CaseStatus.CREATED,
-    )
-    session.add(case)
-    await session.commit()
-    return CaseCreateResponse(case_id=case.id, status=case.status)
+    case_id = await create_case(session, body.user_id, source="orchestrate")
+    return CaseCreateResponse(case_id=case_id, status=CaseStatus.CREATED)
 
 
 @router.get(

@@ -103,6 +103,8 @@ export interface TraceAgent {
   latency_ms: number;
   cost_usd: number | null;
   trace_id: string;
+  /** ISO start time; null for runs recorded before start times were stored. */
+  started_at?: string | null;
 }
 
 export interface TraceResponse {

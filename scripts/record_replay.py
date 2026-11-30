@@ -37,6 +37,7 @@ sys.path.insert(0, str(_REPO_ROOT / "backend"))
 from db import AsyncSessionFactory
 from db.models import AgentRun, Case, Draft
 from services.case_summary import get_case_summary
+from services.tracing import run_order
 
 logger = logging.getLogger("record_replay")
 
@@ -113,7 +114,7 @@ async def _record_case(case_id: str) -> None:
         runs_result = await session.execute(
             select(AgentRun)
             .where(AgentRun.case_id == case_id)
-            .order_by(AgentRun.latency_ms)
+            .order_by(*run_order())
         )
         runs = runs_result.scalars().all()
 
@@ -126,6 +127,7 @@ async def _record_case(case_id: str) -> None:
                 "latency_ms": r.latency_ms,
                 "cost_usd": float(r.cost_usd) if r.cost_usd is not None else None,
                 "trace_id": r.trace_id,
+                "started_at": r.started_at.isoformat() if r.started_at else None,
             }
             for r in runs
         ]

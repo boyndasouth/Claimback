@@ -36,7 +36,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import CaseContext, CaseStatus
 from db import get_session
 from db.models import AgentRun, Case, Draft
+from services.intake import create_case
 from services.rate_limiter import check_rate_limit, retry_after_seconds
+from services.tracing import run_order
 
 logger = logging.getLogger(__name__)
 
@@ -304,14 +306,8 @@ async def api_cases_create(
             detail="Rate limit exceeded — 30 case creations per hour per IP",
             headers={"Retry-After": str(retry_after_seconds(key))},
         )
-    case = Case(
-        id=str(uuid.uuid4()),
-        user_id=body.user_id,
-        status=CaseStatus.CREATED,
-    )
-    session.add(case)
-    await session.commit()
-    return CreateCaseResponse(case_id=case.id, status=case.status)
+    case_id = await create_case(session, body.user_id, source="api")
+    return CreateCaseResponse(case_id=case_id, status=CaseStatus.CREATED)
 
 
 @router.post(
@@ -689,7 +685,10 @@ async def api_cases_trace(
     case_id: str,
     session: AsyncSession = Depends(get_session),
 ) -> dict[str, Any]:
-    """Return all agent_runs for this case, ordered by latency for timeline view."""
+    """Return all agent_runs for this case in the order they started.
+
+    Runs recorded before ``started_at`` existed sort last (by latency).
+    """
     result = await session.execute(select(Case).where(Case.id == case_id))
     case = result.scalar_one_or_none()
     if case is None:
@@ -698,7 +697,7 @@ async def api_cases_trace(
     runs_result = await session.execute(
         select(AgentRun)
         .where(AgentRun.case_id == case_id)
-        .order_by(AgentRun.latency_ms)
+        .order_by(*run_order())
     )
     runs = runs_result.scalars().all()
 
@@ -713,6 +712,7 @@ async def api_cases_trace(
                 "latency_ms": r.latency_ms,
                 "cost_usd": float(r.cost_usd) if r.cost_usd is not None else None,
                 "trace_id": r.trace_id,
+                "started_at": r.started_at.isoformat() if r.started_at else None,
             }
             for r in runs
         ],

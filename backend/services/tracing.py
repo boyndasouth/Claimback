@@ -23,8 +23,12 @@ import os
 import time
 import uuid
 from collections.abc import Callable, Coroutine
+from datetime import UTC, datetime
 from functools import wraps
 from typing import Any, TypeVar
+
+from sqlalchemy import nulls_last
+from sqlalchemy.sql.elements import ColumnElement, UnaryExpression
 
 # Import at module level so tests can monkeypatch these names on this module.
 # They look unused but are read at runtime via `services.tracing.<name>` in the
@@ -83,6 +87,18 @@ def _get_langfuse() -> Any | None:
     return _langfuse
 
 
+# ── Run order ─────────────────────────────────────────────────────────────────
+
+
+def run_order() -> tuple[UnaryExpression[Any], ColumnElement[int]]:
+    """ORDER BY clause for a case's agent runs: real start time, oldest first.
+
+    Rows recorded before ``started_at`` existed have it NULL; they go last,
+    ordered by latency as the old timeline was.
+    """
+    return (nulls_last(AgentRun.started_at.asc()), AgentRun.latency_ms.expression)
+
+
 # ── Decorator ─────────────────────────────────────────────────────────────────
 
 
@@ -113,6 +129,7 @@ def trace(prompt_version: str = "v1") -> Callable[[F], F]:
             agent_name: str = getattr(self, "name", fn.__qualname__)
             input_hash = _hash(input)
             trace_id = ctx.trace_id if ctx else str(uuid.uuid4())
+            started_at = datetime.now(UTC)
             start = time.monotonic()
             tokens_in = 0
             tokens_out = 0
@@ -162,6 +179,7 @@ def trace(prompt_version: str = "v1") -> Callable[[F], F]:
                             latency_ms=latency_ms,
                             cost_usd=cost_usd,
                             trace_id=trace_id,
+                            started_at=started_at,
                         )
                         session.add(run)
                         await session.commit()

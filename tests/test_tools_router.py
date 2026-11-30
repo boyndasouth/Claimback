@@ -70,6 +70,7 @@ class _TestAgentRun(_TestBase):
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
     trace_id: Mapped[str] = mapped_column(String(128), nullable=False, default="")
+    started_at: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 # ── Test database setup ───────────────────────────────────────────────────────
@@ -187,6 +188,31 @@ class TestCaseCreate:
         r1 = await client.post("/tools/case_create", json={"user_id": "u1"}, headers=_KEY)
         r2 = await client.post("/tools/case_create", json={"user_id": "u1"}, headers=_KEY)
         assert r1.json()["case_id"] != r2.json()["case_id"]
+
+    async def test_records_intake_agent_run(self, client, db_session):
+        """Case creation is the Intake agent (§5 #2): one zero-token traced run."""
+        from sqlalchemy import select
+
+        resp = await client.post("/tools/case_create", json={"user_id": "u1"}, headers=_KEY)
+        case_id = resp.json()["case_id"]
+
+        runs = (
+            await db_session.execute(
+                select(_TestAgentRun).where(_TestAgentRun.case_id == case_id)
+            )
+        ).scalars().all()
+        assert [r.agent for r in runs] == ["intake"]
+        assert runs[0].tokens_in == 0 and runs[0].tokens_out == 0
+        assert runs[0].latency_ms >= 0
+        assert runs[0].started_at is not None
+        assert "u1" not in runs[0].output  # no user identifier in the trace
+
+    async def test_create_survives_trace_write_failure(self, client):
+        """A failing intake trace write must not fail case creation."""
+        with patch("services.intake.AgentRun", side_effect=RuntimeError("boom")):
+            resp = await client.post("/tools/case_create", json={"user_id": "u1"}, headers=_KEY)
+        assert resp.status_code == 200
+        uuid.UUID(resp.json()["case_id"])
 
 
 # ── case_status ───────────────────────────────────────────────────────────────
