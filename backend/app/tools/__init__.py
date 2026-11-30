@@ -28,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import CaseContext, CaseStatus
 from db import get_session
 from db.models import Case, Draft, Reminder
+from services.approval import approval_blocker
 from services.intake import create_case
 
 from .auth import verify_api_key
@@ -432,6 +433,9 @@ async def case_approve(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="No draft found for this case",
         )
+    blocker = approval_blocker(case, draft)
+    if blocker is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=blocker)
 
     draft.approved_by = body.approved_by
     draft.approved_at = datetime.now(UTC)
