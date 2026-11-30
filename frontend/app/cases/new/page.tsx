@@ -8,22 +8,8 @@ import {
   listReplayCases,
   REPLAY_MODE,
 } from "@/lib/api";
+import { SAMPLE_DENIAL } from "@/lib/sampleDenial";
 
-const SAMPLE_DENIAL = `Date: March 15, 2024
-Patient: Jane Smith  DOB: 1989-04-10
-Claim #: CLM-2024-00342
-Service: MRI Brain without Contrast (CPT 70553)  Date of Service: March 1, 2024
-Payer: BlueSky Health Plan  Plan Type: Employer
-
-NOTICE OF CLAIM DETERMINATION — DENIED
-
-Your claim for the above referenced service has been denied for the following reason:
-Medical Necessity Not Established. The requested MRI did not meet our clinical coverage
-criteria under Policy Section 4.2 (Diagnostic Imaging). Your treating physician may
-submit additional clinical documentation for reconsideration within 30 days.
-
-CARC: 50  RARC: M86
-Billed Amount: $1,850.00  Covered: $0.00`;
 
 // ── Replay-mode case picker ───────────────────────────────────────────────────
 

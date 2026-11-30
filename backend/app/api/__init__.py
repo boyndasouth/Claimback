@@ -21,6 +21,7 @@ import contextlib
 import json
 import logging
 import pathlib
+import re
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
@@ -43,6 +44,7 @@ router = APIRouter()
 
 _REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 _EVALS_RESULTS = _REPO_ROOT / "evals" / "results"
+_MAIN_EVAL_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}T[\d-]+Z\.json$")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -723,13 +725,19 @@ async def api_cases_trace(
     summary="Latest eval run summary",
 )
 async def api_evals_latest() -> dict[str, Any]:
-    """Return the most recently written eval results JSON from evals/results/."""
+    """Return the latest main eval run (``python -m evals.run``) from evals/results/.
+
+    Only the timestamp-named files (``2026-11-30T17-56-17-771750Z.json``) are
+    main runs; ``eval_e2e_*`` / ``eval_writer_guardian_*`` / ``eval_scorer_*``
+    have other metrics. Sorted by name, which is the run time: file mtimes are
+    all equal after a fresh clone.
+    """
     if not _EVALS_RESULTS.exists():
         return {"error": "No eval results found", "results": []}
 
     result_files = sorted(
-        _EVALS_RESULTS.glob("*.json"),
-        key=lambda p: p.stat().st_mtime,
+        (p for p in _EVALS_RESULTS.glob("*.json") if _MAIN_EVAL_NAME.match(p.name)),
+        key=lambda p: p.name,
         reverse=True,
     )
     if not result_files:
