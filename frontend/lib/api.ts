@@ -17,6 +17,12 @@ export const REPLAY_MODE =
 
 // ── Shared types (mirroring §6 Pydantic models) ───────────────────────────────
 
+/** Why a case went to human review before any draft existed. */
+export interface Escalation {
+  agent: string | null;
+  error: string | null;
+}
+
 export interface CaseStateResponse {
   case_id: string;
   status: string;
@@ -25,6 +31,8 @@ export interface CaseStateResponse {
   draft: string | null;
   draft_version: number | null;
   grounding_passed: boolean | null;
+  /** Set only for needs_human_review cases with no draft. */
+  escalation?: Escalation | null;
 }
 
 export interface SourceRef {

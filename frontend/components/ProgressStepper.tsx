@@ -13,6 +13,30 @@ type TerminalStatus = "AWAITING_APPROVAL" | "NEEDS_HUMAN_REVIEW" | "READY_TO_SEN
 
 interface ProgressStepperProps {
   status: string;
+  /**
+   * For a case escalated mid-pipeline: how many steps completed before it
+   * stopped (0 = stopped while extracting). Omit to treat every step as done.
+   */
+  completedSteps?: number;
+}
+
+/** Which progress step each traced agent belongs to. */
+const AGENT_STEP: Record<string, number> = {
+  document_extractor: 0,
+  pii_redactor: 0,
+  denial_classifier: 0,
+  policy_retriever: 1,
+  regulation_deadline: 1,
+  code_validator: 1,
+  evidence_builder: 1,
+  appeal_writer: 2,
+  success_scorer: 2,
+  groundedness_checker: 3,
+};
+
+/** Steps completed before *agent* failed, or undefined if the agent is unknown. */
+export function stepsCompletedBefore(agent: string | null | undefined): number | undefined {
+  return agent ? AGENT_STEP[agent] : undefined;
 }
 
 function stepIndex(status: string): number {
@@ -23,17 +47,19 @@ function stepIndex(status: string): number {
   return STEPS.length;
 }
 
-export default function ProgressStepper({ status }: ProgressStepperProps) {
+export default function ProgressStepper({ status, completedSteps }: ProgressStepperProps) {
   const currentIdx = stepIndex(status);
   const isTerminal = ["AWAITING_APPROVAL", "NEEDS_HUMAN_REVIEW", "READY_TO_SEND", "CLOSED"].includes(status);
   const isFailed = status === "NEEDS_HUMAN_REVIEW";
+  // Steps shown as done: all of them once terminal, unless the case stopped early.
+  const completed = isTerminal ? completedSteps ?? STEPS.length : currentIdx;
 
   return (
     <div className="w-full" aria-label="Pipeline progress">
       {/* Mobile: vertical list */}
       <ol className="flex flex-col gap-3 sm:hidden">
         {STEPS.map((step, i) => {
-          const done = currentIdx > i || isTerminal;
+          const done = completed > i;
           const active = currentIdx === i && !isTerminal;
           return (
             <li key={step.status} className="flex items-center gap-3">
@@ -81,7 +107,7 @@ export default function ProgressStepper({ status }: ProgressStepperProps) {
           (step, i) => {
             const done =
               i < STEPS.length
-                ? currentIdx > i || isTerminal
+                ? completed > i
                 : status === "AWAITING_APPROVAL" || status === "READY_TO_SEND";
             const active =
               i < STEPS.length
@@ -107,7 +133,7 @@ export default function ProgressStepper({ status }: ProgressStepperProps) {
                   <div
                     className={cn(
                       "flex-1 h-0.5 mb-5 mx-1",
-                      currentIdx > i || isTerminal
+                      completed > i
                         ? "bg-blue-400"
                         : "bg-gray-200"
                     )}

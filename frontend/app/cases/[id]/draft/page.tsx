@@ -4,12 +4,15 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  getCase,
   getDraft,
   patchDraft,
   approveCase,
   REPLAY_MODE,
   type DraftResponse,
+  type Escalation,
 } from "@/lib/api";
+import EscalationNotice from "@/components/EscalationNotice";
 import { Tooltip } from "@/components/ui/Tooltip";
 import DraftMarkdown from "@/components/DraftMarkdown";
 import { toast } from "@/components/ui/Toast";
@@ -34,17 +37,28 @@ export default function DraftPage({ params }: PageProps) {
   const [approving, setApproving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // No draft exists: either the case escalated before drafting (escalation
+  // set) or the pipeline simply hasn't written one yet.
+  const [noDraft, setNoDraft] = useState<{ escalation: Escalation | null } | null>(null);
 
   const loadDraft = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setNoDraft(null);
     try {
       const d = await getDraft(id);
       setDraft(d);
       setEditedBody(d.body_markdown);
       setIsDirty(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load draft");
+      // Before showing a raw API error, check whether the case just has no
+      // draft, and explain that instead.
+      const c = await getCase(id).catch(() => null);
+      if (c && c.draft_version === null) {
+        setNoDraft({ escalation: c.escalation ?? null });
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to load draft");
+      }
     } finally {
       setLoading(false);
     }
@@ -97,6 +111,25 @@ export default function DraftPage({ params }: PageProps) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 text-sm text-gray-500">
         Loading draft…
+      </div>
+    );
+  }
+
+  if (noDraft) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10 space-y-4">
+        <h1 className="text-xl font-bold text-gray-900">Appeal draft</h1>
+        {noDraft.escalation ? (
+          <EscalationNotice caseId={id} escalation={noDraft.escalation} />
+        ) : (
+          <div className="rounded-md bg-gray-50 border border-gray-200 px-3 py-2 text-sm text-gray-700">
+            There is no draft for this case yet. The appeal letter appears
+            here once the analysis has finished writing it.
+          </div>
+        )}
+        <Link href={`/cases/${id}`} className="inline-block btn-secondary">
+          Back to case
+        </Link>
       </div>
     );
   }

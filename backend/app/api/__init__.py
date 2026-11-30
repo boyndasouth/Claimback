@@ -81,6 +81,13 @@ class RunPipelineRequest(BaseModel):
     denial_text: str = ""
 
 
+class Escalation(BaseModel):
+    """Why a case went to human review before any draft existed."""
+
+    agent: str | None = None  # the failing agent, if a traced run recorded the error
+    error: str | None = None  # that run's error, trimmed for display
+
+
 class CaseStateResponse(BaseModel):
     case_id: str
     status: str
@@ -89,6 +96,8 @@ class CaseStateResponse(BaseModel):
     draft: str | None = None
     draft_version: int | None = None
     grounding_passed: bool | None = None
+    # Set only for needs_human_review cases that have no draft.
+    escalation: Escalation | None = None
 
 
 class PatchDraftRequest(BaseModel):
@@ -409,6 +418,10 @@ async def api_cases_get(
     if draft and draft.grounding_report:
         grounding_passed = bool(draft.grounding_report.get("passed"))
 
+    escalation: Escalation | None = None
+    if case.status == CaseStatus.NEEDS_HUMAN_REVIEW and draft is None:
+        escalation = await _find_escalation(case_id, session)
+
     return CaseStateResponse(
         case_id=case.id,
         status=case.status,
@@ -417,7 +430,36 @@ async def api_cases_get(
         draft=draft.body if draft else None,
         draft_version=draft.version if draft else None,
         grounding_passed=grounding_passed,
+        escalation=escalation,
     )
+
+
+# Pydantic validation errors echo the offending value; drop it, and the docs
+# link, before an error is shown in the UI.
+_INPUT_VALUE = re.compile(r",\s*input_value=.*?, input_type=\w+")
+_DOCS_LINE = re.compile(r"\n\s*For further information visit \S+")
+_MAX_ERROR_CHARS = 300
+
+
+def _display_error(raw: str) -> str:
+    text = _DOCS_LINE.sub("", _INPUT_VALUE.sub("", raw)).strip()
+    if len(text) > _MAX_ERROR_CHARS:
+        text = text[: _MAX_ERROR_CHARS - 1].rstrip() + "…"
+    return text
+
+
+async def _find_escalation(case_id: str, session: AsyncSession) -> Escalation:
+    """Name the last traced agent run that failed, if any."""
+    runs = (
+        await session.execute(
+            select(AgentRun).where(AgentRun.case_id == case_id).order_by(*run_order())
+        )
+    ).scalars().all()
+    for run in reversed(runs):
+        error = run.output.get("error") if isinstance(run.output, dict) else None
+        if error:
+            return Escalation(agent=run.agent, error=_display_error(str(error)))
+    return Escalation()
 
 
 @router.get(
