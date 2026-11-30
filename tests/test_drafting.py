@@ -332,3 +332,71 @@ async def test_persist_draft_updates_same_version_with_report_and_citations():
     assert row.grounding_report["passed"] is True
     assert row.grounding_report["citations"]["S1"]["section"] == "2.2 Diagnostic Imaging"
     assert "pending" not in row.grounding_report
+
+
+def test_drafting_saves_case_facts_and_passes_them_to_checker() -> None:
+    import asyncio
+
+    from app.models import AgentResult
+    from pipeline.drafting import run_drafting_stage
+
+    def _res(out):
+        return AgentResult(output=out, confidence=0.9, sources=[], trace_id="t",
+                           tokens_in=1, tokens_out=1, latency_ms=1)
+
+    mock_eb, mock_aw, mock_gc, mock_ss = MagicMock(), MagicMock(), MagicMock(), MagicMock()
+    mock_eb.run = AsyncMock(return_value=_res(_make_checklist()))
+    mock_aw.run = AsyncMock(return_value=_res(_make_good_draft()))
+    mock_gc.run = AsyncMock(return_value=_res(_make_good_grounding()))
+    mock_ss.run = AsyncMock(return_value=_res(_make_success_estimate()))
+    persist = AsyncMock()
+
+    async def _noop(status, detail):
+        pass
+
+    with (
+        patch("pipeline.drafting._get_agents", return_value=(mock_eb, mock_aw, mock_gc, mock_ss)),
+        patch("pipeline.drafting.get_cached_result", AsyncMock(return_value=None)),
+        patch("pipeline.drafting._persist_draft", persist),
+    ):
+        asyncio.run(run_drafting_stage(_make_analysis_result(), _make_claim(), _make_ctx(), _noop))
+
+    checker_facts = mock_gc.run.await_args.args[0].case_facts
+    assert "internal_appeal_deadline" in checker_facts
+    assert all(c.kwargs["case_facts"] == checker_facts for c in persist.await_args_list)
+
+
+async def test_persist_draft_saves_case_facts():
+    from app.models import AppealDraft
+    from pipeline.drafting import _persist_draft
+
+    _FakeSession.store = {}
+    draft = AppealDraft(body_markdown="Body", citations={}, version=1)
+    with patch("db.AsyncSessionFactory", _FakeSession):
+        await _persist_draft("case-1", draft, grounding_report=None,
+                             case_facts={"internal_appeal_deadline": "2027-04-01"})
+    row = next(iter(_FakeSession.store.values()))
+    assert row.grounding_report["case_facts"] == {"internal_appeal_deadline": "2027-04-01"}
+
+
+async def test_reverify_draft_passes_inherited_case_facts_to_checker():
+    """A user-edited draft is re-checked against the stored case record."""
+    from app.api import _reverify_draft
+    from app.models import AgentResult
+
+    seen = {}
+
+    async def _fake_run(self, inp, ctx):
+        seen["facts"] = inp.case_facts
+        return AgentResult(output=_make_good_grounding(), confidence=1.0, sources=[],
+                           trace_id="t", tokens_in=1, tokens_out=1, latency_ms=1)
+
+    facts = {"internal_appeal_deadline": "2027-04-01"}
+    # The DB write after the check fails here; _reverify_draft logs and swallows it.
+    with (
+        patch("agents.groundedness_checker.GroundednessChecker.run", _fake_run),
+        patch("db.AsyncSessionFactory", MagicMock(side_effect=RuntimeError("no db"))),
+    ):
+        await _reverify_draft("case-1", "draft-1", "Body.", citations_json={}, case_facts=facts)
+
+    assert seen["facts"] == facts

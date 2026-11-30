@@ -531,8 +531,10 @@ async def api_cases_patch_draft(
     existing_draft = draft_result.scalar_one_or_none()
     new_version = (existing_draft.version + 1) if existing_draft else 1
     inherited_citations: dict[str, Any] = {}
+    inherited_facts: dict[str, str] = {}
     if existing_draft and isinstance(existing_draft.grounding_report, dict):
         inherited_citations = existing_draft.grounding_report.get("citations") or {}
+        inherited_facts = existing_draft.grounding_report.get("case_facts") or {}
 
     # Persist user-edited draft; citations carry over so hovers and the
     # re-check still have the original sources.
@@ -546,6 +548,7 @@ async def api_cases_patch_draft(
             "flagged_spans": [],
             "pending": True,
             "citations": inherited_citations,
+            "case_facts": inherited_facts,
         },
     )
     session.add(new_draft)
@@ -558,6 +561,7 @@ async def api_cases_patch_draft(
         draft_id=new_draft.id,
         body_markdown=body.body_markdown,
         citations_json=inherited_citations,
+        case_facts=inherited_facts,
     )
 
     # Reload draft to get persisted grounding_report
@@ -570,11 +574,14 @@ async def _reverify_draft(
     draft_id: str,
     body_markdown: str,
     citations_json: dict[str, Any] | None = None,
+    case_facts: dict[str, str] | None = None,
 ) -> None:
     """Synchronously re-run the Groundedness Checker and persist the result.
 
-    The edited draft is checked against the citations inherited from the
-    previous version; checking against no sources would flag every sentence.
+    The edited draft is checked against the citations and case record
+    inherited from the previous version; without them the checker flags
+    every policy sentence as uncited and every deadline or claim fact as
+    unsupported. Drafts saved before ``case_facts`` was stored get none.
     """
     from sqlalchemy import update
 
@@ -600,7 +607,9 @@ async def _reverify_draft(
         citations=citations,
         version=0,
     )
-    checker_input = CheckerInput(draft=draft_obj, sources=list(citations.values()))
+    checker_input = CheckerInput(
+        draft=draft_obj, sources=list(citations.values()), case_facts=case_facts or {}
+    )
     try:
         result = await checker.run(checker_input, ctx)
         gr = result.output
@@ -615,6 +624,7 @@ async def _reverify_draft(
                         "citations": {
                             k: v.model_dump(mode="json") for k, v in citations.items()
                         },
+                        "case_facts": case_facts or {},
                     }
                 )
             )
