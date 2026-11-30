@@ -444,7 +444,7 @@ See [`SPEC.md`](SPEC.md) for full technical specification.
 
 1. **Import the repo** in the [Vercel dashboard](https://vercel.com/new) → "Import Git Repository".
 
-2. **Set the root directory** to `frontend` (or leave blank and use `vercel.json` at the root — it sets `buildCommand` to `cd frontend && npm install && npm run build`).
+2. **Set the Root Directory** to `frontend` (Settings → Build and Deployment). This is required: Vercel looks for `next` in the Root Directory's `package.json`, so a blank Root Directory fails with `NEXT_NO_VERSION`. `frontend/vercel.json` adds the security headers.
 
 3. **Set environment variables** in Vercel → Settings → Environment Variables:
 
