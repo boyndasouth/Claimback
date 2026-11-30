@@ -270,11 +270,23 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 1. Set `NEXT_PUBLIC_REPLAY_MODE=true` in Vercel → Settings → Environment Variables.
 2. Redeploy. The `/cases/new` page will show a sample-case picker instead of the upload form.
 
+**What's recorded:** five real pipeline runs, each saved as `replay/<case_id>.json` and labelled in the picker by denial category:
+
+| Case ID | Category | Final status |
+|---|---|---|
+| `ed077813-c05a-4ec6-b762-3eb794018992` | prior_authorization | ready_to_send (approved in the UI) |
+| `1431c3ad-3f15-4894-acb7-b4f7e001a5e3` | medical_necessity | awaiting_approval |
+| `c90ff2c4-0e29-42c5-a850-7e30bc410cb1` | out_of_network | awaiting_approval |
+| `00d80c5c-312d-4249-a8c7-be8bb781ee8b` | administrative | awaiting_approval |
+| `3b310a85-eefd-4b2a-9498-5721068f6a29` | not_covered_benefit | awaiting_approval |
+
+The case, trace, summary and draft (with citations) come straight from Postgres. The progress `events` are synthetic: evenly spaced status steps, because live SSE timings are not stored.
+
 **How to record new fixtures:**
 1. Run a live pipeline with watsonx credentials active: `make dev` then submit a case.
 2. Note the case UUID from the API response.
 3. `make record-replay CASE_IDS="<uuid1> <uuid2> <uuid3> <uuid4> <uuid5>"`
-4. Commit the resulting `replay/*.json` files to git.
+4. Delete any fixtures you no longer want listed, then commit the resulting `replay/*.json` files to git.
 
 ---
 

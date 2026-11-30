@@ -761,12 +761,29 @@ _REPLAY_DIR = _REPO_ROOT / "replay"
     operation_id="api_replay_list",
     summary="List available replay fixture case IDs",
 )
-async def api_replay_list() -> dict[str, list[str]]:
-    """Return a list of case IDs that have recorded replay fixtures."""
+async def api_replay_list() -> dict[str, Any]:
+    """Return the case IDs that have recorded replay fixtures.
+
+    ``details`` carries each fixture's denial category and final status so the
+    replay picker can label the recorded cases instead of showing bare UUIDs.
+    """
     if not _REPLAY_DIR.exists():
-        return {"cases": []}
-    cases = [p.stem for p in sorted(_REPLAY_DIR.glob("*.json"))]
-    return {"cases": cases}
+        return {"cases": [], "details": []}
+    cases: list[str] = []
+    details: list[dict[str, Any]] = []
+    for path in sorted(_REPLAY_DIR.glob("*.json")):
+        cases.append(path.stem)
+        try:
+            case = json.loads(path.read_text(encoding="utf-8")).get("case", {})
+        except Exception as exc:
+            logger.warning("Unreadable replay fixture %s: %s", path, exc)
+            case = {}
+        details.append({
+            "case_id": path.stem,
+            "category": case.get("category"),
+            "status": case.get("status"),
+        })
+    return {"cases": cases, "details": details}
 
 
 @router.get(

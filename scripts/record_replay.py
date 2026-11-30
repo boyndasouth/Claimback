@@ -62,31 +62,39 @@ def _make_events(case_status: str, success_prob: float | None) -> list[dict]:
 
     The events array mirrors what the SSE stream emits during a live pipeline
     run so the frontend's replay mode can replay the progress stepper.
+    Postgres stores statuses lowercase (``awaiting_approval``); the events use
+    the uppercase form the UI compares against.
     """
+    status = str(case_status).upper()
     events: list[dict] = []
     elapsed = 0
 
-    # Emit each intermediate status up to the final recorded status
-    for step_status in _PIPELINE_STATUSES:
-        events.append({"elapsed_ms": elapsed, "type": "status", "status": step_status})
-        elapsed += _STEP_MS
-        if step_status == case_status:
-            break
-
-    # Terminal "done" event when pipeline succeeded
-    if case_status == "AWAITING_APPROVAL":
+    if status == "NEEDS_HUMAN_REVIEW":
+        # Escalated runs: show the first step, then the escalation.
+        events.append({"elapsed_ms": 0, "type": "status", "status": _PIPELINE_STATUSES[0]})
         events.append({
-            "elapsed_ms": elapsed,
-            "type": "done",
-            "status": "AWAITING_APPROVAL",
-            "success_prob": success_prob,
-        })
-    elif case_status == "NEEDS_HUMAN_REVIEW":
-        events.append({
-            "elapsed_ms": elapsed,
+            "elapsed_ms": _STEP_MS,
             "type": "needs_review",
             "status": "NEEDS_HUMAN_REVIEW",
         })
+        return events
+
+    # Every other recorded status got through drafting to approval.
+    for step_status in _PIPELINE_STATUSES:
+        events.append({"elapsed_ms": elapsed, "type": "status", "status": step_status})
+        elapsed += _STEP_MS
+        if step_status == status:
+            break
+
+    events.append({
+        "elapsed_ms": elapsed,
+        "type": "done",
+        "status": "AWAITING_APPROVAL",
+        "success_prob": success_prob,
+    })
+    if status in ("READY_TO_SEND", "CLOSED"):
+        # The user approved the draft after the pipeline finished.
+        events.append({"elapsed_ms": elapsed + _STEP_MS, "type": "status", "status": status})
 
     return events
 

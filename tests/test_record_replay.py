@@ -178,3 +178,24 @@ def test_make_events_needs_review() -> None:
 
     events = _make_events("NEEDS_HUMAN_REVIEW", None)
     assert events[-1]["type"] == "needs_review"
+
+
+def test_make_events_accepts_lowercase_db_status() -> None:
+    """Postgres stores 'awaiting_approval'; replay must still end in a done event."""
+    from scripts.record_replay import _make_events
+
+    events = _make_events("awaiting_approval", 0.4)
+    assert events[-1]["type"] == "done"
+    assert events[-1]["status"] == "AWAITING_APPROVAL"
+    assert [e["status"] for e in events[:-1]][-1] == "AWAITING_APPROVAL"
+
+
+def test_make_events_approved_case_ends_ready_to_send() -> None:
+    from scripts.record_replay import _make_events
+
+    events = _make_events("ready_to_send", 0.36)
+    types = [e["type"] for e in events]
+    assert "done" in types
+    assert events[-1]["status"] == "READY_TO_SEND"
+    elapsed = [e["elapsed_ms"] for e in events]
+    assert elapsed == sorted(elapsed)

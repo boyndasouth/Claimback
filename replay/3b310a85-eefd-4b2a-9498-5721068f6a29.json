@@ -1,0 +1,348 @@
+{
+  "case": {
+    "case_id": "3b310a85-eefd-4b2a-9498-5721068f6a29",
+    "status": "awaiting_approval",
+    "category": "not_covered_benefit",
+    "success_prob": 0.3602071841178969,
+    "draft": "# November\u00a030,\u00a02026\n\n**Re:** Claim\u202fCLM-001A9A8B \u2013 Service Date\u202f2026\u201108\u201122 \u2013 CPT\u202fCodes\u202f73721,\u202f0002U,\u202f99500\n\nI am writing to appeal the denial dated October\u202f3,\u202f2026 for the above\u2011referenced claim.\n\n### Grounds for Appeal\n\nThe denial states that the service is \"specifically excluded from coverage under the member's benefit plan.\" The plan\u2019s Exclusions and Limitations section lists services that are excluded from coverage, including services that are not medically necessary, cosmetic procedures not required to correct a functional impairment, experimental or investigational treatments, services rendered by an out\u2011of\u2011network provider except in emergencies, and services rendered without required prior authorization [S1].\n\nCovered Benefits are provided when they are medically necessary and delivered by an in\u2011network provider unless otherwise noted [S2].\n\nThe Glossary defines **Medically Necessary Services** as those required for diagnosis or treatment per accepted clinical standards [S4].\n\nOut\u2011of\u2011network services are covered at a reduced benefit level according to the plan\u2019s Out\u2011of\u2011Network Coverage provisions [S5].\n\nGiven these provisions, I request a review of the medical necessity of the billed services and clarification of the provider\u2019s network status on the date of service.\n\n### Supporting Documents I Will Provide\n\n- A physician\u2019s letter stating the medical necessity of each service (Item\u202fE1).\n- Documentation of any prior authorization request submitted (Item\u202fE2).\n- Clinical notes and test results supporting the diagnosis associated with CPT\u202f73721 (Item\u202fE3).\n- Verification of the provider\u2019s network status on August\u202f22,\u202f2026 (Item\u202fE4).\n- A copy of the Explanation of Benefits detailing the specific CARC/RARC codes associated with this denial (Item\u202fE5).\n\n### Requested Action\n\nPlease reverse the denial and reprocess Claim\u202fCLM-001A9A8B for payment in accordance with the plan\u2019s coverage provisions.\n\n### Deadlines and Next Steps\n\nI understand that my internal appeal must be submitted by April\u00a01,\u00a02027. If this appeal is not resolved satisfactorily, I intend to exercise my right to an external review, which must be requested by May\u00a016,\u00a02027.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Patient name]",
+    "draft_version": 2,
+    "grounding_passed": true
+  },
+  "trace": {
+    "case_id": "3b310a85-eefd-4b2a-9498-5721068f6a29",
+    "agents": [
+      {
+        "agent": "regulation_deadline",
+        "input_hash": "43aa050bc60a81b5",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "code_validator",
+        "input_hash": "22afb47a88b028ce",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "followup_tracker",
+        "input_hash": "da46b83dc9776165",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 16,
+        "cost_usd": 0.0,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "policy_retriever",
+        "input_hash": "22afb47a88b028ce",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 171,
+        "cost_usd": 0.0,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "denial_classifier",
+        "input_hash": "22afb47a88b028ce",
+        "tokens_in": 596,
+        "tokens_out": 39,
+        "latency_ms": 484,
+        "cost_usd": 7.1e-05,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "success_scorer",
+        "input_hash": "9ebd0129baafa40d",
+        "tokens_in": 301,
+        "tokens_out": 134,
+        "latency_ms": 2187,
+        "cost_usd": 7e-05,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "pii_redactor",
+        "input_hash": "22afb47a88b028ce",
+        "tokens_in": 739,
+        "tokens_out": 157,
+        "latency_ms": 2359,
+        "cost_usd": 0.000121,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "5dabba9b4d16c84a",
+        "tokens_in": 2720,
+        "tokens_out": 173,
+        "latency_ms": 3063,
+        "cost_usd": 0.000324,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "evidence_builder",
+        "input_hash": "fac1c1a35a1942a2",
+        "tokens_in": 1577,
+        "tokens_out": 307,
+        "latency_ms": 3750,
+        "cost_usd": 0.00025,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "ebe53ff3391e47ac",
+        "tokens_in": 2761,
+        "tokens_out": 326,
+        "latency_ms": 5639,
+        "cost_usd": 0.000374,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "document_extractor",
+        "input_hash": "a09e699f6dcbb44d",
+        "tokens_in": 1212,
+        "tokens_out": 279,
+        "latency_ms": 10656,
+        "cost_usd": 0.000205,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "ed65e29ed4e75bbd",
+        "tokens_in": 3160,
+        "tokens_out": 1576,
+        "latency_ms": 38328,
+        "cost_usd": 0.000789,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "4b74451f1b8cc2dd",
+        "tokens_in": 2250,
+        "tokens_out": 1934,
+        "latency_ms": 51468,
+        "cost_usd": 0.000805,
+        "trace_id": "12746b70-7ee7-411c-91d8-ff7c841e758f"
+      }
+    ]
+  },
+  "summary": {
+    "explanation": "The denial explicitly states the service is excluded from the member's benefit plan.",
+    "appeal_plan": {
+      "internal_appeal_deadline": "2027-04-01",
+      "external_review_available": true,
+      "external_review_deadline": "2027-05-16",
+      "expedited_eligible": false,
+      "rule_sources": [
+        {
+          "clause_id": "IL",
+          "doc_id": "state_rules_fixture",
+          "section": "Illinois",
+          "text": "Internal appeal deadline: 180 days. External review: 45 days."
+        }
+      ]
+    },
+    "evidence_checklist": {
+      "items": [
+        {
+          "item_id": "E1",
+          "description": "Obtain physician letter stating medical necessity",
+          "rationale": "Denial cites lack of medical necessity; physician attestation directly refutes this.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E2",
+          "description": "Gather documentation of prior authorization request",
+          "rationale": "Policy requires prior authorization for covered services; missing authorization justifies denial.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E3",
+          "description": "Collect all clinical notes and test results supporting diagnosis",
+          "rationale": "CPT 0002U and 99500 lack supporting ICD-10 codes; comprehensive clinical documentation may establish necessity.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E4",
+          "description": "Verify provider network status at time of service",
+          "rationale": "Out-of-network services are covered at reduced benefit; confirming network status clarifies benefit level.",
+          "priority": "low"
+        },
+        {
+          "item_id": "E5",
+          "description": "Request explanation of benefits (EOB) detailing denial reason",
+          "rationale": "EOB provides CARC and RARC codes explaining denial; essential for targeted appeal arguments.",
+          "priority": "low"
+        }
+      ]
+    },
+    "code_issues": [
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "0002U",
+        "icd10_code": null,
+        "message": "CPT 0002U has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:0002U",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 0002U has no entries in the valid_pairs reference table."
+        }
+      },
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "99500",
+        "icd10_code": null,
+        "message": "CPT 99500 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:99500",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 99500 has no entries in the valid_pairs reference table."
+        }
+      }
+    ],
+    "success_estimate": {
+      "probability": 0.3602071841178969,
+      "top_factors": [
+        [
+          "plan_employer",
+          -0.1212
+        ],
+        [
+          "billed_amount",
+          0.0247
+        ],
+        [
+          "cat_not_covered_benefit",
+          0.0
+        ]
+      ],
+      "explanation": "This appeal has a 36.0% probability of success, which is considered low, based on several key factors. The fact that the denial falls under the \"not_covered_benefit\" category has a neutral impact on the outcome, while the billed amount of $6,777.69 slightly increases the chances of success. However, the most significant factor is that the appeal is associated with an employer-provided plan, which historically lowers the probability of a successful appeal by a notable margin. These elements combined result in a statistical estimate derived from synthetic training data, indicating that while there are some positive indicators, the overall likelihood of overturning the denial remains low."
+    }
+  },
+  "draft": {
+    "case_id": "3b310a85-eefd-4b2a-9498-5721068f6a29",
+    "version": 2,
+    "body_markdown": "# November\u00a030,\u00a02026\n\n**Re:** Claim\u202fCLM-001A9A8B \u2013 Service Date\u202f2026\u201108\u201122 \u2013 CPT\u202fCodes\u202f73721,\u202f0002U,\u202f99500\n\nI am writing to appeal the denial dated October\u202f3,\u202f2026 for the above\u2011referenced claim.\n\n### Grounds for Appeal\n\nThe denial states that the service is \"specifically excluded from coverage under the member's benefit plan.\" The plan\u2019s Exclusions and Limitations section lists services that are excluded from coverage, including services that are not medically necessary, cosmetic procedures not required to correct a functional impairment, experimental or investigational treatments, services rendered by an out\u2011of\u2011network provider except in emergencies, and services rendered without required prior authorization [S1].\n\nCovered Benefits are provided when they are medically necessary and delivered by an in\u2011network provider unless otherwise noted [S2].\n\nThe Glossary defines **Medically Necessary Services** as those required for diagnosis or treatment per accepted clinical standards [S4].\n\nOut\u2011of\u2011network services are covered at a reduced benefit level according to the plan\u2019s Out\u2011of\u2011Network Coverage provisions [S5].\n\nGiven these provisions, I request a review of the medical necessity of the billed services and clarification of the provider\u2019s network status on the date of service.\n\n### Supporting Documents I Will Provide\n\n- A physician\u2019s letter stating the medical necessity of each service (Item\u202fE1).\n- Documentation of any prior authorization request submitted (Item\u202fE2).\n- Clinical notes and test results supporting the diagnosis associated with CPT\u202f73721 (Item\u202fE3).\n- Verification of the provider\u2019s network status on August\u202f22,\u202f2026 (Item\u202fE4).\n- A copy of the Explanation of Benefits detailing the specific CARC/RARC codes associated with this denial (Item\u202fE5).\n\n### Requested Action\n\nPlease reverse the denial and reprocess Claim\u202fCLM-001A9A8B for payment in accordance with the plan\u2019s coverage provisions.\n\n### Deadlines and Next Steps\n\nI understand that my internal appeal must be submitted by April\u00a01,\u00a02027. If this appeal is not resolved satisfactorily, I intend to exercise my right to an external review, which must be requested by May\u00a016,\u00a02027.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Patient name]",
+    "citations": {
+      "S1": {
+        "text": "Section 4: Exclusions and Limitations\nThe following services are excluded from coverage under this Plan: Services that are not Medically Necessary as defined in Section 5. Cosmetic procedures not required to correct a functional impairment. Experimental or investigational treatments not supported by established clinical evidence. Services rendered by an out-of-network provider, except in emergencies or as otherwise stated. Services rendered without required prior authorization. Custodial care or long-term care not requiring skilled nursing. Services covered under workers' compensation or no-fault auto insurance. Vision and dental services (covered under separate benefit plans, if applicable). Weight-loss programs or bariatric surgery (unless medically necessary per Plan criteria). Fertility treatments beyond the initial diagnostic evaluation (varies by state mandate).",
+        "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+        "section": "Section 4: Exclusions and Limitations",
+        "clause_id": "80956666-3369-42b9-80a7-e7d5f06928bf"
+      },
+      "S2": {
+        "text": "Section 2: Covered Benefits\nThe following services are covered when Medically Necessary (as defined in Section 5) and provided by an in-network provider unless otherwise noted:",
+        "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+        "section": "Section 2: Covered Benefits",
+        "clause_id": "2d2621c3-5ebb-4b33-ad5f-f61e0a5d5017"
+      },
+      "S4": {
+        "text": "Section 13: Glossary\nTerm Definition Allowed Amount The maximum amount the Plan will pay for a covered service. CARC Claim Adjustment Reason Code \u2014 explains why a claim was adjusted or denied. Coinsurance Your share of costs after the deductible is met, expressed as a percentage. Copayment A fixed amount you pay for a covered service, regardless of the total charge. Deductible The amount you pay before the Plan begins to pay for covered services. EOB Explanation of Benefits \u2014 a statement showing how a claim was processed. Medically Necessary Services required for diagnosis or treatment per accepted clinical standards. Prior Authorization Advance approval required from the Plan before receiving certain services. RARC Remittance Advice Remark Code \u2014 provides additional explanation for a payment decision. Out-of-Pocket Maximum The most you pay during a plan year before the Plan pays 100% of covered costs. SYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE. Nexus Health Partners | Nexus Flex HDHP | Plan Year 2025 | Document ID: AF42E12F",
+        "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+        "section": "Section 13: Glossary",
+        "clause_id": "40538c54-d875-49df-b65f-56e9de49ac19"
+      },
+      "S5": {
+        "text": "Section 6: Out-of-Network Coverage\nOut-of-network services are covered at a reduced benefit level. Members using out-of-network providers are responsible for a higher share of costs. Balance billing by out-of-network providers is permitted (except as restricted by the No Surprises Act).",
+        "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+        "section": "Section 6: Out-of-Network Coverage",
+        "clause_id": "0cfb087c-ab9b-484b-af4d-12903952249d"
+      }
+    },
+    "grounding_report": {
+      "passed": true,
+      "citations": {
+        "S1": {
+          "text": "Section 4: Exclusions and Limitations\nThe following services are excluded from coverage under this Plan: Services that are not Medically Necessary as defined in Section 5. Cosmetic procedures not required to correct a functional impairment. Experimental or investigational treatments not supported by established clinical evidence. Services rendered by an out-of-network provider, except in emergencies or as otherwise stated. Services rendered without required prior authorization. Custodial care or long-term care not requiring skilled nursing. Services covered under workers' compensation or no-fault auto insurance. Vision and dental services (covered under separate benefit plans, if applicable). Weight-loss programs or bariatric surgery (unless medically necessary per Plan criteria). Fertility treatments beyond the initial diagnostic evaluation (varies by state mandate).",
+          "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+          "section": "Section 4: Exclusions and Limitations",
+          "clause_id": "80956666-3369-42b9-80a7-e7d5f06928bf"
+        },
+        "S2": {
+          "text": "Section 2: Covered Benefits\nThe following services are covered when Medically Necessary (as defined in Section 5) and provided by an in-network provider unless otherwise noted:",
+          "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+          "section": "Section 2: Covered Benefits",
+          "clause_id": "2d2621c3-5ebb-4b33-ad5f-f61e0a5d5017"
+        },
+        "S4": {
+          "text": "Section 13: Glossary\nTerm Definition Allowed Amount The maximum amount the Plan will pay for a covered service. CARC Claim Adjustment Reason Code \u2014 explains why a claim was adjusted or denied. Coinsurance Your share of costs after the deductible is met, expressed as a percentage. Copayment A fixed amount you pay for a covered service, regardless of the total charge. Deductible The amount you pay before the Plan begins to pay for covered services. EOB Explanation of Benefits \u2014 a statement showing how a claim was processed. Medically Necessary Services required for diagnosis or treatment per accepted clinical standards. Prior Authorization Advance approval required from the Plan before receiving certain services. RARC Remittance Advice Remark Code \u2014 provides additional explanation for a payment decision. Out-of-Pocket Maximum The most you pay during a plan year before the Plan pays 100% of covered costs. SYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE. Nexus Health Partners | Nexus Flex HDHP | Plan Year 2025 | Document ID: AF42E12F",
+          "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+          "section": "Section 13: Glossary",
+          "clause_id": "40538c54-d875-49df-b65f-56e9de49ac19"
+        },
+        "S5": {
+          "text": "Section 6: Out-of-Network Coverage\nOut-of-network services are covered at a reduced benefit level. Members using out-of-network providers are responsible for a higher share of costs. Balance billing by out-of-network providers is permitted (except as restricted by the No Surprises Act).",
+          "doc_id": "5ab27bac-22ce-5620-a071-32171a8cdb35",
+          "section": "Section 6: Out-of-Network Coverage",
+          "clause_id": "0cfb087c-ab9b-484b-af4d-12903952249d"
+        }
+      },
+      "case_facts": {
+        "payer": "Nexus Health Partners",
+        "claim_id": "CLM-001A9A8B",
+        "cpt_codes": "73721, 0002U, 99500",
+        "plan_type": "employer",
+        "denial_date": "2026-10-03",
+        "evidence_E1": "Obtain physician letter stating medical necessity (high priority)",
+        "evidence_E2": "Gather documentation of prior authorization request (medium priority)",
+        "evidence_E3": "Collect all clinical notes and test results supporting diagnosis (medium priority)",
+        "evidence_E4": "Verify provider network status at time of service (low priority)",
+        "evidence_E5": "Request explanation of benefits (EOB) detailing denial reason (low priority)",
+        "icd10_codes": "M17.12, M17.12",
+        "service_date": "2026-08-22",
+        "billed_amount": "6777.69",
+        "coding_issue_1": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"0002U\", \"icd10_code\": null, \"message\": \"CPT 0002U has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:0002U\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 0002U has no entries in the valid_pairs reference table.\"}}",
+        "coding_issue_2": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"99500\", \"icd10_code\": null, \"message\": \"CPT 99500 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:99500\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 99500 has no entries in the valid_pairs reference table.\"}}",
+        "denial_reason_code": "CO-253",
+        "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+        "external_review_deadline": "2027-05-16",
+        "internal_appeal_deadline": "2027-04-01",
+        "expedited_review_eligible": "False",
+        "external_review_available": "True"
+      },
+      "flagged_spans": [],
+      "groundedness_score": 1.0
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 0,
+      "type": "status",
+      "status": "EXTRACTING"
+    },
+    {
+      "elapsed_ms": 12000,
+      "type": "status",
+      "status": "ANALYZING"
+    },
+    {
+      "elapsed_ms": 24000,
+      "type": "status",
+      "status": "DRAFTING"
+    },
+    {
+      "elapsed_ms": 36000,
+      "type": "status",
+      "status": "VERIFYING"
+    },
+    {
+      "elapsed_ms": 48000,
+      "type": "status",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "elapsed_ms": 60000,
+      "type": "done",
+      "status": "AWAITING_APPROVAL",
+      "success_prob": 0.3602071841178969
+    }
+  ]
+}

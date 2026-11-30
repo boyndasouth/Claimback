@@ -1,0 +1,349 @@
+{
+  "case": {
+    "case_id": "1431c3ad-3f15-4894-acb7-b4f7e001a5e3",
+    "status": "awaiting_approval",
+    "category": "medical_necessity",
+    "success_prob": 0.5258906825713561,
+    "draft": "November 30, 2026\n\nRe: Claim ID CLM-04C4F46A, Service Date 2026-04-02, CPT Codes 97161, 99498, 97022\n\nI am writing to appeal the denial dated May\u00a02,\u00a02026.\n\n**Grounds for Appeal**\n\nThe denial states that clinical documentation does not support the medical necessity of the requested procedure. The plan defines a service as medically necessary when it is required for the diagnosis or treatment of an illness, injury, or condition; is consistent with the member\u2019s symptoms, diagnosis, and treatment; follows generally accepted standards of medical practice; is not primarily for convenience; and represents the most appropriate level of service that can safely be provided [S1].\n\nDiagnostic imaging services such as MRI and CT scans are covered only when ordered by a licensed physician for a covered condition and when the most appropriate and lowest\u2011cost modality is used to achieve the clinical objective [S2].\n\nPrior authorization is required for non\u2011emergency MRI and CT procedures; failure to obtain such authorization may result in denial of the claim [S4].\n\nThe internal appeal must be submitted within\u202f90\u202fdays of receiving the denial notice [S3].\n\nBecause any delay in reviewing this claim could adversely affect my health, I am requesting an expedited review in accordance with the plan\u2019s provisions for urgent situations [S5].\n\n**Supporting Documents**\n\nI will provide the following items to demonstrate medical necessity and compliance with plan requirements:\n\n- A physician\u2019s letter stating medical necessity (E1).\n- Imaging reports linking the studies to a covered diagnosis (E2).\n- Documentation of any prior\u2011authorization request and response (E3).\n- Relevant clinical guidelines from nationally recognized sources such as InterQual or MCG Health (E4).\n- Evidence showing that no lower\u2011cost imaging modality could achieve the same clinical objective (E5).\n- Documentation establishing valid ICD\u201110 pairings for CPT\u202f99498 and CPT\u202f97022 (E6).\n\n**Requested Action**\n\nPlease reverse the denial and reprocess claim\u202fCLM\u201104C4F46A for the services rendered on April\u00a02,\u00a02026.\n\n**Deadlines and Next Steps**\n\nI am submitting this internal appeal before the deadline of October\u00a029,\u00a02026. If this appeal is not resolved satisfactorily, I understand I have the right to request an external review by December\u00a028,\u00a02026.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Patient name]",
+    "draft_version": 1,
+    "grounding_passed": true
+  },
+  "trace": {
+    "case_id": "1431c3ad-3f15-4894-acb7-b4f7e001a5e3",
+    "agents": [
+      {
+        "agent": "code_validator",
+        "input_hash": "75a86bdc9655fc11",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "regulation_deadline",
+        "input_hash": "6d0f74309cbf7a88",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "followup_tracker",
+        "input_hash": "f4558ed4e8db5846",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "policy_retriever",
+        "input_hash": "75a86bdc9655fc11",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "latency_ms": 141,
+        "cost_usd": 0.0,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "denial_classifier",
+        "input_hash": "75a86bdc9655fc11",
+        "tokens_in": 600,
+        "tokens_out": 37,
+        "latency_ms": 468,
+        "cost_usd": 7.1e-05,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "pii_redactor",
+        "input_hash": "75a86bdc9655fc11",
+        "tokens_in": 743,
+        "tokens_out": 112,
+        "latency_ms": 1250,
+        "cost_usd": 0.000108,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "success_scorer",
+        "input_hash": "dcebb79b0514dc25",
+        "tokens_in": 301,
+        "tokens_out": 153,
+        "latency_ms": 1500,
+        "cost_usd": 7.6e-05,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "document_extractor",
+        "input_hash": "618097c9adbe8cd1",
+        "tokens_in": 1195,
+        "tokens_out": 282,
+        "latency_ms": 2500,
+        "cost_usd": 0.000204,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "evidence_builder",
+        "input_hash": "39fd549568440ada",
+        "tokens_in": 1603,
+        "tokens_out": 359,
+        "latency_ms": 4233,
+        "cost_usd": 0.000268,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "groundedness_checker",
+        "input_hash": "c6a61045c3b35739",
+        "tokens_in": 3243,
+        "tokens_out": 258,
+        "latency_ms": 4515,
+        "cost_usd": 0.000402,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      },
+      {
+        "agent": "appeal_writer",
+        "input_hash": "68f9c302dd3e63c0",
+        "tokens_in": 2300,
+        "tokens_out": 1697,
+        "latency_ms": 45250,
+        "cost_usd": 0.000739,
+        "trace_id": "54dcc97e-ed4c-40bf-b2d5-3f38dcd71216"
+      }
+    ]
+  },
+  "summary": {
+    "explanation": "The denial cites lack of clinical documentation supporting the procedure's medical necessity.",
+    "appeal_plan": {
+      "internal_appeal_deadline": "2026-10-29",
+      "external_review_available": true,
+      "external_review_deadline": "2026-12-28",
+      "expedited_eligible": true,
+      "rule_sources": [
+        {
+          "clause_id": "US",
+          "doc_id": "state_rules_fixture",
+          "section": "Federal ERISA Default",
+          "text": "Internal appeal deadline: 180 days. External review: 60 days."
+        }
+      ]
+    },
+    "evidence_checklist": {
+      "items": [
+        {
+          "item_id": "E1",
+          "description": "Obtain physician letter stating medical necessity",
+          "rationale": "Denial cites lack of medical necessity; physician attestation directly addresses this.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E2",
+          "description": "Provide imaging reports showing clinical indication",
+          "rationale": "Imaging must be linked to a covered diagnosis per Section 2.2; reports prove this linkage.",
+          "priority": "high"
+        },
+        {
+          "item_id": "E3",
+          "description": "Document prior authorization request and response",
+          "rationale": "Prior authorization required for MRI/CT per Section 3; shows compliance with policy.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E4",
+          "description": "Collect clinical guidelines supporting necessity",
+          "rationale": "Appeal must demonstrate alignment with nationally recognized guidelines per Section 5.",
+          "priority": "medium"
+        },
+        {
+          "item_id": "E5",
+          "description": "Show no alternative lower-cost modality available",
+          "rationale": "Policy requires most appropriate lowest-cost modality per Section 2.2; evidence proves none existed.",
+          "priority": "low"
+        },
+        {
+          "item_id": "E6",
+          "description": "Include documentation of diagnosis-ICD10 pairing",
+          "rationale": "CPT 99498 and 97022 lack valid ICD-10 pairings; provide documentation to establish valid pairing.",
+          "priority": "high"
+        }
+      ]
+    },
+    "code_issues": [
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "99498",
+        "icd10_code": null,
+        "message": "CPT 99498 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:99498",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 99498 has no entries in the valid_pairs reference table."
+        }
+      },
+      {
+        "issue_type": "diagnosis_not_supporting",
+        "severity": "medium",
+        "cpt_code": "97022",
+        "icd10_code": null,
+        "message": "CPT 97022 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.",
+        "source": {
+          "clause_id": "no_pairs:97022",
+          "doc_id": "cpt_icd10_fixture",
+          "section": "Valid Pairs",
+          "text": "CPT 97022 has no entries in the valid_pairs reference table."
+        }
+      }
+    ],
+    "success_estimate": {
+      "probability": 0.5258906825713561,
+      "top_factors": [
+        [
+          "cat_medical_necessity",
+          0.4095
+        ],
+        [
+          "billed_amount",
+          0.0446
+        ],
+        [
+          "plan_employer",
+          -0.0371
+        ]
+      ],
+      "explanation": "This appeal has a 52.6% probability of success, which is considered moderate, based on a statistical estimate derived from synthetic training data. The primary factor contributing to this estimate is the denial category of \"medical necessity,\" which has a significant positive impact of +0.409, indicating that appeals in this category are generally more likely to succeed. Additionally, the billed amount of $3,204.59 adds a smaller positive impact of +0.045, suggesting that higher billed amounts may slightly increase the likelihood of a successful appeal. Conversely, the plan type being an employer-sponsored plan has a slight negative impact of -0.037, which marginally reduces the probability of success. These factors collectively shape the overall assessment of the appeal's potential outcome."
+    }
+  },
+  "draft": {
+    "case_id": "1431c3ad-3f15-4894-acb7-b4f7e001a5e3",
+    "version": 1,
+    "body_markdown": "November 30, 2026\n\nRe: Claim ID CLM-04C4F46A, Service Date 2026-04-02, CPT Codes 97161, 99498, 97022\n\nI am writing to appeal the denial dated May\u00a02,\u00a02026.\n\n**Grounds for Appeal**\n\nThe denial states that clinical documentation does not support the medical necessity of the requested procedure. The plan defines a service as medically necessary when it is required for the diagnosis or treatment of an illness, injury, or condition; is consistent with the member\u2019s symptoms, diagnosis, and treatment; follows generally accepted standards of medical practice; is not primarily for convenience; and represents the most appropriate level of service that can safely be provided [S1].\n\nDiagnostic imaging services such as MRI and CT scans are covered only when ordered by a licensed physician for a covered condition and when the most appropriate and lowest\u2011cost modality is used to achieve the clinical objective [S2].\n\nPrior authorization is required for non\u2011emergency MRI and CT procedures; failure to obtain such authorization may result in denial of the claim [S4].\n\nThe internal appeal must be submitted within\u202f90\u202fdays of receiving the denial notice [S3].\n\nBecause any delay in reviewing this claim could adversely affect my health, I am requesting an expedited review in accordance with the plan\u2019s provisions for urgent situations [S5].\n\n**Supporting Documents**\n\nI will provide the following items to demonstrate medical necessity and compliance with plan requirements:\n\n- A physician\u2019s letter stating medical necessity (E1).\n- Imaging reports linking the studies to a covered diagnosis (E2).\n- Documentation of any prior\u2011authorization request and response (E3).\n- Relevant clinical guidelines from nationally recognized sources such as InterQual or MCG Health (E4).\n- Evidence showing that no lower\u2011cost imaging modality could achieve the same clinical objective (E5).\n- Documentation establishing valid ICD\u201110 pairings for CPT\u202f99498 and CPT\u202f97022 (E6).\n\n**Requested Action**\n\nPlease reverse the denial and reprocess claim\u202fCLM\u201104C4F46A for the services rendered on April\u00a02,\u00a02026.\n\n**Deadlines and Next Steps**\n\nI am submitting this internal appeal before the deadline of October\u00a029,\u00a02026. If this appeal is not resolved satisfactorily, I understand I have the right to request an external review by December\u00a028,\u00a02026.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Patient name]",
+    "citations": {
+      "S1": {
+        "text": "Section 5: Medical Necessity Criteria\n\"Medically Necessary\" means services or supplies that are: Required for the diagnosis or treatment of an illness, injury, or condition; Consistent with the symptoms, diagnosis, and treatment of the member's condition; In accordance with generally accepted standards of medical practice; Not primarily for the convenience of the member or provider; and The most appropriate level of service that can safely be provided. The Plan uses nationally recognized clinical guidelines (InterQual, MCG Health) in evaluating medical necessity. Members and providers may request the specific criteria used to make a determination by contacting Member Services.",
+        "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+        "section": "Section 5: Medical Necessity Criteria",
+        "clause_id": "39264a99-131b-475a-a65f-adcbea8d4353"
+      },
+      "S2": {
+        "text": "2.2 Diagnostic Imaging\nDiagnostic imaging services including MRI, CT scans, PET scans, and X-rays are covered when ordered by a licensed physician for the diagnosis or treatment of a covered condition. Prior authorization is required for non-emergency MRI and CT procedures (see Section 3). Coverage is limited to medically necessary studies using the most appropriate and lowest-cost modality that achieves the clinical objective.",
+        "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+        "section": "2.2 Diagnostic Imaging",
+        "clause_id": "b7c30393-855c-4d9b-9d97-07f151d7f471"
+      },
+      "S3": {
+        "text": "9.1 Internal Appeal\nYou must submit a written appeal within 90 days of receiving the denial notice. BluePeak Health will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+        "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+        "section": "9.1 Internal Appeal",
+        "clause_id": "0f02119d-64bc-4ad9-bc96-83ec8aa48ed6"
+      },
+      "S4": {
+        "text": "Section 3: Prior Authorization Requirements\nCertain services require prior authorization (\"PA\") before the service is rendered. Failure to obtain required prior authorization may result in denial of the claim. Services requiring prior authorization include but are not limited to: Service Category Examples PA Required Advanced Diagnostic Imaging MRI, CT scan (non-emergency) Yes Inpatient Admission Elective hospital stays Yes Outpatient Surgery Elective procedures Yes (select) Specialty Drugs Biologics, oncology agents Yes Durable Medical Equipment Wheelchairs, CPAP devices Yes (>$500) Home Health Care Skilled nursing, PT/OT at home Yes Skilled Nursing Facility Post-acute skilled care Yes Behavioral Health (inpatient) Psychiatric hospitalization Yes Preventive Services USPSTF Grade A/B screenings No Emergency Services ER visits, ambulance No To request prior authorization, contact BluePeak Health Utilization Management at 1-800-555-0100 or submit electronically via the provider portal. Decisions are made within 3 business days for standard requests and within 1 business day for urgent requests. Expedited review is available when the standard timeframe could seriously jeopardize the member's health.",
+        "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+        "section": "Section 3: Prior Authorization Requirements",
+        "clause_id": "5d59f838-32c2-4b6f-9d03-992f236c1595"
+      },
+      "S5": {
+        "text": "9.3 Expedited Review\nIf your treating physician certifies that the standard appeal timeframe could seriously jeopardize your life, health, or ability to regain maximum function, you may request an expedited appeal. Expedited decisions are issued within 72 hours of receipt.",
+        "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+        "section": "9.3 Expedited Review",
+        "clause_id": "dd8ebd04-2346-40e9-bb5a-edccf8df94ef"
+      }
+    },
+    "grounding_report": {
+      "passed": true,
+      "citations": {
+        "S1": {
+          "text": "Section 5: Medical Necessity Criteria\n\"Medically Necessary\" means services or supplies that are: Required for the diagnosis or treatment of an illness, injury, or condition; Consistent with the symptoms, diagnosis, and treatment of the member's condition; In accordance with generally accepted standards of medical practice; Not primarily for the convenience of the member or provider; and The most appropriate level of service that can safely be provided. The Plan uses nationally recognized clinical guidelines (InterQual, MCG Health) in evaluating medical necessity. Members and providers may request the specific criteria used to make a determination by contacting Member Services.",
+          "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+          "section": "Section 5: Medical Necessity Criteria",
+          "clause_id": "39264a99-131b-475a-a65f-adcbea8d4353"
+        },
+        "S2": {
+          "text": "2.2 Diagnostic Imaging\nDiagnostic imaging services including MRI, CT scans, PET scans, and X-rays are covered when ordered by a licensed physician for the diagnosis or treatment of a covered condition. Prior authorization is required for non-emergency MRI and CT procedures (see Section 3). Coverage is limited to medically necessary studies using the most appropriate and lowest-cost modality that achieves the clinical objective.",
+          "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+          "section": "2.2 Diagnostic Imaging",
+          "clause_id": "b7c30393-855c-4d9b-9d97-07f151d7f471"
+        },
+        "S3": {
+          "text": "9.1 Internal Appeal\nYou must submit a written appeal within 90 days of receiving the denial notice. BluePeak Health will issue a decision within 30 days for post-service claims and 60 days for pre-service claims. Expedited appeal decisions are issued within 72 hours for urgent care situations.",
+          "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+          "section": "9.1 Internal Appeal",
+          "clause_id": "0f02119d-64bc-4ad9-bc96-83ec8aa48ed6"
+        },
+        "S4": {
+          "text": "Section 3: Prior Authorization Requirements\nCertain services require prior authorization (\"PA\") before the service is rendered. Failure to obtain required prior authorization may result in denial of the claim. Services requiring prior authorization include but are not limited to: Service Category Examples PA Required Advanced Diagnostic Imaging MRI, CT scan (non-emergency) Yes Inpatient Admission Elective hospital stays Yes Outpatient Surgery Elective procedures Yes (select) Specialty Drugs Biologics, oncology agents Yes Durable Medical Equipment Wheelchairs, CPAP devices Yes (>$500) Home Health Care Skilled nursing, PT/OT at home Yes Skilled Nursing Facility Post-acute skilled care Yes Behavioral Health (inpatient) Psychiatric hospitalization Yes Preventive Services USPSTF Grade A/B screenings No Emergency Services ER visits, ambulance No To request prior authorization, contact BluePeak Health Utilization Management at 1-800-555-0100 or submit electronically via the provider portal. Decisions are made within 3 business days for standard requests and within 1 business day for urgent requests. Expedited review is available when the standard timeframe could seriously jeopardize the member's health.",
+          "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+          "section": "Section 3: Prior Authorization Requirements",
+          "clause_id": "5d59f838-32c2-4b6f-9d03-992f236c1595"
+        },
+        "S5": {
+          "text": "9.3 Expedited Review\nIf your treating physician certifies that the standard appeal timeframe could seriously jeopardize your life, health, or ability to regain maximum function, you may request an expedited appeal. Expedited decisions are issued within 72 hours of receipt.",
+          "doc_id": "d55c0e7b-83bd-5196-8cd4-5214d8aaa17b",
+          "section": "9.3 Expedited Review",
+          "clause_id": "dd8ebd04-2346-40e9-bb5a-edccf8df94ef"
+        }
+      },
+      "case_facts": {
+        "payer": "BluePeak Health",
+        "claim_id": "CLM-04C4F46A",
+        "cpt_codes": "97161, 99498, 97022",
+        "plan_type": "employer",
+        "denial_date": "2026-05-02",
+        "evidence_E1": "Obtain physician letter stating medical necessity (high priority)",
+        "evidence_E2": "Provide imaging reports showing clinical indication (high priority)",
+        "evidence_E3": "Document prior authorization request and response (medium priority)",
+        "evidence_E4": "Collect clinical guidelines supporting necessity (medium priority)",
+        "evidence_E5": "Show no alternative lower-cost modality available (low priority)",
+        "evidence_E6": "Include documentation of diagnosis-ICD10 pairing (high priority)",
+        "icd10_codes": "M25.511, M25.511, M25.511",
+        "service_date": "2026-04-02",
+        "billed_amount": "3204.59",
+        "coding_issue_1": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"99498\", \"icd10_code\": null, \"message\": \"CPT 99498 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:99498\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 99498 has no entries in the valid_pairs reference table.\"}}",
+        "coding_issue_2": "{\"issue_type\": \"diagnosis_not_supporting\", \"severity\": \"medium\", \"cpt_code\": \"97022\", \"icd10_code\": null, \"message\": \"CPT 97022 has no valid ICD-10 pairings in the reference table. No diagnosis supports this procedure.\", \"source\": {\"clause_id\": \"no_pairs:97022\", \"doc_id\": \"cpt_icd10_fixture\", \"section\": \"Valid Pairs\", \"text\": \"CPT 97022 has no entries in the valid_pairs reference table.\"}}",
+        "denial_reason_code": "CO-151",
+        "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+        "external_review_deadline": "2026-12-28",
+        "internal_appeal_deadline": "2026-10-29",
+        "expedited_review_eligible": "True",
+        "external_review_available": "True"
+      },
+      "flagged_spans": [],
+      "groundedness_score": 1.0
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 0,
+      "type": "status",
+      "status": "EXTRACTING"
+    },
+    {
+      "elapsed_ms": 12000,
+      "type": "status",
+      "status": "ANALYZING"
+    },
+    {
+      "elapsed_ms": 24000,
+      "type": "status",
+      "status": "DRAFTING"
+    },
+    {
+      "elapsed_ms": 36000,
+      "type": "status",
+      "status": "VERIFYING"
+    },
+    {
+      "elapsed_ms": 48000,
+      "type": "status",
+      "status": "AWAITING_APPROVAL"
+    },
+    {
+      "elapsed_ms": 60000,
+      "type": "done",
+      "status": "AWAITING_APPROVAL",
+      "success_prob": 0.5258906825713561
+    }
+  ]
+}

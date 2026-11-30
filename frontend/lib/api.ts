@@ -128,8 +128,15 @@ export interface ReplayFixture {
   events: ReplayEvent[];
 }
 
+export interface ReplayCaseDetail {
+  case_id: string;
+  category: string | null;
+  status: string | null;
+}
+
 export interface ReplayListResponse {
   cases: string[];
+  details?: ReplayCaseDetail[];
 }
 
 export interface EvalsMetrics {
