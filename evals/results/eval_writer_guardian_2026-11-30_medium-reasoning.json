@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-11-30T16:24:44.142584Z",
+  "n_cases": 10,
+  "n_ok": 10,
+  "metrics": {
+    "mean_groundedness_score": 0.8676,
+    "mean_letter_quality": 3.7
+  },
+  "targets": {
+    "mean_groundedness_score": 0.95,
+    "mean_letter_quality": 4.0
+  },
+  "passed": {
+    "mean_groundedness_score": false,
+    "mean_letter_quality": false
+  },
+  "case_results": [
+    {
+      "case_idx": 0,
+      "groundedness_score": 0.9231,
+      "first_pass_groundedness": 0.8462,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 1,
+      "flagged_spans": [
+        {
+          "span": "The services were rendered by an in-network provider",
+          "reason": "There is no information in the case record that confirms the services were rendered by an in-network provider, only evidence_E5 says 'Confirm service was provided by in-network provider' which is something the patient will provide, not something already confirmed."
+        }
+      ],
+      "case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "category": "not_covered_benefit",
+      "quality_score": 3.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 1,
+      "groundedness_score": 0.9091,
+      "first_pass_groundedness": 0.8667,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 1,
+      "flagged_spans": [
+        {
+          "span": "The plan also requires that a written appeal be filed within sixty days of receiving the denial notice [S5].",
+          "reason": "Source S5 does not mention the 60-day deadline for post-service claims, it mentions 60 days for pre-service claims and 30 days for post-service claims"
+        }
+      ],
+      "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "category": "out_of_network",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 2,
+      "groundedness_score": 0.6667,
+      "first_pass_groundedness": 0.8,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 4,
+      "flagged_spans": [
+        {
+          "span": "The plan states that services are covered when they are medically necessary and provided by an in\u2011network provider [S2].",
+          "reason": "S2 does not explicitly state that services are covered when medically necessary and provided by an in-network provider, it only mentions that certain services are covered when medically necessary and provided by an in-network provider unless otherwise noted."
+        },
+        {
+          "span": "Medically necessary services are defined as those required for diagnosis or treatment per accepted clinical standards [S4].",
+          "reason": "S4 defines Medically Necessary as services required for diagnosis or treatment per accepted clinical standards, but it is part of the glossary and not a direct statement about what is covered."
+        },
+        {
+          "span": "Services that are not medically necessary are excluded from coverage [S1].",
+          "reason": "S1 does mention that services not medically necessary are excluded, but it is part of a larger list of exclusions and limitations."
+        },
+        {
+          "span": "Therefore I will submit evidence demonstrating that the service meets the medical necessity definition and was performed by an in\u2011network provider.",
+          "reason": "The case record does not mention that the service was performed by an in-network provider."
+        }
+      ],
+      "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 3,
+      "groundedness_score": 0.75,
+      "first_pass_groundedness": 0.8571,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "I am submitting this written appeal within ninety (90) days of receiving the denial notice as required by the plan\u2019s internal appeal provisions [S3].",
+          "reason": "Source S3 does not mention the internal appeal deadline being 90 days from receiving the denial notice for this specific case, but rather states that the appeal must be submitted within 90 days of receiving the denial notice, which is supported by the case record."
+        },
+        {
+          "span": "Based on this forthcoming information, I respectfully request that you reverse the denial and reprocess the claim for the billed amount of $3,204.59.",
+          "reason": "The billed amount is supported by the case record, but the request to reverse the denial and reprocess the claim is a call to action and not a factual statement."
+        },
+        {
+          "span": "To address the stated lack of supporting documentation, I will provide the following items:",
+          "reason": "The statement about the lack of supporting documentation is supported by the denial reason text in the case record, but the list of items to be provided is not a factual statement about what the policy says or the case record, it is a statement of the patient's intentions."
+        }
+      ],
+      "case_id": "04c4f46a-e461-0160-134d-695aba388c8f",
+      "category": "medical_necessity",
+      "quality_score": 3.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 4,
+      "groundedness_score": 0.9,
+      "first_pass_groundedness": 0.5385,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 1,
+      "flagged_spans": [
+        {
+          "span": "The denial states that coverage for this service has been exhausted for the current benefit period.",
+          "reason": "The case record contains the denial reason text, but it does not specify what the current benefit period is."
+        }
+      ],
+      "case_id": "06969d48-18d4-2238-331d-e35c7af6cd41",
+      "category": "not_covered_benefit",
+      "quality_score": 3.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 5,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 1.0,
+      "rewrites": 0,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "07d2fd4d-ae61-716a-1fb6-21aeec4e8cbb",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 1,
+      "error": null
+    },
+    {
+      "case_idx": 6,
+      "groundedness_score": 0.7857,
+      "first_pass_groundedness": 0.6667,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "The denial cites lack of supporting documentation.",
+          "reason": "denial_reason_code is 'not stated' in the case record, but the sentence implies it is known"
+        },
+        {
+          "span": "I am submitting this appeal now and request that Meridian Insurance Group reverse the denial and reprocess the claim for the billed amount of $8,144.22.",
+          "reason": "The sentence includes a request, which should not be flagged according to the instructions, but the amount '$8,144.22' is supported by the case record as 'billed_amount'. However, the date of submission 'now' is November 30 2026, which is after the internal appeal deadline of 2025-11-02."
+        },
+        {
+          "span": "The plan requires a written appeal to be filed within 60 days of receiving the denial notice [S4].",
+          "reason": "The plan does require a written appeal within 60 days, as stated in [S4], but the sentence does not account for the fact that the internal appeal deadline of 2025-11-02 has passed."
+        }
+      ],
+      "case_id": "07e3c39a-a925-2745-d276-9c9665262474",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 7,
+      "groundedness_score": 0.8182,
+      "first_pass_groundedness": 0.9375,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 2,
+      "flagged_spans": [
+        {
+          "span": "Verification that no prior authorization was required for these services.",
+          "reason": "The case record does not mention prior authorization for these services."
+        },
+        {
+          "span": "I am submitting this written appeal within the required sixty\u2011day period after receiving the denial notice [S2].",
+          "reason": "The policy source [S2] does support a 60-day period to submit the appeal, but the case record does support that the appeal is within the required time frame, however the source [S2] is correctly cited."
+        }
+      ],
+      "case_id": "084a6780-9136-f1f8-f310-46dc6202bee6",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 8,
+      "groundedness_score": 0.9231,
+      "first_pass_groundedness": 0.8333,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 1,
+      "flagged_spans": [
+        {
+          "span": "I am submitting this internal appeal within the required 90\u2013day period after receipt of the denial notice [S1].",
+          "reason": "The case record does not specify the date the denial notice was received, only the denial date."
+        }
+      ],
+      "case_id": "0c472187-fea3-5d37-980b-68530c7031eb",
+      "category": "coding_error",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 9,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 0.8,
+      "rewrites": 1,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "0cf697a5-7603-c36c-f139-4e3c0aee2557",
+      "category": "prior_authorization",
+      "quality_score": 4.0,
+      "draft_version": 2,
+      "error": null
+    }
+  ]
+}

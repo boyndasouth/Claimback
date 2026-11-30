@@ -164,3 +164,30 @@ class TestCircuitBreaker:
 
         assert text == "ok"
         assert call_count == 1
+
+
+class TestSdkReuse:
+    async def test_sdk_client_and_model_built_once(self, env_vars):
+        """APIClient setup (~2 s: token, project, model list) must not repeat per call."""
+        from unittest.mock import MagicMock
+
+        client = _make_client(env_vars)
+        model = MagicMock()
+        model.chat.return_value = {
+            "choices": [{"message": {"content": "ok"}}],
+            "usage": {"prompt_tokens": 3, "completion_tokens": 1},
+        }
+        with (
+            patch("ibm_watsonx_ai.APIClient") as api_cls,
+            patch("ibm_watsonx_ai.Credentials"),
+            patch("ibm_watsonx_ai.foundation_models.ModelInference", return_value=model) as mi_cls,
+        ):
+            for _ in range(3):
+                assert (await client._call_sdk("routing", "hi"))[0] == "ok"
+            await client._call_sdk("drafting", "hi")
+
+        assert api_cls.call_count == 1
+        assert mi_cls.call_count == 2  # one per model id
+        # Drafting tier carries its own chat params; routing doesn't.
+        assert model.chat.call_args_list[0].kwargs["params"].get("reasoning_effort") is None
+        assert model.chat.call_args_list[-1].kwargs["params"]["reasoning_effort"] == "medium"

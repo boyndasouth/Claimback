@@ -227,9 +227,9 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 | Sentence groundedness (post-loop, ≤ 2 rewrites) | Appeal Writer + Guardian | 0.87 *(was 0.62)*; 2/10 drafts pass | 10 | ≥ 0.95 | ✗ |
 | Letter quality (LLM-judge, 1–5) | Appeal Writer | 3.7 | 10 | ≥ 4.0 | ✗ |
 | Success Scorer AUC (held-out) | Success Scorer | 0.82 | 50 | ≥ 0.75 | ✓ |
-| p95 end-to-end latency (live API, incl. rewrites) | all | 255.5 s (median 143 s); an earlier run the same day: 96.6 s | 20 | ≤ 120 s | ✗ |
-| Cost per case (flat per-token rate, estimate) | all | $0.0039 (≈17.9k tokens in, 7.1k out) | 20 | report only | — |
-| Live cases reaching `awaiting_approval` | full pipeline | 8 / 20 *(4 / 20 before the record-date check)* | 20 | report only | — |
+| p95 end-to-end latency (live API, incl. rewrites) | all | 257.8 s (median 155 s) at writer `reasoning_effort: medium`; 108.7 s at `low` | 20 | ≤ 120 s | ✗ |
+| Cost per case (flat per-token rate, estimate) | all | $0.0036 (≈16.6k tokens in, 6.3k out) | 20 | report only | — |
+| Live cases reaching `awaiting_approval` | full pipeline | 9 / 20 *(4 / 20 at `low` reasoning; 4 / 20 before the record-date check)* | 20 | report only | — |
 
 **Known failure modes (from the runs above):**
 - *Classifier*: most errors (0.72 accuracy) came from the PII Redactor, whose NER pass sometimes returned the whole denial reason as one "PII" span (`[DENIAL_REASON_TEXT_1]`), leaving the classifier nothing to read; it then guessed `medical_necessity`. NER entries whose token isn't a PII type, or that cover most of the field, are now dropped (accuracy 0.87, PII leakage still 0%). The remaining 26 errors are mostly `coding_error` labels on duplicate-claim denials (predicted `administrative`, arguably correct) and "procedure code is not a covered service under the submitted revenue code" (predicted `not_covered_benefit`). The 200 cases use only 24 distinct denial texts, so a keyword or reason-code table was not added: it would score near 100% by memorising the generator's templates.
@@ -238,9 +238,10 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 
 **Eval runs (2026-11-29):**
 - Agents 3–8, full 200-case eval set, with the scoped retriever and the redactor fix: `evals/results/2026-11-30T17-56-17-771750Z.json` (before the redactor fix: `evals/results/2026-11-30T06-39-39-521943Z.json`; before the retriever fix: `evals/results/2026-11-30T02-08-36-498166Z.json`)
-- Writer/Guardian loop, 10 real cases (writer v3 on gpt-oss-120b, checker v2 with both backstops): `evals/results/eval_writer_guardian_2026-11-30.json`; before the record-date check: `evals/results/eval_writer_guardian_2026-11-29.json`; same cases with the granite writer: `evals/results/eval_writer_guardian_2026-11-29_granite-writer.json`
+- Writer/Guardian loop, 10 real cases (writer v3 on gpt-oss-120b, checker v2 with both backstops): `evals/results/eval_writer_guardian_2026-11-30_medium-reasoning.json`; at `reasoning_effort: low`: `evals/results/eval_writer_guardian_2026-11-30.json` (0.856, 4/10 pass, quality 3.3); before the record-date check: `evals/results/eval_writer_guardian_2026-11-29.json`; same cases with the granite writer: `evals/results/eval_writer_guardian_2026-11-29_granite-writer.json`
+- Writer reasoning effort, 20 live cases each with the cached watsonx client: `evals/results/eval_e2e_2026-11-30_low-reasoning.json` (p95 108.7 s, median 67 s, 4/20 approved, $0.0024/case) and `evals/results/eval_e2e_2026-11-30_medium-reasoning.json` (p95 257.8 s, median 155 s, 9/20 approved, $0.0036/case). The writer ships at medium, the model default.
 - Success Scorer, 50 held-out cases: `evals/results/eval_scorer_2026-11-29.json`
-- End-to-end latency and cost, 20 cases through the live API (`python evals/eval_e2e.py --n 20`, 2026-11-30): `evals/results/eval_e2e_2026-11-30.json` (with the record-date check); before it: `evals/results/eval_e2e_2026-11-30_before-date-check.json`, where 16 of 20 escalated to human review; the Guardian flags on those are mostly deadline sentences whose own reason says the case record supports them, plus some real writer drift (added filing-limit or prior-authorization claims, expedited requests when ineligible).
+- End-to-end latency and cost, 20 cases through the live API (`python evals/eval_e2e.py --n 20`, 2026-11-30): `evals/results/eval_e2e_2026-11-30_record-date-check.json` (with the record-date check); before it: `evals/results/eval_e2e_2026-11-30_before-date-check.json`, where 16 of 20 escalated to human review; the Guardian flags on those are mostly deadline sentences whose own reason says the case record supports them, plus some real writer drift (added filing-limit or prior-authorization claims, expedited requests when ineligible).
 
 ---
 
