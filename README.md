@@ -224,7 +224,7 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 | Retrieval recall@5 (gold section of the case's own policy) | Policy Retriever | 0.91 *(was 0.305 before payer/plan scoping)* | 200 | ≥ 0.85 | ✓ |
 | Coding-error detection recall | Code Validator | 1.00 | 33 | ≥ 0.90 | ✓ |
 | Deadline exact-match | Regulation & Deadline | 1.00 | 200 | ≥ 0.95 | ✓ |
-| Sentence groundedness (post-loop, ≤ 2 rewrites) | Appeal Writer + Guardian | 0.85 *(was 0.62)*; 3/10 drafts pass | 10 | ≥ 0.95 | ✗ |
+| Sentence groundedness (post-loop, ≤ 2 rewrites) | Appeal Writer + Guardian | 0.80 *(was 0.62)*; 3/10 drafts pass | 10 | ≥ 0.95 | ✗ |
 | Letter quality (LLM-judge, 1–5) | Appeal Writer | 3.8 | 10 | ≥ 4.0 | ✗ |
 | Success Scorer AUC (held-out) | Success Scorer | 0.82 | 50 | ≥ 0.75 | ✓ |
 | p95 end-to-end latency | all | not measured | — | ≤ 120 s | — |
@@ -233,7 +233,7 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 **Known failure modes (from the runs above):**
 - *Classifier* over-predicts `medical_necessity` (28 of 53 errors) and `not_covered_benefit` (17), e.g. labelling `out_of_network` and `coding_error` denials as exclusions.
 - *Retriever* originally searched all 8 policies, so the right section often came back from another payer's policy (0.305). It now searches only the claim's own `<payer>_<plan_type>` policy, falling back to all policies when none is ingested (0.91). The remaining 18 misses are mostly `out_of_network` and `coding_error` cases where generic sections (`Section 13: Glossary`, `9.1 Internal Appeal`) outrank the governing one.
-- *Writer ⇄ Guardian*: the eval uses 10 real eval cases (retrieved clauses, real deadlines and checklists). Three checker fixes took post-loop groundedness from 0.62 to 0.85: it now receives the case record (`CheckerInput.case_facts`), so deadline and claim-fact sentences aren't flagged as uncited; the score is computed from its flags; and flags the judge itself marks `"supported": true` are dropped (it was listing sentences it had verified). The appeal writer has its own `drafting` tier, now `openai/gpt-oss-120b`. On the same 10 cases it produced 16 flagged sentences against 29 for `granite-4-h-small` (3 vs 4 drafts passing, mean 0.855 vs 0.849). Granite's flags were mostly invented facts (made-up dates, prior-authorization history); gpt-oss's are mostly the judge rejecting close paraphrases of a source. 7 of 10 cases would still end in `NeedsHumanReview`.
+- *Writer ⇄ Guardian*: the eval uses 10 real eval cases (retrieved clauses, real deadlines and checklists). Three checker fixes took post-loop groundedness from 0.62 to 0.85: it now receives the case record (`CheckerInput.case_facts`), so deadline and claim-fact sentences aren't flagged as uncited; the score is computed from its flags; and flags the judge itself marks `"supported": true` are dropped (it was listing sentences it had verified). The appeal writer has its own `drafting` tier, now `openai/gpt-oss-120b`. On the same 10 cases it produced 16 flagged sentences against 29 for `granite-4-h-small` (3 vs 4 drafts passing, mean 0.855 vs 0.849). Granite's flags were mostly invented facts (made-up dates, prior-authorization history); gpt-oss's are mostly the judge rejecting close paraphrases of a source. 7 of 10 cases would still end in `NeedsHumanReview`. A faithful-quote backstop now drops flags on sentences that restate their cited `[S#]` source nearly verbatim (≥ 85% of word bigrams in the source, all numbers matching). The latest 10-case run scores 0.80 (run-to-run spread is about ±0.05); most remaining flags are the judge rejecting deadline sentences that its own reason says match the case record, and requests or intentions its prompt says to skip. A live end-to-end run of a sample case (BluePeak medical-necessity denial, 2026-11-29) reached `awaiting_approval` on its first draft with groundedness 1.0.
 
 **Eval runs (2026-11-29):**
 - Agents 3–8, full 200-case eval set: `evals/results/2026-11-30T02-08-36-498166Z.json` (retrieval figure there is pre-fix; 0.91 is a retriever-only rerun on the same 200 fixtures)
@@ -396,7 +396,7 @@ orchestrate agents import -f orchestrate/agents/claimback_supervisor.yaml
 | **2** ✅ | Agents 3–5 + `/tools` OpenAPI; extraction + classification evals run locally |
 | **3** ✅ | Agents 6–8 (RAG, codes, deadlines); recall@5 and deadline metrics reported |
 | **4** ✅ | Orchestrate supervisor, collaborators, approval flow; `make orchestrate-import`; chat can create a case and fetch status |
-| 5 | Full pipeline → approved draft for a sample case |
+| **5** ✅ | Full pipeline → approved draft for a sample case |
 | 6 | Frontend on Vercel; trace view; evals in CI |
 | **7** ✅ | Replay mode; rate limit; README with measured metrics; demo video |
 

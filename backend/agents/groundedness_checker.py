@@ -59,6 +59,39 @@ def _count_sentences(text: str) -> int:
     return max(len([x for x in sentences if x.strip()]), 1)
 
 
+_QUOTE_BIGRAM_COVERAGE = 0.85
+_TAG_RE = re.compile(r"\[(S\d+)\]")
+
+
+def _tokens(text: str) -> list[str]:
+    # Fold non-breaking hyphens/spaces the writer emits so "post‑service" matches.
+    text = text.replace("‑", "-").replace(" ", " ")
+    return re.findall(r"[a-z0-9]+", _TAG_RE.sub(" ", text.lower()))
+
+
+def _is_faithful_quote(span: str, sources: dict[str, SourceRef]) -> bool:
+    """True when *span* carries [S#] tags and restates those sources nearly verbatim.
+
+    At least 85% of the span's word bigrams must appear in the cited source
+    text, and every number in the span must appear there too — a changed
+    deadline or amount ("10 days" for "30 days") is never excused.
+    """
+    keys = [k for k in _TAG_RE.findall(span) if k in sources]
+    if not keys:
+        return False
+    src_tokens = _tokens(" ".join(sources[k].text for k in keys))
+    span_tokens = _tokens(span)
+    if len(span_tokens) < 4:
+        return False
+    numbers = {t for t in span_tokens if t.isdigit()}
+    if not numbers <= set(src_tokens):
+        return False
+    src_bigrams = set(zip(src_tokens, src_tokens[1:], strict=False))
+    span_bigrams = list(zip(span_tokens, span_tokens[1:], strict=False))
+    covered = sum(b in src_bigrams for b in span_bigrams)
+    return covered / len(span_bigrams) >= _QUOTE_BIGRAM_COVERAGE
+
+
 class GroundednessChecker:
     """Agent 11 — Groundedness Checker.
 
@@ -134,6 +167,18 @@ class GroundednessChecker:
                 for item in parsed.get("flagged_spans", [])
                 if item.get("supported", False) is not True
             ]
+            # The judge also rejects near-verbatim quotes of the cited source
+            # ("repetition", "does not exclusively apply"); drop those.
+            kept = [
+                s for s in flagged_spans
+                if not _is_faithful_quote(s.span, sources_for_template)
+            ]
+            if len(kept) < len(flagged_spans):
+                logger.info(
+                    "GroundednessChecker: dropped %d flag(s) on faithful quotes",
+                    len(flagged_spans) - len(kept),
+                )
+            flagged_spans = kept
             # Score in code from the flags: the model's self-reported score
             # didn't track its own flag count from run to run.
             total = _count_sentences(input.draft.body_markdown)

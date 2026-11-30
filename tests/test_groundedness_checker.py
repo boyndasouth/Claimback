@@ -217,3 +217,76 @@ def test_flags_marked_supported_are_dropped() -> None:
 
     assert [s.span for s in out.flagged_spans] == ["Prior authorization was obtained."]
     assert out.passed is False
+
+
+_S1_TEXT = (
+    "9.1 Internal Appeal\nYou must submit a written appeal within 90 days of receiving the "
+    "denial notice. BluePeak Health will issue a decision within 30 days for post-service "
+    "claims and 60 days for pre-service claims."
+)
+_S4_TEXT = (
+    "Section 5: Medical Necessity Criteria\n\"Medically Necessary\" means services or supplies "
+    "that are: Required for the diagnosis or treatment of an illness, injury, or condition; "
+    "Consistent with the symptoms, diagnosis, and treatment of the member's condition. The Plan "
+    "uses nationally recognized clinical guidelines (InterQual, MCG Health) in evaluating "
+    "medical necessity."
+)
+
+
+def _quote_sources() -> dict[str, SourceRef]:
+    return {
+        "S1": SourceRef(clause_id="a", doc_id="d", section="9.1", text=_S1_TEXT),
+        "S4": SourceRef(clause_id="b", doc_id="d", section="5", text=_S4_TEXT),
+    }
+
+
+class TestFaithfulQuote:
+    def test_near_verbatim_quotes_are_faithful(self) -> None:
+        from agents.groundedness_checker import _is_faithful_quote
+
+        for span in (
+            "BluePeak Health will issue a decision within 30 days for post‑service claims [S1].",
+            "The Plan uses nationally recognized clinical guidelines (InterQual, MCG Health) "
+            "in evaluating medical necessity [S4].",
+        ):
+            assert _is_faithful_quote(span, _quote_sources()), span
+
+    def test_changed_number_negation_or_new_claim_is_not_faithful(self) -> None:
+        from agents.groundedness_checker import _is_faithful_quote
+
+        for span in (
+            "BluePeak Health will issue a decision within 10 days for post-service claims [S1].",
+            "You must submit a written appeal within 180 days of receiving the denial notice [S1].",
+            "The Plan does not use clinical guidelines in evaluating medical necessity [S4].",
+            "The plan covers all physical therapy without limits [S4].",
+        ):
+            assert not _is_faithful_quote(span, _quote_sources()), span
+
+    def test_untagged_or_wrong_tag_is_not_faithful(self) -> None:
+        from agents.groundedness_checker import _is_faithful_quote
+
+        span = "BluePeak Health will issue a decision within 30 days for post-service claims"
+        assert not _is_faithful_quote(span, _quote_sources())
+        assert not _is_faithful_quote(span + " [S4].", _quote_sources())
+
+    def test_checker_drops_flag_on_faithful_quote(self) -> None:
+        import asyncio
+
+        from agents.groundedness_checker import GroundednessChecker
+
+        quote = "BluePeak Health will issue a decision within 30 days for post-service claims [S1]."
+        bad = "Prior authorization was obtained before the service."
+        srcs = _quote_sources()
+        inp = CheckerInput(
+            draft=AppealDraft(body_markdown=f"{quote} {bad}", citations={"S1": srcs["S1"]}, version=1),
+            sources=[],
+        )
+        mock_client = MagicMock()
+        mock_client.generate = AsyncMock(return_value=(json.dumps({"flagged_spans": [
+            {"span": quote, "supported": False, "reason": "does not exclusively apply"},
+            {"span": bad, "supported": False, "reason": "not in inputs"},
+        ]}), 10, 5))
+        with patch("agents.groundedness_checker.get_client", return_value=mock_client):
+            out = asyncio.run(GroundednessChecker().run(inp, _make_ctx())).output
+
+        assert [s.span for s in out.flagged_spans] == [bad]
