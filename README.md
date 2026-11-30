@@ -110,41 +110,98 @@ claimback/
 
 ## Architecture
 
+### System overview
+
+```mermaid
+flowchart LR
+    user([User])
+
+    subgraph vercel["Vercel — Next.js 14 frontend"]
+        direction TB
+        ui["Dashboard pages<br/>/cases/new · /cases/[id]<br/>/cases/[id]/draft · /cases/[id]/trace<br/>/evals · /architecture"]
+        chat["/chat<br/>embedded Orchestrate webchat"]
+    end
+
+    subgraph wxo["watsonx Orchestrate"]
+        direction TB
+        sup["claimback_supervisor"]
+        collab["Collaborators<br/>intake · explainer · followup"]
+        flow["approval_and_followup flow"]
+        kb[("FAQ knowledge base")]
+        sup --> collab
+        sup --> flow
+        sup -.-> kb
+    end
+
+    subgraph render["Render — FastAPI backend"]
+        direction TB
+        api["/api/*<br/>cases, run, SSE events,<br/>replay, chat token<br/>(rate-limited)"]
+        tools["/tools/*<br/>OpenAPI tools for Orchestrate<br/>(X-API-Key)"]
+        pipe["Agent pipeline<br/>13 agents"]
+        svc["Services<br/>watsonx client · cache ·<br/>tracing · rate limiter"]
+        api --> pipe
+        tools --> pipe
+        pipe --> svc
+    end
+
+    pg[("Postgres 16 + pgvector<br/>cases · drafts · traces ·<br/>policy chunks · reminders")]
+    wxai["watsonx.ai<br/>Granite 3 · Granite Guardian 3 ·<br/>embeddings"]
+    replay[("replay/*.json<br/>recorded fixtures")]
+
+    user --> ui
+    user --> chat
+    ui -- "REST + SSE" --> api
+    chat -- "signed JWT from<br/>POST /api/chat/token" --> sup
+    collab -- "tool calls" --> tools
+    flow -- "tool calls" --> tools
+    svc --> wxai
+    pipe --> pg
+    api -. "replay mode<br/>(no watsonx calls)" .-> replay
 ```
-┌─────────────────────── Vercel ───────────────────────────────┐
-│  Next.js 14 (App Router, TypeScript, Tailwind, shadcn/ui)    │
-│  • /cases/new  upload or pick sample case                    │
-│  • /cases/[id]  live SSE progress stepper + summary          │
-│  • /cases/[id]/draft  editable appeal + citation hovers      │
-│  • /cases/[id]/trace  per-agent latency / token / cost view  │
-│  • /evals  latest eval metrics                               │
-│  • /architecture  system diagram for recruiters              │
-└──────────────┬───────────────────────────────────────────────┘
-               │  HTTPS (REST + SSE for live progress)
-               │  Warm-up ping: GET /health on every SSR load
-               │  (fire-and-forget, reduces Render cold-start)
-┌──────────────▼─────────── Render ────────────────────────────┐
-│  FastAPI  Python 3.11  Pydantic v2                           │
-│  POST /api/cases        — rate-limited 30/hr/IP              │
-│  POST /api/cases/*/run  — rate-limited 20/hr/IP              │
-│  GET  /api/replay/*     — static fixture files (replay mode) │
-│  GET  /api/*/events     — SSE agent-progress stream          │
-│  GET  /tools/*          — OpenAPI exported to Orchestrate    │
-└──┬──────────┬────────────┬──────────────────────────────────┘
-   │          │            │
-   ▼          ▼            ▼
-Postgres   watsonx.ai  watsonx Orchestrate
-+pgvector  Granite 3   supervisor + collaborators
-           Guardian 3  approval flow
-           embeddings
-           
-           
-Replay mode path (NEXT_PUBLIC_REPLAY_MODE=true):
-  Browser → Vercel (Next.js) → GET /api/replay/{id}
-                                       │
-                              replay/<id>.json  ←  committed fixtures
-                              (no watsonx calls needed)
+
+### Agent pipeline
+
+```mermaid
+flowchart TD
+    start(["POST /api/cases/{id}/run<br/>or /tools/case_run_pipeline"])
+
+    subgraph extracting["EXTRACTING"]
+        a1["Document Extractor<br/>denial letter / EOB → Claim"]
+        a2["PII Redactor"]
+        a3["Denial Classifier<br/>→ denial category"]
+        a1 --> a2 --> a3
+    end
+
+    subgraph analyzing["ANALYZING (parallel)"]
+        a4["Policy Retriever<br/>pgvector + tsvector RAG"]
+        a5["Code Validator<br/>CPT / ICD-10 checks"]
+        a6["Regulation & Deadline<br/>state rules → appeal plan"]
+    end
+
+    subgraph drafting["DRAFTING ⇄ VERIFYING"]
+        a7["Evidence Builder"]
+        a8["Appeal Writer"]
+        a9{"Groundedness Checker<br/>(Granite Guardian)"}
+        a7 --> a8 --> a9
+        a9 -- "ungrounded spans<br/>(≤ MAX_REWRITES)" --> a8
+    end
+
+    a10["Success Scorer<br/>likelihood of success"]
+    a11["Follow-up Tracker<br/>schedules reminders"]
+
+    review(["NEEDS_HUMAN_REVIEW"])
+    approval(["AWAITING_APPROVAL"])
+    ready(["READY_TO_SEND<br/>after user approves"])
+
+    start --> a1
+    a3 --> a4 & a5 & a6
+    a4 & a5 & a6 --> a7
+    a9 -- "passes" --> a10
+    a9 -- "loop exhausted" --> review
+    a10 --> a11 --> approval --> ready
 ```
+
+Each status change is pushed to the UI over SSE, and every agent call is traced (latency, tokens, cost) for the `/cases/[id]/trace` view.
 
 **Two entry points, one pipeline:**
 - *Chat path:* user talks to the Orchestrate supervisor in the embedded webchat; it calls backend `/tools/*`.
