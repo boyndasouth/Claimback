@@ -4,12 +4,6 @@
   "outputDirectory": "frontend/.next",
   "installCommand": "cd frontend && npm install",
   "devCommand": "cd frontend && npm run dev",
-  "env": {
-    "NEXT_PUBLIC_API_URL": "@next_public_api_url",
-    "NEXT_PUBLIC_REPLAY_MODE": "@next_public_replay_mode",
-    "NEXT_PUBLIC_ORCHESTRATE_EMBED_URL": "@next_public_orchestrate_embed_url",
-    "NEXT_PUBLIC_ORCHESTRATE_EMBED_TOKEN": "@next_public_orchestrate_embed_token"
-  },
   "headers": [
     {
       "source": "/(.*)",
