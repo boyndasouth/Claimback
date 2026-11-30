@@ -321,11 +321,11 @@ Open `orchestrate/tools/claimback_openapi.json` and replace the placeholder
 
 ```json
 "servers": [
-  { "url": "https://claimback-api.onrender.com", "description": "..." }
+  { "url": "https://claimback-backend-xxxx.onrender.com", "description": "..." }
 ]
 ```
 
-For local testing use `http://localhost:8000`. Commit the change before importing.
+Render adds a random suffix to the service name, so copy the exact URL from the service page in the Render dashboard (`https://claimback-backend-<suffix>.onrender.com`); `claimback-backend.onrender.com` without it is not your service. Orchestrate runs in IBM's cloud and can't reach `http://localhost:8000`, so local testing of the chat needs a public URL (a tunnel). Commit the change before importing.
 
 Alternatively, regenerate the file from a running backend:
 
@@ -386,7 +386,19 @@ Open the Orchestrate chat interface and send these messages in order:
 
 4. "Explain the denial for case <case_id>"
    → Should return the denial category and plain-language explanation
+
+5. "Show me the appeal draft for case <case_id>"   (once status is awaiting_approval)
+   → Should return the draft verbatim
+
+6. "I approve the draft for case <case_id>"
+   → explainer_agent calls case_approve; status becomes ready_to_send
 ```
+
+Approval goes through `explainer_agent`, which only calls `case_approve` on an
+explicit approval for an `awaiting_approval` case whose draft passed the
+groundedness check. Checked on 2026-11-30 against the Render backend: a sample
+letter sent in the embedded chat reached `awaiting_approval`, and the approval
+message moved it to `ready_to_send`.
 
 This confirms the Day 4 acceptance criterion: create → run → status → explain all
 route through the supervisor → collaborator → backend tool chain.
@@ -438,7 +450,7 @@ See [`SPEC.md`](SPEC.md) for full technical specification.
 
    | Variable | Value |
    |---|---|
-   | `NEXT_PUBLIC_API_URL` | Your Render backend URL, e.g. `https://claimback-api.onrender.com` |
+   | `NEXT_PUBLIC_API_URL` | Your Render backend URL, e.g. `https://claimback-backend-xxxx.onrender.com` |
    | `NEXT_PUBLIC_REPLAY_MODE` | `false` (set to `true` after trial expires) |
    | `NEXT_PUBLIC_WXO_ORCHESTRATION_ID`, `NEXT_PUBLIC_WXO_HOST_URL`, `NEXT_PUBLIC_WXO_CRN`, `NEXT_PUBLIC_WXO_AGENT_ID`, `NEXT_PUBLIC_WXO_AGENT_ENVIRONMENT_ID` | From the Orchestrate embed snippet (optional — see "Embedded Orchestrate chat") |
 

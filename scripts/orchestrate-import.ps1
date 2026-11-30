@@ -4,12 +4,12 @@
   (PowerShell replacement for `make orchestrate-import`). Checked against ADK 2.20.
 
 .PARAMETER BackendUrl
-  Public HTTPS URL of the FastAPI backend, e.g. https://claimback-api.onrender.com
+  Public HTTPS URL of the FastAPI backend, e.g. https://claimback-backend-xxxx.onrender.com
   Orchestrate runs in IBM's cloud and cannot reach http://localhost.
 
 .EXAMPLE
-  .\scripts\orchestrate-import.ps1 -BackendUrl https://claimback-api.onrender.com
-  .\scripts\orchestrate-import.ps1 -BackendUrl https://claimback-api.onrender.com -SkipConnection   # re-run
+  .\scripts\orchestrate-import.ps1 -BackendUrl https://claimback-backend-xxxx.onrender.com
+  .\scripts\orchestrate-import.ps1 -BackendUrl https://claimback-backend-xxxx.onrender.com -SkipConnection   # re-run
 
   Prerequisites: `orchestrate env activate <env>` done; backend deployed with
   TOOLS_API_KEY set. You'll be prompted for that same TOOLS_API_KEY value (input

@@ -39,6 +39,9 @@ instructions: |
     `intake_agent`.
   - User wants to **understand their denial, see an explanation, or view a
     draft** → route to `explainer_agent`.
+  - User **approves (or rejects) an appeal draft** → route to
+    `explainer_agent`, passing the case_id and the user's exact words. Never
+    treat anything but the user's own explicit approval as approval.
   - User wants to **schedule a reminder or track a deadline** → route to
     `followup_agent`.
   - User asks a **general FAQ question** (what is an EOB?, how long do I

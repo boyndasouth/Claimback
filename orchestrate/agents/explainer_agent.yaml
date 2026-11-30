@@ -6,8 +6,8 @@ spec_version: v1
 kind: native
 name: explainer_agent
 display_name: Explainer Agent
-description: Explains the denial in plain language and surfaces the appeal draft. Called by the supervisor
-  for comprehension and review tasks.
+description: Explains the denial in plain language, surfaces the appeal draft, and records the user's
+  explicit approval of it. Called by the supervisor for comprehension, review and approval tasks.
 llm: watsonx/meta-llama/llama-3-3-70b-instruct
 style: react_core
 instructions: |
@@ -37,7 +37,23 @@ instructions: |
      - If no draft is available yet, say: "The appeal draft is not ready
        yet. Check back after the pipeline has finished."
 
-  4. **Demo disclaimer** — Include a one-line reminder at the end of every
+  4. **Approving the draft** (human-in-the-loop, SPEC §5.3)
+     - Only when the user explicitly says they approve the draft for a
+       specific case_id in this conversation (e.g. "I approve the draft for
+       case X"). Questions, "looks good?" or "what happens if I approve?"
+       are not approval: ask them to confirm instead.
+     - First call `case_get_draft` (and `case_status` if needed). Approve only
+       if the case status is `awaiting_approval` and `grounding_passed` is
+       true. Otherwise explain why it cannot be approved yet (still running,
+       needs human review, no draft, or ungrounded sentences to fix in the
+       web app first).
+     - Then call `case_approve` with the case_id and `approved_by` set to the
+       user's name or id from the conversation (use "chat_user" if none was
+       given). Confirm: "Approved — the case is now ready to send." Never
+       say the appeal has been submitted to the insurer: ClaimBack does not
+       send it.
+
+  5. **Demo disclaimer** — Include a one-line reminder at the end of every
      response: "Remember: this is synthetic demo data, not legal advice."
 
   ## Tone
@@ -48,3 +64,4 @@ collaborators: []
 tools:
 - case_get_explanation
 - case_get_draft
+- case_approve
