@@ -60,6 +60,7 @@ import asyncio
 import datetime
 import json
 import logging
+import os
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -97,6 +98,29 @@ _EXTRACTABLE_FIELDS = [
 ]
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+
+
+def _run_source(env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Where this eval ran, so /evals can say whether it shows a CI or local run.
+
+    GitHub Actions sets GITHUB_ACTIONS=true and the GITHUB_* run variables;
+    anything else is a local run.
+    """
+    env = dict(os.environ) if env is None else env
+    if env.get("GITHUB_ACTIONS") != "true":
+        return {"kind": "local"}
+    server = env.get("GITHUB_SERVER_URL", "https://github.com")
+    repo = env.get("GITHUB_REPOSITORY", "")
+    run_id = env.get("GITHUB_RUN_ID", "")
+    return {
+        "kind": "ci",
+        "workflow": env.get("GITHUB_WORKFLOW"),
+        "event": env.get("GITHUB_EVENT_NAME"),
+        "ref": env.get("GITHUB_REF_NAME"),
+        "sha": env.get("GITHUB_SHA"),
+        "run_id": run_id or None,
+        "run_url": f"{server}/{repo}/actions/runs/{run_id}" if repo and run_id else None,
+    }
 
 
 def _field_match(predicted: Any, expected: Any) -> bool:
@@ -581,6 +605,7 @@ async def _run_eval(
 
     summary = {
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+        "source": _run_source(),
         "n_cases": n,
         "n_ok": n3_ok,
         "metrics": metrics,

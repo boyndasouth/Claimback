@@ -773,6 +773,10 @@ async def api_evals_latest() -> dict[str, Any]:
     main runs; ``eval_e2e_*`` / ``eval_writer_guardian_*`` / ``eval_scorer_*``
     have other metrics. Sorted by name, which is the run time: file mtimes are
     all equal after a fresh clone.
+
+    ``source`` says where that run happened: ``{"kind": "local"}`` for a run
+    someone committed by hand, or ``{"kind": "ci", "run_url": ...}`` for one the
+    nightly evals-full workflow committed.
     """
     if not _EVALS_RESULTS.exists():
         return {"error": "No eval results found", "results": []}
@@ -788,9 +792,11 @@ async def api_evals_latest() -> dict[str, Any]:
     latest = result_files[0]
     try:
         data = json.loads(latest.read_text(encoding="utf-8"))
-        return {"file": latest.name, "results": data}
     except Exception as exc:
         return {"error": str(exc), "file": latest.name}
+    # Runs saved before evals.run recorded a source were all local runs.
+    source = data.get("source") if isinstance(data, dict) else None
+    return {"file": latest.name, "source": source or {"kind": "local"}, "results": data}
 
 
 # ── Replay endpoints (§7.1, Day 7) ────────────────────────────────────────────

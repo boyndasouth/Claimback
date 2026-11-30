@@ -1,4 +1,8 @@
-import { getEvalsLatest, type EvalsLatestResponse } from "@/lib/api";
+import {
+  getEvalsLatest,
+  type EvalsLatestResponse,
+  type EvalsRunSource,
+} from "@/lib/api";
 
 // Revalidate every 60 seconds (server component)
 export const revalidate = 60;
@@ -34,6 +38,39 @@ function formatValue(key: string, value: number | null | undefined): string {
   return value.toFixed(2);
 }
 
+/** Says plainly which run the page shows: a committed local run or a CI run. */
+function RunSource({ source, timestamp }: { source?: EvalsRunSource; timestamp: string }) {
+  const when = new Date(timestamp).toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC",
+  });
+  if (source?.kind === "ci") {
+    const what = source.event === "schedule" ? "Nightly CI run" : "CI run";
+    return (
+      <div className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800">
+        <span className="font-semibold">{what}</span> ({source.workflow ?? "GitHub Actions"}
+        {source.ref ? `, ${source.ref}` : ""}) · {when} UTC
+        {source.run_url && (
+          <>
+            {" · "}
+            <a href={source.run_url} className="underline" target="_blank" rel="noreferrer">
+              run {source.run_id}
+            </a>
+          </>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+      <span className="font-semibold">Local run</span> committed to{" "}
+      <code className="font-mono text-xs">evals/results/</code> · {when} UTC. No
+      CI run has been committed since.
+    </div>
+  );
+}
+
 export default async function EvalsPage() {
   let data: EvalsLatestResponse;
   try {
@@ -65,11 +102,10 @@ export default async function EvalsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 space-y-8">
       {/* Header */}
-      <div>
+      <div className="space-y-2">
         <h1 className="text-2xl font-bold text-gray-900">Eval results</h1>
-        <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-gray-500">
-          <span>Run: {new Date(timestamp).toLocaleString()}</span>
-          <span>·</span>
+        <RunSource source={data.source} timestamp={timestamp} />
+        <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
           <span>{n_cases} cases</span>
           <span>·</span>
           {allPassed ? (

@@ -164,8 +164,20 @@ export interface EvalsResults {
   case_results?: unknown[];
 }
 
+/** Where an eval run happened: by hand on a laptop, or in GitHub Actions. */
+export interface EvalsRunSource {
+  kind: "local" | "ci";
+  workflow?: string | null;
+  event?: string | null;
+  ref?: string | null;
+  sha?: string | null;
+  run_id?: string | null;
+  run_url?: string | null;
+}
+
 export interface EvalsLatestResponse {
   file?: string;
+  source?: EvalsRunSource;
   results?: EvalsResults;
   error?: string;
 }

@@ -243,6 +243,8 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 - Success Scorer, 50 held-out cases: `evals/results/eval_scorer_2026-11-29.json`
 - End-to-end latency and cost, 20 cases through the live API (`python evals/eval_e2e.py --n 20`, 2026-11-30): `evals/results/eval_e2e_2026-11-30_record-date-check.json` (with the record-date check); before it: `evals/results/eval_e2e_2026-11-30_before-date-check.json`, where 16 of 20 escalated to human review; the Guardian flags on those are mostly deadline sentences whose own reason says the case record supports them, plus some real writer drift (added filing-limit or prior-authorization claims, expedited requests when ineligible).
 
+**The `/evals` page** shows the newest main run (`python -m evals.run`, timestamp-named file) in `evals/results/` and says where it came from: a local run committed by hand, or a CI run. The nightly `evals-full` workflow commits its main result file to the default branch, and each result records its source (workflow, event, run URL), so once it has run with the watsonx secrets set, the page shows that run with a link to it. The CI run uses 30 cases and SQLite with no ingested policies, so its retrieval-dependent numbers are not comparable with the 200-case local runs above. The smoke job in `ci.yml` uses synthetic fixtures without watsonx and only uploads an artifact; it never reaches the page.
+
 ---
 
 ## Limitations
