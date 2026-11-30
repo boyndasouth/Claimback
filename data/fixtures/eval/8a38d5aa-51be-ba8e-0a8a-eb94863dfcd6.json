@@ -1,0 +1,37 @@
+{
+  "case_id": "8a38d5aa-51be-ba8e-0a8a-eb94863dfcd6",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n2669 John Keys, East Tabithaview, DC 53118\nMember Services: 1-800-555-3967\nDate: 2026-05-10\nMember ID: MBR28963406\nClaim #: CLM-8A38D5AA\nCourtney Arias\n72450 Abigail Pine, Port Courtneyfort, IN 87063\n\u26a0 Notice of Claim Denial\nDear Courtney Arias,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nCourtney Arias\nDate of Service\n2026-03-29\nProvider\nDr. Nathan Evans\nFacility / NPI\nKing PLC Medical Center / 4399106227\nBilled Amount\n$2004.41\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nM54.50\n99602\nProcedure\nM54.50\n93350\nProcedure\nM54.50\nReason for Denial\nDenial Reason: Coverage for this service has been exhausted for the current benefit period.\nDenial Code (CARC/RARC): CO-96\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-06\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-26\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n972 Nicole Throughway, Nancyton, MS 33983\nFax: 1-800-555-9470\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8363 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. John Richards\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8A38D5AA | Generated: 2026-05-10",
+  "ground_truth": {
+    "claim_id": "CLM-8A38D5AA",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2026-03-29",
+    "denial_date": "2026-05-10",
+    "cpt_codes": [
+      "97110",
+      "99602",
+      "93350"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "2004.41",
+    "denial_reason_text": "Coverage for this service has been exhausted for the current benefit period.",
+    "denial_reason_code": "CO-96",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "cc68d6d7-8735-486f-884b-44ae14ea908c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-06"
+  },
+  "pii_spans": [
+    "4399106227",
+    "72450 Abigail Pine, Port Courtneyfort, IN 87063",
+    "Courtney Arias",
+    "Dr. Nathan Evans",
+    "MBR28963406"
+  ]
+}

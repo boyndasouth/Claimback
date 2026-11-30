@@ -1,0 +1,37 @@
+{
+  "case_id": "785299f4-175b-a98d-f814-01027de1bdfe",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n912 Phillip Underpass Suite 852, New William, NY 05777\nMember Services: 1-800-555-5451\nDate: 2025-03-03\nMember ID: MBR39500479\nClaim #: CLM-785299F4\nKathy Levy\n578 Hernandez Passage, West Sarah, MD 21800\n\u26a0 Notice of Claim Denial\nDear Kathy Levy,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKathy Levy\nDate of Service\n2025-01-30\nProvider\nDr. Dennis Diaz\nFacility / NPI\nDiaz-Morales Medical Center / 9835841687\nBilled Amount\n$885.30\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nC50.911\n85025\nComplete blood count with differential\nC50.911\n99489\nProcedure\nC50.911\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-08-30\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-10-29\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n588 Erickson Hills Suite 055, South Brandytown, PA 62706\nFax: 1-800-555-1549\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7564 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Matthew Stanton\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-785299F4 | Generated: 2025-03-03",
+  "ground_truth": {
+    "claim_id": "CLM-785299F4",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2025-01-30",
+    "denial_date": "2025-03-03",
+    "cpt_codes": [
+      "77067",
+      "85025",
+      "99489"
+    ],
+    "icd10_codes": [
+      "C50.911"
+    ],
+    "billed_amount": "885.3",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "2ee00328-3b8e-412a-8c82-a7c5529f8737"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-08-30"
+  },
+  "pii_spans": [
+    "578 Hernandez Passage, West Sarah, MD 21800",
+    "9835841687",
+    "Dr. Dennis Diaz",
+    "Kathy Levy",
+    "MBR39500479"
+  ]
+}

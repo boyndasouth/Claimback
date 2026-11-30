@@ -1,0 +1,36 @@
+{
+  "case_id": "f4e559e5-9622-9348-0f5a-e9d38e6e5003",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n043 Julie Hill Apt. 376, East Victorland, NC 02082\nMember Services: 1-800-555-1564\nDate: 2025-02-27\nMember ID: MBR22189092\nClaim #: CLM-F4E559E5\nStanley Taylor\nUnit 5269 Box 6582, DPO AA 10068\n\u26a0 Notice of Claim Denial\nDear Stanley Taylor,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nStanley Taylor\nDate of Service\n2025-02-10\nProvider\nDr. Shannon Miller\nFacility / NPI\nTaylor Inc Medical Center / 9656523413\nBilled Amount\n$3086.25\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nS82.001A\n99347\nProcedure\nS82.001A\nReason for Denial\nDenial Reason: This service falls under a plan exclusion as described in the Evidence of Coverage.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-08-26\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-10-10\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n43006 Fuller Parkway, Hendersonfurt, CO 84457\nFax: 1-800-555-9399\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9431 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Lisa Ramirez\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F4E559E5 | Generated: 2025-02-27",
+  "ground_truth": {
+    "claim_id": "CLM-F4E559E5",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2025-02-10",
+    "denial_date": "2025-02-27",
+    "cpt_codes": [
+      "97110",
+      "99347"
+    ],
+    "icd10_codes": [
+      "S82.001A"
+    ],
+    "billed_amount": "3086.25",
+    "denial_reason_text": "This service falls under a plan exclusion as described in the Evidence of Coverage.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "6a008c1d-70c2-4a21-8cf9-df4ea826e0d4"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-08-26"
+  },
+  "pii_spans": [
+    "9656523413",
+    "Dr. Shannon Miller",
+    "MBR22189092",
+    "Stanley Taylor",
+    "Unit 5269 Box 6582, DPO AA 10068"
+  ]
+}

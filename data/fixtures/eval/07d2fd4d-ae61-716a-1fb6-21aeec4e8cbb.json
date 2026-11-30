@@ -1,0 +1,36 @@
+{
+  "case_id": "07d2fd4d-ae61-716a-1fb6-21aeec4e8cbb",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n377 Albert Grove, Lake Branditon, CT 28166\nMember Services: 1-800-555-5332\nDate: 2026-02-08\nMember ID: MBR25223728\nClaim #: CLM-07D2FD4D\nDylan Jordan\n9847 Sherman Rapids, Rogersmouth, MD 31905\n\u26a0 Notice of Claim Denial\nDear Dylan Jordan,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDylan Jordan\nDate of Service\n2026-01-03\nProvider\nDr. Clayton Malone\nFacility / NPI\nBird-Savage Medical Center / 7912141614\nBilled Amount\n$6403.83\nPlan Type\nMarketplace\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73221\nMRI joint upper extremity without contrast\nM17.11\n99284\nProcedure\nM17.11\nReason for Denial\nDenial Reason: Claim was received after the timely filing deadline.\nDenial Code (CARC/RARC): CO-180\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-09\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nUSCGC Gray, FPO AE 47166\nFax: 1-800-555-1359\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4971 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Renee Smith\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-07D2FD4D | Generated: 2026-02-08",
+  "ground_truth": {
+    "claim_id": "CLM-07D2FD4D",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "FL",
+    "service_date": "2026-01-03",
+    "denial_date": "2026-02-08",
+    "cpt_codes": [
+      "73221",
+      "99284"
+    ],
+    "icd10_codes": [
+      "M17.11"
+    ],
+    "billed_amount": "6403.83",
+    "denial_reason_text": "Claim was received after the timely filing deadline.",
+    "denial_reason_code": "CO-180",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "87b638db-23fa-4a97-aa23-e677087b9482"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-08"
+  },
+  "pii_spans": [
+    "7912141614",
+    "9847 Sherman Rapids, Rogersmouth, MD 31905",
+    "Dr. Clayton Malone",
+    "Dylan Jordan",
+    "MBR25223728"
+  ]
+}

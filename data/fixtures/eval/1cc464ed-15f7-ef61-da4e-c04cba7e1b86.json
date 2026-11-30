@@ -1,0 +1,37 @@
+{
+  "case_id": "1cc464ed-15f7-ef61-da4e-c04cba7e1b86",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n826 James Course Suite 425, Randyfurt, CT 97007\nMember Services: 1-800-555-9851\nDate: 2026-08-25\nMember ID: MBR55983541\nClaim #: CLM-1CC464ED\nSarah Gates\n915 Scott Canyon Apt. 824, South Jeffreybury, IA 30101\n\u26a0 Notice of Claim Denial\nDear Sarah Gates,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSarah Gates\nDate of Service\n2026-07-21\nProvider\nDr. Christina Chase\nFacility / NPI\nBell-Shaffer Medical Center / 5225013948\nBilled Amount\n$3908.01\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH52.13\n94010\nProcedure\nH52.13\n99343\nProcedure\nH52.13\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-57\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-21\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-07\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n04309 Massey Mall, South Jacob, NC 76640\nFax: 1-800-555-9222\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1933 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kenneth Barrera\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-1CC464ED | Generated: 2026-08-25",
+  "ground_truth": {
+    "claim_id": "CLM-1CC464ED",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2026-07-21",
+    "denial_date": "2026-08-25",
+    "cpt_codes": [
+      "92012",
+      "94010",
+      "99343"
+    ],
+    "icd10_codes": [
+      "H52.13"
+    ],
+    "billed_amount": "3908.01",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-57",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "c908f35d-3874-48b3-9968-009372f305b8"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-21"
+  },
+  "pii_spans": [
+    "5225013948",
+    "915 Scott Canyon Apt. 824, South Jeffreybury, IA 30101",
+    "Dr. Christina Chase",
+    "MBR55983541",
+    "Sarah Gates"
+  ]
+}

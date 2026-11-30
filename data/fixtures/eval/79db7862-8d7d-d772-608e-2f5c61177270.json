@@ -1,0 +1,37 @@
+{
+  "case_id": "79db7862-8d7d-d772-608e-2f5c61177270",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n904 Miller Parkways Apt. 442, Joshuaview, AL 97681\nMember Services: 1-800-555-9244\nDate: 2025-02-10\nMember ID: MBR18949058\nClaim #: CLM-79DB7862\nLisa Sanchez\n275 Jose Squares, South Henry, NC 04838\n\u26a0 Notice of Claim Denial\nDear Lisa Sanchez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLisa Sanchez\nDate of Service\n2025-01-21\nProvider\nDr. Jennifer Yu\nFacility / NPI\nRoberts-Johnson Medical Center / 9494079290\nBilled Amount\n$7675.63\nPlan Type\nEmployer\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG20\n99212\nProcedure\nG20\n97608\nProcedure\nG20\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-08-09\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-09-23\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n92766 Donna Stream, East Becky, MP 45730\nFax: 1-800-555-7766\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3191 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Dennis Weiss\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-79DB7862 | Generated: 2025-02-10",
+  "ground_truth": {
+    "claim_id": "CLM-79DB7862",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "CA",
+    "service_date": "2025-01-21",
+    "denial_date": "2025-02-10",
+    "cpt_codes": [
+      "70553",
+      "99212",
+      "97608"
+    ],
+    "icd10_codes": [
+      "G20"
+    ],
+    "billed_amount": "7675.63",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": null,
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "e26c664b-5d12-485b-932f-5a3ce9563331"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-08-09"
+  },
+  "pii_spans": [
+    "275 Jose Squares, South Henry, NC 04838",
+    "9494079290",
+    "Dr. Jennifer Yu",
+    "Lisa Sanchez",
+    "MBR18949058"
+  ]
+}

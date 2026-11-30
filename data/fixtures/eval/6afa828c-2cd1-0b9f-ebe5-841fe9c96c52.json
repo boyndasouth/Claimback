@@ -1,0 +1,35 @@
+{
+  "case_id": "6afa828c-2cd1-0b9f-ebe5-841fe9c96c52",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n8573 Hannah Knolls, West Rachel, NM 93119\nMember Services: 1-800-555-4687\nDate: 2025-05-11\nMember ID: MBR13650249\nClaim #: CLM-6AFA828C\nAnthony Estrada\n739 Amy Islands Suite 498, North Amanda, NV 39255\n\u26a0 Notice of Claim Denial\nDear Anthony Estrada,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAnthony Estrada\nDate of Service\n2025-04-25\nProvider\nDr. Karen Carlson\nFacility / NPI\nTownsend-Wright Medical Center / 7195005281\nBilled Amount\n$4892.48\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI10\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-11-07\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-12-22\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n0862 Christine Lakes Apt. 518, Leefort, WI 72782\nFax: 1-800-555-1904\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5040 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Douglas Ortiz\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-6AFA828C | Generated: 2025-05-11",
+  "ground_truth": {
+    "claim_id": "CLM-6AFA828C",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2025-04-25",
+    "denial_date": "2025-05-11",
+    "cpt_codes": [
+      "75571"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "4892.48",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "e26c664b-5d12-485b-932f-5a3ce9563331"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-11-07"
+  },
+  "pii_spans": [
+    "7195005281",
+    "739 Amy Islands Suite 498, North Amanda, NV 39255",
+    "Anthony Estrada",
+    "Dr. Karen Carlson",
+    "MBR13650249"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "5a81762a-5059-f77b-79ff-89d92db13deb",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n4520 Barker Rapid Suite 043, Gardnermouth, SD 31399\nMember Services: 1-800-555-8070\nDate: 2024-12-31\nMember ID: MBR17390637\nClaim #: CLM-5A81762A\nMonica Bean PhD\n811 Lyons Lane Apt. 028, East Jamesville, AZ 56099\n\u26a0 Notice of Claim Denial\nDear Monica Bean PhD,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMonica Bean PhD\nDate of Service\n2024-12-05\nProvider\nDr. Mark Miller\nFacility / NPI\nJackson, Hancock and Burns Medical Center / 3126978930\nBilled Amount\n$1876.60\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99213\nOffice/outpatient visit established low complexity\nF32.9\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-16\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-31\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-01\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n86604 Ryan Hill Suite 859, Anneburgh, FL 38537\nFax: 1-800-555-7193\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8730 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Christine Mendez\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5A81762A | Generated: 2024-12-31",
+  "ground_truth": {
+    "claim_id": "CLM-5A81762A",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2024-12-05",
+    "denial_date": "2024-12-31",
+    "cpt_codes": [
+      "99213"
+    ],
+    "icd10_codes": [
+      "F32.9"
+    ],
+    "billed_amount": "1876.6",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-16",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-12-31"
+  },
+  "pii_spans": [
+    "3126978930",
+    "811 Lyons Lane Apt. 028, East Jamesville, AZ 56099",
+    "Dr. Mark Miller",
+    "MBR17390637",
+    "Monica Bean PhD"
+  ]
+}

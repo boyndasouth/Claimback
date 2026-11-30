@@ -1,0 +1,35 @@
+{
+  "case_id": "8f1c3fa0-7000-0009-b4e5-70ba7c3cc2bc",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n49392 Moore Trafficway Suite 229, West Sue, NJ 86155\nMember Services: 1-800-555-4258\nDate: 2026-05-08\nMember ID: MBR48847127\nClaim #: CLM-8F1C3FA0\nSean Wright\n434 Michael Village Suite 524, Jessicamouth, NV 40873\n\u26a0 Notice of Claim Denial\nDear Sean Wright,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSean Wright\nDate of Service\n2026-04-07\nProvider\nDr. Philip Chambers\nFacility / NPI\nSchaefer Group Medical Center / 5823133484\nBilled Amount\n$725.12\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73221\nMRI joint upper extremity without contrast\nK92.1\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-6\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-04\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-19\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n0606 Brewer Dam Suite 403, Lake Jennifer, LA 49453\nFax: 1-800-555-9902\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8942 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jeffrey Reyes\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8F1C3FA0 | Generated: 2026-05-08",
+  "ground_truth": {
+    "claim_id": "CLM-8F1C3FA0",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2026-04-07",
+    "denial_date": "2026-05-08",
+    "cpt_codes": [
+      "73221"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "725.12",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-6",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5fc83f79-2d5b-44ef-92c2-330dd7780b75"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-11-04"
+  },
+  "pii_spans": [
+    "434 Michael Village Suite 524, Jessicamouth, NV 40873",
+    "5823133484",
+    "Dr. Philip Chambers",
+    "MBR48847127",
+    "Sean Wright"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "f1bdb598-948f-664a-9565-257ba267d32f",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n98395 Anderson Road, Jonesview, KS 50541\nMember Services: 1-800-555-4576\nDate: 2025-04-29\nMember ID: MBR11845826\nClaim #: CLM-F1BDB598\nDavid Mullins\n7146 Amanda Cliffs, Wandaborough, VT 49278\n\u26a0 Notice of Claim Denial\nDear David Mullins,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDavid Mullins\nDate of Service\n2025-03-27\nProvider\nDr. Jill Ray\nFacility / NPI\nEdwards, Bartlett and Shea Medical Center / 9883103032\nBilled Amount\n$1297.00\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n71046\nX-ray chest 2 views\nJ18.9\n97026\nProcedure\nJ18.9\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nDenial Code (CARC/RARC): CO-180\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-10-26\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-11-15\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n2566 Tamara Gateway, West Davidville, TX 72376\nFax: 1-800-555-8386\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7453 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Gary Davis\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F1BDB598 | Generated: 2025-04-29",
+  "ground_truth": {
+    "claim_id": "CLM-F1BDB598",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2025-03-27",
+    "denial_date": "2025-04-29",
+    "cpt_codes": [
+      "71046",
+      "97026"
+    ],
+    "icd10_codes": [
+      "J18.9"
+    ],
+    "billed_amount": "1297.0",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": "CO-180",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-10-26"
+  },
+  "pii_spans": [
+    "7146 Amanda Cliffs, Wandaborough, VT 49278",
+    "9883103032",
+    "David Mullins",
+    "Dr. Jill Ray",
+    "MBR11845826"
+  ]
+}

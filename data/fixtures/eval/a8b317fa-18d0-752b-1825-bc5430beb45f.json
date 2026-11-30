@@ -1,0 +1,36 @@
+{
+  "case_id": "a8b317fa-18d0-752b-1825-bc5430beb45f",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n6311 Gomez Loop, Shieldston, TX 86150\nMember Services: 1-800-555-6865\nDate: 2026-01-31\nMember ID: MBR65787133\nClaim #: CLM-A8B317FA\nMelissa Marquez\nUnit 1065 Box 1333, DPO AP 59301\n\u26a0 Notice of Claim Denial\nDear Melissa Marquez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMelissa Marquez\nDate of Service\n2026-01-14\nProvider\nDr. Adrienne Zimmerman\nFacility / NPI\nPerez Inc Medical Center / 5183473829\nBilled Amount\n$6834.95\nPlan Type\nMarketplace\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nI10\n99381\nProcedure\nI10\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-07-30\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n7317 Brent Plains, North Sarabury, GA 53770\nFax: 1-800-555-2782\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4583 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Mr. James Brown\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-A8B317FA | Generated: 2026-01-31",
+  "ground_truth": {
+    "claim_id": "CLM-A8B317FA",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "OH",
+    "service_date": "2026-01-14",
+    "denial_date": "2026-01-31",
+    "cpt_codes": [
+      "85025",
+      "99381"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "6834.95",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "a0859f71-3d4d-4083-b2f8-75f410c03ab2"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-07-30"
+  },
+  "pii_spans": [
+    "5183473829",
+    "Dr. Adrienne Zimmerman",
+    "MBR65787133",
+    "Melissa Marquez",
+    "Unit 1065 Box 1333, DPO AP 59301"
+  ]
+}

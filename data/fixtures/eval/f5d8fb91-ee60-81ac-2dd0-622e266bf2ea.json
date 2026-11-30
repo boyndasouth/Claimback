@@ -1,0 +1,35 @@
+{
+  "case_id": "f5d8fb91-ee60-81ac-2dd0-622e266bf2ea",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n5738 Briana Spur, Sandramouth, DC 38956\nMember Services: 1-800-555-3492\nDate: 2025-03-18\nMember ID: MBR79984076\nClaim #: CLM-F5D8FB91\nMichelle Petty\n5729 Justin Summit Apt. 722, East Catherine, CT 55024\n\u26a0 Notice of Claim Denial\nDear Michelle Petty,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichelle Petty\nDate of Service\n2025-02-09\nProvider\nDr. Kelsey Henderson\nFacility / NPI\nTran-Adams Medical Center / 6717957602\nBilled Amount\n$5772.27\nPlan Type\nEmployer\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF33.0\nReason for Denial\nDenial Reason: Based on the information submitted, this service is not considered medically necessary under Plan guidelines.\nDenial Code (CARC/RARC): CO-50\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-09-14\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-10-29\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nUSCGC Torres, FPO AE 73485\nFax: 1-800-555-2664\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6966 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Albert Ibarra\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F5D8FB91 | Generated: 2025-03-18",
+  "ground_truth": {
+    "claim_id": "CLM-F5D8FB91",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "CA",
+    "service_date": "2025-02-09",
+    "denial_date": "2025-03-18",
+    "cpt_codes": [
+      "90837"
+    ],
+    "icd10_codes": [
+      "F33.0"
+    ],
+    "billed_amount": "5772.27",
+    "denial_reason_text": "Based on the information submitted, this service is not considered medically necessary under Plan guidelines.",
+    "denial_reason_code": "CO-50",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "52c7417a-83a8-47e5-b033-d7c56846a9e3"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-09-14"
+  },
+  "pii_spans": [
+    "5729 Justin Summit Apt. 722, East Catherine, CT 55024",
+    "6717957602",
+    "Dr. Kelsey Henderson",
+    "MBR79984076",
+    "Michelle Petty"
+  ]
+}

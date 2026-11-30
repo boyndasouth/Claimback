@@ -1,0 +1,35 @@
+{
+  "case_id": "6c21835d-d8e8-b97c-e0a2-59014932936e",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n664 Walters Squares, North Lindaville, CO 85648\nMember Services: 1-800-555-7142\nDate: 2026-07-18\nMember ID: MBR29635339\nClaim #: CLM-6C21835D\nJennifer Payne\n79817 Elizabeth Walk Suite 337, Wilsonfort, DE 46456\n\u26a0 Notice of Claim Denial\nDear Jennifer Payne,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJennifer Payne\nDate of Service\n2026-06-24\nProvider\nDr. Sharon Lyons\nFacility / NPI\nDuarte, Gutierrez and Bell Medical Center / 8685127652\nBilled Amount\n$7158.84\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nJ45.901\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-14\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-28\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\nUnit 7660 Box 5384, DPO AA 86835\nFax: 1-800-555-8673\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1075 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ryan Pope\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-6C21835D | Generated: 2026-07-18",
+  "ground_truth": {
+    "claim_id": "CLM-6C21835D",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2026-06-24",
+    "denial_date": "2026-07-18",
+    "cpt_codes": [
+      "77067"
+    ],
+    "icd10_codes": [
+      "J45.901"
+    ],
+    "billed_amount": "7158.84",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": null,
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2027-01-14"
+  },
+  "pii_spans": [
+    "79817 Elizabeth Walk Suite 337, Wilsonfort, DE 46456",
+    "8685127652",
+    "Dr. Sharon Lyons",
+    "Jennifer Payne",
+    "MBR29635339"
+  ]
+}

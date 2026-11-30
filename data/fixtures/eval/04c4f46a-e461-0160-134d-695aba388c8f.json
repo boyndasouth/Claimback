@@ -1,0 +1,37 @@
+{
+  "case_id": "04c4f46a-e461-0160-134d-695aba388c8f",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n23288 Thomas Highway, Elizabethshire, NM 48648\nMember Services: 1-800-555-2781\nDate: 2026-05-02\nMember ID: MBR07931102\nClaim #: CLM-04C4F46A\nElizabeth Collins\n1766 Anthony Mount Apt. 960, Austinmouth, AZ 46995\n\u26a0 Notice of Claim Denial\nDear Elizabeth Collins,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nElizabeth Collins\nDate of Service\n2026-04-02\nProvider\nDr. Alexander Wagner\nFacility / NPI\nBrown-Martinez Medical Center / 6723849791\nBilled Amount\n$3204.59\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM25.511\n99498\nProcedure\nM25.511\n97022\nProcedure\nM25.511\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-151\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-29\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-13\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\nUSCGC Khan, FPO AA 36795\nFax: 1-800-555-5507\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2097 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Christopher Mason\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-04C4F46A | Generated: 2026-05-02",
+  "ground_truth": {
+    "claim_id": "CLM-04C4F46A",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2026-04-02",
+    "denial_date": "2026-05-02",
+    "cpt_codes": [
+      "97161",
+      "99498",
+      "97022"
+    ],
+    "icd10_codes": [
+      "M25.511"
+    ],
+    "billed_amount": "3204.59",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-151",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "39264a99-131b-475a-a65f-adcbea8d4353"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-29"
+  },
+  "pii_spans": [
+    "1766 Anthony Mount Apt. 960, Austinmouth, AZ 46995",
+    "6723849791",
+    "Dr. Alexander Wagner",
+    "Elizabeth Collins",
+    "MBR07931102"
+  ]
+}

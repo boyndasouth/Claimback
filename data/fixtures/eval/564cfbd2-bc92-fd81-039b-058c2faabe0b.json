@@ -1,0 +1,35 @@
+{
+  "case_id": "564cfbd2-bc92-fd81-039b-058c2faabe0b",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n141 Susan Court, Lake Jerryfurt, ID 25813\nMember Services: 1-800-555-1314\nDate: 2025-09-02\nMember ID: MBR22031731\nClaim #: CLM-564CFBD2\nJoseph Jones\n288 Reese Trafficway, Emilychester, FM 14145\n\u26a0 Notice of Claim Denial\nDear Joseph Jones,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJoseph Jones\nDate of Service\n2025-07-30\nProvider\nDr. Dawn Diaz\nFacility / NPI\nRobbins, Smith and Mccall Medical Center / 7170586509\nBilled Amount\n$946.47\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nQ67.6\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nDenial Code (CARC/RARC): CO-5\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-03-01\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-15\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n685 Amanda Rapid, Mahoneymouth, OH 43054\nFax: 1-800-555-6106\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3293 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jennifer Schultz\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-564CFBD2 | Generated: 2025-09-02",
+  "ground_truth": {
+    "claim_id": "CLM-564CFBD2",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2025-07-30",
+    "denial_date": "2025-09-02",
+    "cpt_codes": [
+      "80053"
+    ],
+    "icd10_codes": [
+      "Q67.6"
+    ],
+    "billed_amount": "946.47",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": "CO-5",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-03-01"
+  },
+  "pii_spans": [
+    "288 Reese Trafficway, Emilychester, FM 14145",
+    "7170586509",
+    "Dr. Dawn Diaz",
+    "Joseph Jones",
+    "MBR22031731"
+  ]
+}

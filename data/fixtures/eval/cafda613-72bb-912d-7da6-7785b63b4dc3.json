@@ -1,0 +1,37 @@
+{
+  "case_id": "cafda613-72bb-912d-7da6-7785b63b4dc3",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n32214 William Plains Apt. 592, Mooreburgh, MP 91313\nMember Services: 1-800-555-2990\nDate: 2025-09-18\nMember ID: MBR92519254\nClaim #: CLM-CAFDA613\nMichael Mitchell\n706 Rhodes Freeway, Bishopmouth, IN 70494\n\u26a0 Notice of Claim Denial\nDear Michael Mitchell,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichael Mitchell\nDate of Service\n2025-08-05\nProvider\nDr. Rickey Li\nFacility / NPI\nWarner, Valentine and Osborn Medical Center / 8168505423\nBilled Amount\n$8471.87\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM54.50\n99384\nProcedure\nM54.50\n99458\nProcedure\nM54.50\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-03-17\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-05-01\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n59774 Shaw Manor Apt. 392, Brettfort, VI 49156\nFax: 1-800-555-3871\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2781 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ashley Singleton\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-CAFDA613 | Generated: 2025-09-18",
+  "ground_truth": {
+    "claim_id": "CLM-CAFDA613",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2025-08-05",
+    "denial_date": "2025-09-18",
+    "cpt_codes": [
+      "97161",
+      "99384",
+      "99458"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "8471.87",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "134a4e04-9acc-4e7a-9dce-d814ab3408eb"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-03-17"
+  },
+  "pii_spans": [
+    "706 Rhodes Freeway, Bishopmouth, IN 70494",
+    "8168505423",
+    "Dr. Rickey Li",
+    "MBR92519254",
+    "Michael Mitchell"
+  ]
+}

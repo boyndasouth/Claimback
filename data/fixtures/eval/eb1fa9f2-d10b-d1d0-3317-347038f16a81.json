@@ -1,0 +1,36 @@
+{
+  "case_id": "eb1fa9f2-d10b-d1d0-3317-347038f16a81",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n7444 David Fields Suite 182, East Joanna, KY 95473\nMember Services: 1-800-555-1742\nDate: 2026-01-18\nMember ID: MBR45494808\nClaim #: CLM-EB1FA9F2\nCatherine Lewis\n34352 Smith Place Apt. 400, Heidiberg, SC 99170\n\u26a0 Notice of Claim Denial\nDear Catherine Lewis,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nCatherine Lewis\nDate of Service\n2025-12-10\nProvider\nDr. Melissa Brewer\nFacility / NPI\nWest-Smith Medical Center / 4363495788\nBilled Amount\n$8223.52\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\n92014\nProcedure\nK92.1\nReason for Denial\nDenial Reason: The service was rendered without required pre-service approval from the Plan.\nDenial Code (CARC/RARC): CO-197\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-05-18\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-06-17\n\u23f1 Expedited review may be available if your condition is urgent.\nExpedited decision within 3 business days of request.\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n477 Peterson Center, Shelleyfort, DE 09065\nFax: 1-800-555-7811\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7621 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Benjamin Soto\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-EB1FA9F2 | Generated: 2026-01-18",
+  "ground_truth": {
+    "claim_id": "CLM-EB1FA9F2",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2025-12-10",
+    "denial_date": "2026-01-18",
+    "cpt_codes": [
+      "74177",
+      "92014"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "8223.52",
+    "denial_reason_text": "The service was rendered without required pre-service approval from the Plan.",
+    "denial_reason_code": "CO-197",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "317801fe-12ba-4a0c-93fa-6f977bd8eff9"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-05-18"
+  },
+  "pii_spans": [
+    "34352 Smith Place Apt. 400, Heidiberg, SC 99170",
+    "4363495788",
+    "Catherine Lewis",
+    "Dr. Melissa Brewer",
+    "MBR45494808"
+  ]
+}

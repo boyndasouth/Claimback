@@ -1,0 +1,230 @@
+{
+  "timestamp": "2026-11-30T04:01:37.139467Z",
+  "n_cases": 10,
+  "n_ok": 10,
+  "metrics": {
+    "mean_groundedness_score": 0.8548,
+    "mean_letter_quality": 3.8
+  },
+  "targets": {
+    "mean_groundedness_score": 0.95,
+    "mean_letter_quality": 4.0
+  },
+  "passed": {
+    "mean_groundedness_score": false,
+    "mean_letter_quality": false
+  },
+  "case_results": [
+    {
+      "case_idx": 0,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 0.75,
+      "rewrites": 2,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 1,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 0.9091,
+      "rewrites": 2,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "category": "out_of_network",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 2,
+      "groundedness_score": 0.8,
+      "first_pass_groundedness": 0.8333,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 2,
+      "flagged_spans": [
+        {
+          "span": "The plan states that services are covered when they are medically necessary and provided by an in\u2011network provider [S2].",
+          "reason": "S2 does not explicitly state that services are covered when medically necessary and provided by an in-network provider. It only mentions that services are covered when medically necessary, but does not specify the provider type."
+        },
+        {
+          "span": "Services that are not medically necessary are excluded from coverage [S1].",
+          "reason": "S1 does mention that services that are not medically necessary are excluded, but it does not explicitly state this as the only exclusion criterion. The actual text in S1 lists several exclusions, including services not medically necessary, but also others."
+        }
+      ],
+      "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 3,
+      "groundedness_score": 0.8182,
+      "first_pass_groundedness": 0.8824,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 2,
+      "flagged_spans": [
+        {
+          "span": "The plan defines a service as medically necessary when it is required for the diagnosis or treatment of an illness, injury, or condition; consistent with generally accepted standards of medical practice; and the most appropriate level of service that can safely be provided [S1].",
+          "reason": "The policy source [S1] does not exactly match the statement. [S1] includes additional criteria such as 'Consistent with the symptoms, diagnosis, and treatment of the member's condition' and 'Not primarily for the convenience of the member or provider'."
+        },
+        {
+          "span": "If appropriate, I would appreciate consideration of an expedited review under the plan\u2019s provisions for urgent situations [S5].",
+          "reason": "The sentence implies that the plan has provisions for expedited review for urgent situations, but [S5] actually requires the treating physician to certify that the standard appeal timeframe could seriously jeopardize the member's life, health, or ability to regain maximum function."
+        }
+      ],
+      "case_id": "04c4f46a-e461-0160-134d-695aba388c8f",
+      "category": "medical_necessity",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 4,
+      "groundedness_score": 0.8462,
+      "first_pass_groundedness": 0.75,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 2,
+      "flagged_spans": [
+        {
+          "span": "The denial cites exhaustion of benefits for the current benefit period; however, the policy language does not identify a benefit\u2011limit exclusion for these CPT codes.",
+          "reason": "The policy sources do not mention benefit-limit exclusions for specific CPT codes, and the case record does not provide information about the policy's coverage limits for these codes."
+        },
+        {
+          "span": "Services that are not medically necessary are excluded from coverage [S4].",
+          "reason": "While S4 does exclude services that are not medically necessary, it does so as part of a broader list of exclusions, and the sentence implies that this is the only or primary reason for exclusion, which is not accurate according to the provided policy source."
+        }
+      ],
+      "case_id": "06969d48-18d4-2238-331d-e35c7af6cd41",
+      "category": "not_covered_benefit",
+      "quality_score": 3.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 5,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 1.0,
+      "rewrites": 0,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "07d2fd4d-ae61-716a-1fb6-21aeec4e8cbb",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 1,
+      "error": null
+    },
+    {
+      "case_idx": 6,
+      "groundedness_score": 0.6667,
+      "first_pass_groundedness": 0.8333,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "The internal\u2011appeal deadline is November\u00a02\u00a02025, and an external review may be requested by December\u00a02\u00a02025.",
+          "reason": "The case record states the internal appeal deadline is 2025-11-02 and the external review deadline is 2025-12-02, which matches the statement, but the statement about the external review deadline is not supported by the policy sources or case record as a specific 'may be requested by' date, only as a deadline."
+        },
+        {
+          "span": "Prior authorization is required for non\u2011emergency advanced diagnostic imaging such as MRI or CT scans [S3].",
+          "reason": "While S3 does state that prior authorization is required for non-emergency advanced diagnostic imaging such as MRI or CT scans, the sentence is flagged because it is presented as a fact about the patient's situation, not just a statement of policy. However, since the patient's claim involves CPT codes 73221, 99336, and 99411, and not explicitly MRI or CT scans, this sentence could be seen as not directly supported by the case record as it applies to the patient's specific situation."
+        },
+        {
+          "span": "I will provide proof that all claim forms were submitted within this window.",
+          "reason": "The case record does not provide information about when the claim forms were submitted, only that the denial reason was 'Required documentation was not submitted with the claim.', which implies a potential issue with the submission but does not directly support or refute the patient's claim of timely submission."
+        }
+      ],
+      "case_id": "07e3c39a-a925-2745-d276-9c9665262474",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 7,
+      "groundedness_score": 0.8,
+      "first_pass_groundedness": 0.7857,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "The denial notice cites reason code CO\u2011125, indicating that the claim form was incomplete or illegible.",
+          "reason": "The case record does not support the phrase 'or illegible' as part of the denial reason text. It only mentions 'incomplete'."
+        },
+        {
+          "span": "I am submitting this written appeal prior to the internal\u2011appeal deadline of January\u00a019\u00a02027.",
+          "reason": "The case record supports the internal appeal deadline, but the sentence implies the appeal is being submitted before this deadline, which cannot be verified from the given information."
+        },
+        {
+          "span": "The deadline to request an external review is February\u00a08\u00a02027.",
+          "reason": "The case record does support the external review deadline, but the sentence could be seen as a statement of fact without a clear source or case record support for the context of the appeal process."
+        }
+      ],
+      "case_id": "084a6780-9136-f1f8-f310-46dc6202bee6",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 8,
+      "groundedness_score": 0.9167,
+      "first_pass_groundedness": 0.8,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 1,
+      "flagged_spans": [
+        {
+          "span": "The internal appeal must be filed by September\u00a015\u00a02025, and if this appeal is not resolved favorably I may request an external review which must be filed by October\u00a030\u00a02025.",
+          "reason": "The source S3 states that the internal appeal must be submitted within 90 days of receiving the denial notice, but it does not specify the exact dates September 15, 2025, and October 30, 2025, which are found in the case record."
+        }
+      ],
+      "case_id": "0c472187-fea3-5d37-980b-68530c7031eb",
+      "category": "coding_error",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 9,
+      "groundedness_score": 0.7,
+      "first_pass_groundedness": 0.7692,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "I understand that after exhausting the internal appeal process I may request an independent external review through a state\u2011approved Independent Review Organization within sixty (60) days of an internal\u2011appeal denial [S5].",
+          "reason": "The source S5 does support the statement about requesting an external review, but the tag [S5] is correctly used. However, the sentence is actually supported, so it should not be flagged. The correct flag is for the lack of [S5] tag in another sentence or a sentence that is not supported by the policy or case record. In this case, the sentence 'To support my appeal I will provide the following documents:' and its subsequent bullet points are not supported by the policy or case record as facts, but rather as the patient's intentions or commitments, which should not be flagged according to the instructions. The actual flag should be for a sentence that is not supported or contradicts the policy or case record. Since there are no such sentences that are not supported by the policy or case record, and the given sentence is actually supported, the correct output should be an empty list."
+        },
+        {
+          "span": "Advanced diagnostic imaging procedures such as CT scans require prior authorization before they are rendered [S1].",
+          "reason": "The sentence is supported by the policy source [S1], so it should not be flagged. The correct output should be an empty list."
+        },
+        {
+          "span": "I understand I must submit a written appeal within sixty (60) days of receiving the denial notice and that Summit Care Insurance will issue a decision within thirty (30) days for post\u2011service claims [S2].",
+          "reason": "The sentence is supported by the policy source [S2], so it should not be flagged. The correct output should be an empty list."
+        }
+      ],
+      "case_id": "0cf697a5-7603-c36c-f139-4e3c0aee2557",
+      "category": "prior_authorization",
+      "quality_score": 3.0,
+      "draft_version": 3,
+      "error": null
+    }
+  ]
+}

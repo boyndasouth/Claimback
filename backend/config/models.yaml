@@ -10,6 +10,10 @@
 #     than the writer, so the writer isn't grading its own output.
 
 routing:   ibm/granite-4-h-small              # classifier, redaction, supervisor helpers
-writing:   ibm/granite-4-h-small              # extractor, evidence builder, appeal writer
+writing:   ibm/granite-4-h-small              # extractor, evidence builder
+# Appeal writer only. granite-4-h-small kept inventing facts (prior auth
+# obtained, "attached" documents) despite explicit prompt rules — eval
+# 2026-11-29. gpt-oss is a different family from the llama judge.
+drafting:  openai/gpt-oss-120b
 guardian:  meta-llama/llama-3-3-70b-instruct  # groundedness judge (Granite Guardian not offered in this project)
 embedding: ibm/granite-embedding-278m-multilingual

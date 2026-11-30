@@ -1,0 +1,35 @@
+{
+  "case_id": "b49b4b72-c631-9c16-5827-bc1d93e0f235",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n957 Flores Fall, Shirleyville, IN 39475\nMember Services: 1-800-555-8071\nDate: 2025-11-12\nMember ID: MBR88665268\nClaim #: CLM-B49B4B72\nChristopher Jones\n889 Mitchell Lights, Katherineberg, AZ 96789\n\u26a0 Notice of Claim Denial\nDear Christopher Jones,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nChristopher Jones\nDate of Service\n2025-10-23\nProvider\nDr. Ashley Bowen\nFacility / NPI\nRodgers LLC Medical Center / 7676472298\nBilled Amount\n$3494.68\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF33.0\nReason for Denial\nDenial Reason: This service required prior authorization which was not obtained before the service was rendered.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-05-11\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n8499 Garcia Haven, North Keith, NM 58030\nFax: 1-800-555-7038\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5098 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Christopher Crosby\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-B49B4B72 | Generated: 2025-11-12",
+  "ground_truth": {
+    "claim_id": "CLM-B49B4B72",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2025-10-23",
+    "denial_date": "2025-11-12",
+    "cpt_codes": [
+      "90837"
+    ],
+    "icd10_codes": [
+      "F33.0"
+    ],
+    "billed_amount": "3494.68",
+    "denial_reason_text": "This service required prior authorization which was not obtained before the service was rendered.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "32407c5b-db51-4a9b-bff8-6bbe461242ea"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-05-11"
+  },
+  "pii_spans": [
+    "7676472298",
+    "889 Mitchell Lights, Katherineberg, AZ 96789",
+    "Christopher Jones",
+    "Dr. Ashley Bowen",
+    "MBR88665268"
+  ]
+}

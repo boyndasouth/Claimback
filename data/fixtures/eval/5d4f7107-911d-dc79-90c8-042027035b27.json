@@ -1,0 +1,35 @@
+{
+  "case_id": "5d4f7107-911d-dc79-90c8-042027035b27",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n28758 Mcdonald Meadow Suite 667, New Anthonychester, CO 99572\nMember Services: 1-800-555-5248\nDate: 2026-07-25\nMember ID: MBR30753666\nClaim #: CLM-5D4F7107\nKevin Miller\n98529 Brown Vista Suite 260, Aguirrehaven, NH 07624\n\u26a0 Notice of Claim Denial\nDear Kevin Miller,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKevin Miller\nDate of Service\n2026-06-14\nProvider\nDr. Meghan Morris\nFacility / NPI\nTaylor, Saunders and Wright Medical Center / 6834414978\nBilled Amount\n$5824.49\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73721\nMRI joint lower extremity without contrast\nK21.0\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-11\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-21\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-03-22\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n159 Lynn Port Suite 501, Lake Jamieberg, OH 97549\nFax: 1-800-555-8776\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7228 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Brandy Jacobson\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5D4F7107 | Generated: 2026-07-25",
+  "ground_truth": {
+    "claim_id": "CLM-5D4F7107",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2026-06-14",
+    "denial_date": "2026-07-25",
+    "cpt_codes": [
+      "73721"
+    ],
+    "icd10_codes": [
+      "K21.0"
+    ],
+    "billed_amount": "5824.49",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-11",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "a56277b0-dd2d-41a8-9e03-bd3d4f170523"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2027-01-21"
+  },
+  "pii_spans": [
+    "6834414978",
+    "98529 Brown Vista Suite 260, Aguirrehaven, NH 07624",
+    "Dr. Meghan Morris",
+    "Kevin Miller",
+    "MBR30753666"
+  ]
+}

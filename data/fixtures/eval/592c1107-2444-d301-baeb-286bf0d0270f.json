@@ -1,0 +1,36 @@
+{
+  "case_id": "592c1107-2444-d301-baeb-286bf0d0270f",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\nUnit 0254 Box 7292, DPO AP 70666\nMember Services: 1-800-555-3003\nDate: 2025-08-18\nMember ID: MBR75670431\nClaim #: CLM-592C1107\nMichael Huynh\n223 Blake Island, South Jorge, HI 27391\n\u26a0 Notice of Claim Denial\nDear Michael Huynh,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichael Huynh\nDate of Service\n2025-07-07\nProvider\nDr. Matthew Nguyen\nFacility / NPI\nWade, Moreno and Kelley Medical Center / 7492424375\nBilled Amount\n$523.10\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n71046\nX-ray chest 2 views\nJ44.1\n99337\nProcedure\nJ44.1\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-02-14\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-31\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n552 West Estates, Davidtown, MO 65960\nFax: 1-800-555-1356\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9606 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Theresa Reilly\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-592C1107 | Generated: 2025-08-18",
+  "ground_truth": {
+    "claim_id": "CLM-592C1107",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2025-07-07",
+    "denial_date": "2025-08-18",
+    "cpt_codes": [
+      "71046",
+      "99337"
+    ],
+    "icd10_codes": [
+      "J44.1"
+    ],
+    "billed_amount": "523.1",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "6a008c1d-70c2-4a21-8cf9-df4ea826e0d4"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-02-14"
+  },
+  "pii_spans": [
+    "223 Blake Island, South Jorge, HI 27391",
+    "7492424375",
+    "Dr. Matthew Nguyen",
+    "MBR75670431",
+    "Michael Huynh"
+  ]
+}

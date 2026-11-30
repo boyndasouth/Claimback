@@ -1,0 +1,35 @@
+{
+  "case_id": "b7461b72-5d00-df1b-a83c-1c2bb776e729",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n05140 Walton Locks Apt. 565, Lake Emily, MA 53884\nMember Services: 1-800-555-3966\nDate: 2025-02-21\nMember ID: MBR66205634\nClaim #: CLM-B7461B72\nJulie Edwards\nPSC 8182, Box 0967, APO AP 05404\n\u26a0 Notice of Claim Denial\nDear Julie Edwards,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJulie Edwards\nDate of Service\n2025-01-20\nProvider\nDr. Douglas Weaver\nFacility / NPI\nLewis Inc Medical Center / 4383034199\nBilled Amount\n$6012.50\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nG40.909\nReason for Denial\nDenial Reason: The procedure code submitted is not a covered service under the submitted revenue code.\nDenial Code (CARC/RARC): CO-5\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-06-21\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-07-21\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n711 Nicole Valley, Port Jennifer, NY 68173\nFax: 1-800-555-9699\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8411 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Lisa Mills PhD\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-B7461B72 | Generated: 2025-02-21",
+  "ground_truth": {
+    "claim_id": "CLM-B7461B72",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2025-01-20",
+    "denial_date": "2025-02-21",
+    "cpt_codes": [
+      "97110"
+    ],
+    "icd10_codes": [
+      "G40.909"
+    ],
+    "billed_amount": "6012.5",
+    "denial_reason_text": "The procedure code submitted is not a covered service under the submitted revenue code.",
+    "denial_reason_code": "CO-5",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-06-21"
+  },
+  "pii_spans": [
+    "4383034199",
+    "Dr. Douglas Weaver",
+    "Julie Edwards",
+    "MBR66205634",
+    "PSC 8182, Box 0967, APO AP 05404"
+  ]
+}

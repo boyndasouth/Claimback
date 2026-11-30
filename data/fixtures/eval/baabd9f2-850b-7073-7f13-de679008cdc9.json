@@ -1,0 +1,35 @@
+{
+  "case_id": "baabd9f2-850b-7073-7f13-de679008cdc9",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n9705 Patrick Drive, Christopherfort, NH 79484\nMember Services: 1-800-555-9669\nDate: 2025-11-04\nMember ID: MBR55259710\nClaim #: CLM-BAABD9F2\nLinda Moreno\nPSC 4176, Box 3425, APO AE 62595\n\u26a0 Notice of Claim Denial\nDear Linda Moreno,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLinda Moreno\nDate of Service\n2025-10-21\nProvider\nDr. Susan Orr\nFacility / NPI\nMoon, Kaufman and Buchanan Medical Center / 8595325939\nBilled Amount\n$4031.80\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG35\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-15\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-03-04\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-03\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n5978 Kristen Island, Gallowayside, ID 85152\nFax: 1-800-555-2213\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8933 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Thomas Jacobs\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-BAABD9F2 | Generated: 2025-11-04",
+  "ground_truth": {
+    "claim_id": "CLM-BAABD9F2",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2025-10-21",
+    "denial_date": "2025-11-04",
+    "cpt_codes": [
+      "70553"
+    ],
+    "icd10_codes": [
+      "G35"
+    ],
+    "billed_amount": "4031.8",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-15",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "b16dd4c8-d7f1-4216-a2a8-4bffe0e4f9e1"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-03-04"
+  },
+  "pii_spans": [
+    "8595325939",
+    "Dr. Susan Orr",
+    "Linda Moreno",
+    "MBR55259710",
+    "PSC 4176, Box 3425, APO AE 62595"
+  ]
+}

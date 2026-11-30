@@ -249,7 +249,15 @@ async def run_drafting_stage(
 
         # Guardian (Agent 11)
         all_sources: list[SourceRef] = list(draft.citations.values())
-        checker_input = CheckerInput(draft=draft, sources=all_sources)
+        from agents.appeal_writer import case_facts
+
+        checker_input = CheckerInput(
+            draft=draft,
+            sources=all_sources,
+            case_facts=case_facts(
+                writer_input if isinstance(writer_input, WriterInput) else writer_input.base
+            ),
+        )
         _gc_hash = hash_input(checker_input)
         _cached_gc = await get_cached_result(ctx.case_id, "groundedness_checker", _gc_hash)
         if _cached_gc:

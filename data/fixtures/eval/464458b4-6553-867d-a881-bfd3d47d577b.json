@@ -1,0 +1,35 @@
+{
+  "case_id": "464458b4-6553-867d-a881-bfd3d47d577b",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n80801 Kathy Loop Apt. 312, East Williamstad, AR 81481\nMember Services: 1-800-555-2017\nDate: 2025-07-19\nMember ID: MBR75355609\nClaim #: CLM-464458B4\nStephen Owens\n700 Smith Pines Suite 840, Drakeburgh, CT 13125\n\u26a0 Notice of Claim Denial\nDear Stephen Owens,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nStephen Owens\nDate of Service\n2025-06-13\nProvider\nDr. Jennifer Hernandez\nFacility / NPI\nHall-Hudson Medical Center / 3785477725\nBilled Amount\n$1737.60\nPlan Type\nEmployer\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99214\nOffice/outpatient visit established moderate complexity\nI10\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-15\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-01\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n98454 Miller Lodge, Cunninghambury, ME 90159\nFax: 1-800-555-6028\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9548 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Angela Frey\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-464458B4 | Generated: 2025-07-19",
+  "ground_truth": {
+    "claim_id": "CLM-464458B4",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "CA",
+    "service_date": "2025-06-13",
+    "denial_date": "2025-07-19",
+    "cpt_codes": [
+      "99214"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "1737.6",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "5d59f838-32c2-4b6f-9d03-992f236c1595"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-01-15"
+  },
+  "pii_spans": [
+    "3785477725",
+    "700 Smith Pines Suite 840, Drakeburgh, CT 13125",
+    "Dr. Jennifer Hernandez",
+    "MBR75355609",
+    "Stephen Owens"
+  ]
+}

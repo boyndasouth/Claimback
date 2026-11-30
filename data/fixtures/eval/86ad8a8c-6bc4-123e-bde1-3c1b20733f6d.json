@@ -1,0 +1,37 @@
+{
+  "case_id": "86ad8a8c-6bc4-123e-bde1-3c1b20733f6d",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n4517 Kimberly Freeway, Port Joan, UT 46458\nMember Services: 1-800-555-8006\nDate: 2026-05-11\nMember ID: MBR72190340\nClaim #: CLM-86AD8A8C\nMichael Perry PhD\n92330 Patel Ranch Apt. 544, Stephaniehaven, MH 89538\n\u26a0 Notice of Claim Denial\nDear Michael Perry PhD,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichael Perry PhD\nDate of Service\n2026-04-13\nProvider\nDr. Patricia Simpson\nFacility / NPI\nWilson, Wilson and Hampton Medical Center / 5807836134\nBilled Amount\n$3974.66\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG20\n0007U\nProcedure\nG20\n99341\nProcedure\nG20\nReason for Denial\nDenial Reason: Claim form is incomplete \u2014 required fields are missing or illegible.\nDenial Code (CARC/RARC): CO-180\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-10-23\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n0422 Dustin Islands, Port Megan, MO 64655\nFax: 1-800-555-5980\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4253 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Mark Burton\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-86AD8A8C | Generated: 2026-05-11",
+  "ground_truth": {
+    "claim_id": "CLM-86AD8A8C",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2026-04-13",
+    "denial_date": "2026-05-11",
+    "cpt_codes": [
+      "70553",
+      "0007U",
+      "99341"
+    ],
+    "icd10_codes": [
+      "G20"
+    ],
+    "billed_amount": "3974.66",
+    "denial_reason_text": "Claim form is incomplete \u2014 required fields are missing or illegible.",
+    "denial_reason_code": "CO-180",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-09-08"
+  },
+  "pii_spans": [
+    "5807836134",
+    "92330 Patel Ranch Apt. 544, Stephaniehaven, MH 89538",
+    "Dr. Patricia Simpson",
+    "MBR72190340",
+    "Michael Perry PhD"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "5c3bd3b5-ecaa-dafb-d7e4-527a6274d240",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n967 Nathan Squares Apt. 962, Clarkmouth, MI 53598\nMember Services: 1-800-555-9366\nDate: 2025-06-20\nMember ID: MBR34103469\nClaim #: CLM-5C3BD3B5\nChristopher Thompson\n69709 Debbie Circles Suite 069, Michaeltown, NM 57686\n\u26a0 Notice of Claim Denial\nDear Christopher Thompson,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nChristopher Thompson\nDate of Service\n2025-05-28\nProvider\nDr. Jennifer Wallace\nFacility / NPI\nStevenson Group Medical Center / 9608437685\nBilled Amount\n$856.94\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF41.9\n99478\nProcedure\nF41.9\n96132\nProcedure\nF41.9\nReason for Denial\nDenial Reason: Based on the information submitted, this service is not considered medically necessary under Plan guidelines.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-17\n\u23f1 Expedited review may be available if your condition is urgent.\nExpedited decision within 3 business days of request.\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n64534 Buck Green Suite 223, Port Barry, MS 48286\nFax: 1-800-555-1104\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4201 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Darryl Mann\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5C3BD3B5 | Generated: 2025-06-20",
+  "ground_truth": {
+    "claim_id": "CLM-5C3BD3B5",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2025-05-28",
+    "denial_date": "2025-06-20",
+    "cpt_codes": [
+      "90837",
+      "99478",
+      "96132"
+    ],
+    "icd10_codes": [
+      "F41.9"
+    ],
+    "billed_amount": "856.94",
+    "denial_reason_text": "Based on the information submitted, this service is not considered medically necessary under Plan guidelines.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "07f12158-9f24-49c9-9452-bfe693af3822"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-17"
+  },
+  "pii_spans": [
+    "69709 Debbie Circles Suite 069, Michaeltown, NM 57686",
+    "9608437685",
+    "Christopher Thompson",
+    "Dr. Jennifer Wallace",
+    "MBR34103469"
+  ]
+}

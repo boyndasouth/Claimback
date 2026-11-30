@@ -1,0 +1,35 @@
+{
+  "case_id": "6690a951-fc04-ca7a-ee41-5f166263307c",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\nUnit 1513 Box 1528, DPO AA 36691\nMember Services: 1-800-555-1779\nDate: 2025-07-23\nMember ID: MBR21388209\nClaim #: CLM-6690A951\nNicole Middleton DDS\n506 Sarah Underpass, Jamesside, TN 82562\n\u26a0 Notice of Claim Denial\nDear Nicole Middleton DDS,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nNicole Middleton DDS\nDate of Service\n2025-06-11\nProvider\nDr. Allison Harris\nFacility / NPI\nSimmons, Wallace and Martinez Medical Center / 7411767412\nBilled Amount\n$7252.24\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73721\nMRI joint lower extremity without contrast\nM25.561\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-96\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-19\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-02-08\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n29633 Harrison Oval, Lake Tyler, DC 26528\nFax: 1-800-555-7925\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8869 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ann Black\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-6690A951 | Generated: 2025-07-23",
+  "ground_truth": {
+    "claim_id": "CLM-6690A951",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2025-06-11",
+    "denial_date": "2025-07-23",
+    "cpt_codes": [
+      "73721"
+    ],
+    "icd10_codes": [
+      "M25.561"
+    ],
+    "billed_amount": "7252.24",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-96",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "80956666-3369-42b9-80a7-e7d5f06928bf"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-01-19"
+  },
+  "pii_spans": [
+    "506 Sarah Underpass, Jamesside, TN 82562",
+    "7411767412",
+    "Dr. Allison Harris",
+    "MBR21388209",
+    "Nicole Middleton DDS"
+  ]
+}

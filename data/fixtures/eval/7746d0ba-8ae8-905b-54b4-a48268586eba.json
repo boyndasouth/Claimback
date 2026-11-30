@@ -1,0 +1,36 @@
+{
+  "case_id": "7746d0ba-8ae8-905b-54b4-a48268586eba",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n174 Wilson Cape, West Wendyville, CT 31276\nMember Services: 1-800-555-6564\nDate: 2026-02-21\nMember ID: MBR42474517\nClaim #: CLM-7746D0BA\nHolly Shaw\n7586 Nicole Shoal, Port Tracychester, KY 04789\n\u26a0 Notice of Claim Denial\nDear Holly Shaw,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nHolly Shaw\nDate of Service\n2026-01-14\nProvider\nDr. James Baker\nFacility / NPI\nGibson Ltd Medical Center / 4965137098\nBilled Amount\n$2643.42\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nM54.4\n99391\nProcedure\nM54.4\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-08-20\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n7351 Stephens Rue, Bruceview, ID 16512\nFax: 1-800-555-3663\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5447 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Samantha Davis\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-7746D0BA | Generated: 2026-02-21",
+  "ground_truth": {
+    "claim_id": "CLM-7746D0BA",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2026-01-14",
+    "denial_date": "2026-02-21",
+    "cpt_codes": [
+      "70553",
+      "99391"
+    ],
+    "icd10_codes": [
+      "M54.4"
+    ],
+    "billed_amount": "2643.42",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "39264a99-131b-475a-a65f-adcbea8d4353"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-08-20"
+  },
+  "pii_spans": [
+    "4965137098",
+    "7586 Nicole Shoal, Port Tracychester, KY 04789",
+    "Dr. James Baker",
+    "Holly Shaw",
+    "MBR42474517"
+  ]
+}

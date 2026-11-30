@@ -1,0 +1,36 @@
+{
+  "case_id": "14e286e5-ac89-36bc-0cbd-3c039e2aa4ac",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\nUSS Blake, FPO AA 97242\nMember Services: 1-800-555-2946\nDate: 2025-06-04\nMember ID: MBR17445187\nClaim #: CLM-14E286E5\nVicki Finley\n83670 Jennifer Course, East Phyllishaven, MT 92362\n\u26a0 Notice of Claim Denial\nDear Vicki Finley,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nVicki Finley\nDate of Service\n2025-05-14\nProvider\nDr. Dana Richardson\nFacility / NPI\nCuevas-Parsons Medical Center / 8320603850\nBilled Amount\n$2515.11\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI50.9\n94010\nProcedure\nI50.9\nReason for Denial\nDenial Reason: Claim was received after the timely filing deadline.\nDenial Code (CARC/RARC): CO-170\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-01\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-15\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nPSC 7191, Box 8261, APO AP 74926\nFax: 1-800-555-6700\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8220 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Matthew Anderson\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-14E286E5 | Generated: 2025-06-04",
+  "ground_truth": {
+    "claim_id": "CLM-14E286E5",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2025-05-14",
+    "denial_date": "2025-06-04",
+    "cpt_codes": [
+      "93306",
+      "94010"
+    ],
+    "icd10_codes": [
+      "I50.9"
+    ],
+    "billed_amount": "2515.11",
+    "denial_reason_text": "Claim was received after the timely filing deadline.",
+    "denial_reason_code": "CO-170",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5fc83f79-2d5b-44ef-92c2-330dd7780b75"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-01"
+  },
+  "pii_spans": [
+    "8320603850",
+    "83670 Jennifer Course, East Phyllishaven, MT 92362",
+    "Dr. Dana Richardson",
+    "MBR17445187",
+    "Vicki Finley"
+  ]
+}

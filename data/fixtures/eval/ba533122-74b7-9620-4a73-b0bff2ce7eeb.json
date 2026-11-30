@@ -1,0 +1,35 @@
+{
+  "case_id": "ba533122-74b7-9620-4a73-b0bff2ce7eeb",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n96348 Savannah River, Browntown, RI 60840\nMember Services: 1-800-555-1466\nDate: 2026-04-20\nMember ID: MBR68538909\nClaim #: CLM-BA533122\nRonald Smith\n05265 Craig Overpass Apt. 188, South David, NM 01406\n\u26a0 Notice of Claim Denial\nDear Ronald Smith,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nRonald Smith\nDate of Service\n2026-03-15\nProvider\nDr. Casey Gomez\nFacility / NPI\nHenderson Group Medical Center / 2515381447\nBilled Amount\n$8066.50\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73221\nMRI joint upper extremity without contrast\nM17.11\nReason for Denial\nDenial Reason: The requested service is not a covered benefit under the member's current plan.\nDenial Code (CARC/RARC): CO-96\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-17\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-01\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n76545 Mcclain Plain Suite 177, East Michael, NE 01262\nFax: 1-800-555-9336\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5056 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Seth Gonzalez\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-BA533122 | Generated: 2026-04-20",
+  "ground_truth": {
+    "claim_id": "CLM-BA533122",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2026-03-15",
+    "denial_date": "2026-04-20",
+    "cpt_codes": [
+      "73221"
+    ],
+    "icd10_codes": [
+      "M17.11"
+    ],
+    "billed_amount": "8066.5",
+    "denial_reason_text": "The requested service is not a covered benefit under the member's current plan.",
+    "denial_reason_code": "CO-96",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "6a008c1d-70c2-4a21-8cf9-df4ea826e0d4"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-17"
+  },
+  "pii_spans": [
+    "05265 Craig Overpass Apt. 188, South David, NM 01406",
+    "2515381447",
+    "Dr. Casey Gomez",
+    "MBR68538909",
+    "Ronald Smith"
+  ]
+}

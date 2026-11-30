@@ -1,0 +1,35 @@
+{
+  "case_id": "2fe938e4-427b-bffb-dca1-adcc9cdf0664",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n1548 Catherine Bypass Suite 760, Joshuaton, OK 04489\nMember Services: 1-800-555-3667\nDate: 2025-09-05\nMember ID: MBR24268774\nClaim #: CLM-2FE938E4\nSophia Wilkinson\n772 Brady Rue Apt. 050, Lake Jill, VI 17756\n\u26a0 Notice of Claim Denial\nDear Sophia Wilkinson,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSophia Wilkinson\nDate of Service\n2025-07-26\nProvider\nDr. Savannah Townsend\nFacility / NPI\nChandler-Lewis Medical Center / 8365203758\nBilled Amount\n$6000.95\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nZ23\nReason for Denial\nDenial Reason: This service falls under a plan exclusion as described in the Evidence of Coverage.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-03-04\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-18\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n70518 Lucero Fields, West Marymouth, MH 93471\nFax: 1-800-555-9557\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1656 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. William Bowen\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-2FE938E4 | Generated: 2025-09-05",
+  "ground_truth": {
+    "claim_id": "CLM-2FE938E4",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2025-07-26",
+    "denial_date": "2025-09-05",
+    "cpt_codes": [
+      "77067"
+    ],
+    "icd10_codes": [
+      "Z23"
+    ],
+    "billed_amount": "6000.95",
+    "denial_reason_text": "This service falls under a plan exclusion as described in the Evidence of Coverage.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "80956666-3369-42b9-80a7-e7d5f06928bf"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-03-04"
+  },
+  "pii_spans": [
+    "772 Brady Rue Apt. 050, Lake Jill, VI 17756",
+    "8365203758",
+    "Dr. Savannah Townsend",
+    "MBR24268774",
+    "Sophia Wilkinson"
+  ]
+}

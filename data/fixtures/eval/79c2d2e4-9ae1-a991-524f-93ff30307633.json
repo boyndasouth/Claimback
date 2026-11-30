@@ -1,0 +1,35 @@
+{
+  "case_id": "79c2d2e4-9ae1-a991-524f-93ff30307633",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n443 Brandon Ports Suite 205, South Christopherfort, ID 13213\nMember Services: 1-800-555-3947\nDate: 2026-03-10\nMember ID: MBR10405411\nClaim #: CLM-79C2D2E4\nMelissa Martin\n417 Kyle Locks, Burnsview, CO 84631\n\u26a0 Notice of Claim Denial\nDear Melissa Martin,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMelissa Martin\nDate of Service\n2026-02-13\nProvider\nDr. Vanessa Morgan\nFacility / NPI\nBarry, Bush and Reynolds Medical Center / 2962015336\nBilled Amount\n$6058.64\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK57.30\nReason for Denial\nDenial Reason: The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.\nDenial Code (CARC/RARC): CO-57\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-06\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-10-21\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n6527 Jose Mountain, Jeremyview, OK 08580\nFax: 1-800-555-6562\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8625 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Michael Davis\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-79C2D2E4 | Generated: 2026-03-10",
+  "ground_truth": {
+    "claim_id": "CLM-79C2D2E4",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2026-02-13",
+    "denial_date": "2026-03-10",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K57.30"
+    ],
+    "billed_amount": "6058.64",
+    "denial_reason_text": "The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.",
+    "denial_reason_code": "CO-57",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "07f12158-9f24-49c9-9452-bfe693af3822"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-09-06"
+  },
+  "pii_spans": [
+    "2962015336",
+    "417 Kyle Locks, Burnsview, CO 84631",
+    "Dr. Vanessa Morgan",
+    "MBR10405411",
+    "Melissa Martin"
+  ]
+}

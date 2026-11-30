@@ -221,16 +221,32 @@ async def _run_one_case(fixture: dict, use_real: bool) -> dict[str, Any]:
                 "error": str(exc),
             }
 
-    # Real watsonx path
-    try:
-        # Run writer
-        writer_result = await writer.run(wi, ctx)
-        draft = writer_result.output
+    # Real watsonx path — same Writer ⇄ Guardian loop as pipeline/drafting.py,
+    # so the reported groundedness is the SPEC §10 "post-loop" number.
+    from agents.appeal_writer import case_facts
+    from app.models import WriterInput, WriterRetryInput
+    from pipeline.drafting import MAX_REWRITES
 
-        # Run guardian
-        checker_input = CheckerInput(draft=draft, sources=sources)
-        checker_result = await checker.run(checker_input, ctx)
-        gr = checker_result.output
+    try:
+        writer_input: Any = wi
+        first_pass_score: float | None = None
+        rewrites = 0
+        for n in range(MAX_REWRITES + 1):
+            draft = (await writer.run(writer_input, ctx)).output
+            checker_input = CheckerInput(
+                draft=draft, sources=sources, case_facts=case_facts(wi)
+            )
+            gr = (await checker.run(checker_input, ctx)).output
+            if first_pass_score is None:
+                first_pass_score = gr.groundedness_score
+            if gr.passed or n == MAX_REWRITES:
+                break
+            writer_input = WriterRetryInput(
+                base=writer_input if isinstance(writer_input, WriterInput) else writer_input.base,
+                flagged_spans=gr.flagged_spans,
+                previous_draft=draft,
+            )
+            rewrites += 1
 
         # Judge quality using a prompt-based rubric
         quality_score = await _judge_quality(draft.body_markdown, ctx, use_real)
@@ -238,8 +254,13 @@ async def _run_one_case(fixture: dict, use_real: bool) -> dict[str, Any]:
         return {
             "case_idx": idx,
             "groundedness_score": gr.groundedness_score,
+            "first_pass_groundedness": first_pass_score,
+            "rewrites": rewrites,
             "passed": gr.passed,
             "flagged_count": len(gr.flagged_spans),
+            "flagged_spans": [s.model_dump() for s in gr.flagged_spans],
+            "case_id": fixture.get("case_id"),
+            "category": fixture.get("category"),
             "quality_score": quality_score,
             "draft_version": draft.version,
             "error": None,
@@ -285,8 +306,77 @@ async def _judge_quality(body_markdown: str, ctx, use_real: bool) -> float:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 
+_EVAL_FIXTURE_DIR = _REPO_ROOT / "data" / "fixtures" / "eval"
+
+
+async def _make_real_cases(subset: int) -> list[dict[str, Any]]:
+    """Build Writer inputs from real eval fixtures (scripts/build_eval_fixtures.py).
+
+    Runs the upstream agents the pipeline would — Policy Retriever, Code
+    Validator, Regulation & Deadline, Evidence Builder — on ground-truth claims,
+    so the writer sees real policy clauses, deadlines and checklists.
+    """
+    from agents.code_validator import CodeValidator
+    from agents.evidence_builder import EvidenceBuilder
+    from agents.policy_retriever import PolicyRetriever
+    from agents.regulation_deadline import DeadlineInput, RegulationDeadline
+    from app.models import (
+        CaseContext,
+        DenialCategory,
+        EvidenceBuilderInput,
+        ExtractedClaim,
+        SourceRef,
+        WriterInput,
+    )
+
+    files = sorted(_EVAL_FIXTURE_DIR.glob("*.json"))[:subset]
+    if not files:
+        raise SystemExit(
+            f"No fixtures in {_EVAL_FIXTURE_DIR}; run scripts/build_eval_fixtures.py first."
+        )
+    retriever, validator = PolicyRetriever(), CodeValidator()
+    deadline, evidence = RegulationDeadline(), EvidenceBuilder()
+    cases = []
+    for idx, f in enumerate(files):
+        fx = json.loads(f.read_text(encoding="utf-8"))
+        gt = fx["ground_truth"]
+        ctx = CaseContext(case_id=fx["case_id"], user_id="eval", trace_id=str(uuid.uuid4()))
+        claim = ExtractedClaim(
+            claim_id=gt["claim_id"], payer=gt["payer"], plan_type=gt["plan_type"],
+            state=gt["state"], service_date=gt["service_date"], denial_date=gt["denial_date"],
+            cpt_codes=gt["cpt_codes"], icd10_codes=gt["icd10_codes"],
+            billed_amount=Decimal(gt["billed_amount"]),
+            denial_reason_text=gt["denial_reason_text"],
+            denial_reason_code=gt["denial_reason_code"], field_confidence={},
+        )
+        category = DenialCategory(gt["category"])
+        clauses = (await retriever.run(claim, ctx)).output
+        issues = (await validator.run(claim, ctx)).output
+        plan = (await deadline.run(DeadlineInput(claim=claim, denial_category=category), ctx)).output
+        checklist = (await evidence.run(
+            EvidenceBuilderInput(category=category, clauses=clauses, issues=issues), ctx
+        )).output
+        cases.append({
+            "idx": idx,
+            "writer_input": WriterInput(
+                checklist=checklist, claim=claim, clauses=clauses, issues=issues, plan=plan
+            ),
+            "sources": [
+                SourceRef(clause_id=c.clause_id, doc_id=c.doc_id, section=c.section, text=c.text)
+                for c in clauses
+            ],
+            "ctx": ctx,
+            "case_id": fx["case_id"],
+            "category": gt["category"],
+        })
+    return cases
+
+
 async def run_eval(subset: int, use_real: bool) -> dict[str, Any]:
-    fixtures = [_make_smoke_case(i) for i in range(subset)]
+    fixtures = (
+        await _make_real_cases(subset) if use_real
+        else [_make_smoke_case(i) for i in range(subset)]
+    )
 
     logger.info("Running Writer/Guardian eval on %d cases (real=%s)...", subset, use_real)
     results = []

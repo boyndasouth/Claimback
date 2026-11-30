@@ -1,0 +1,37 @@
+{
+  "case_id": "8cd34c62-c482-9b71-ae84-b81c2e0fb5b3",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\nUnit 3168 Box 7397, DPO AA 37092\nMember Services: 1-800-555-1030\nDate: 2026-01-01\nMember ID: MBR39726527\nClaim #: CLM-8CD34C62\nAmy Graham\n335 Riley Ramp Apt. 906, North Vickiehaven, AZ 56298\n\u26a0 Notice of Claim Denial\nDear Amy Graham,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAmy Graham\nDate of Service\n2025-11-22\nProvider\nDr. Keith Ramirez\nFacility / NPI\nYork Group Medical Center / 6253492929\nBilled Amount\n$2170.88\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF41.9\n96136\nProcedure\nF41.9\n99342\nProcedure\nF41.9\nReason for Denial\nDenial Reason: The service does not meet the Plan's medical necessity criteria for the stated diagnosis.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-06-30\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-08-14\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n177 Christopher Terrace Apt. 632, Kennethland, AK 63387\nFax: 1-800-555-8624\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9710 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Candice Stevens\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8CD34C62 | Generated: 2026-01-01",
+  "ground_truth": {
+    "claim_id": "CLM-8CD34C62",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2025-11-22",
+    "denial_date": "2026-01-01",
+    "cpt_codes": [
+      "90837",
+      "96136",
+      "99342"
+    ],
+    "icd10_codes": [
+      "F41.9"
+    ],
+    "billed_amount": "2170.88",
+    "denial_reason_text": "The service does not meet the Plan's medical necessity criteria for the stated diagnosis.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "633e8059-0259-4367-aeda-153ea7d80f4c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-06-30"
+  },
+  "pii_spans": [
+    "335 Riley Ramp Apt. 906, North Vickiehaven, AZ 56298",
+    "6253492929",
+    "Amy Graham",
+    "Dr. Keith Ramirez",
+    "MBR39726527"
+  ]
+}

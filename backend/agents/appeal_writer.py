@@ -18,6 +18,7 @@ from app.models import (
     AgentResult,
     AppealDraft,
     CaseContext,
+    ExtractedClaim,
     FlaggedSpan,
     SourceRef,
     WriterInput,
@@ -47,6 +48,43 @@ def _clean_body(body: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", body).strip()
 
 
+def claim_facts(claim: ExtractedClaim) -> dict[str, str]:
+    """Claim fields the writer may state directly (no [S#] tag needed)."""
+    return {
+        "claim_id": claim.claim_id,
+        "payer": claim.payer,
+        "plan_type": claim.plan_type,
+        "service_date": str(claim.service_date),
+        "denial_date": str(claim.denial_date),
+        "cpt_codes": ", ".join(claim.cpt_codes),
+        "icd10_codes": ", ".join(claim.icd10_codes),
+        "billed_amount": str(claim.billed_amount),
+        "denial_reason_code": claim.denial_reason_code or "not stated",
+    }
+
+
+def case_facts(base: WriterInput) -> dict[str, str]:
+    """Everything the writer was given besides policy clauses.
+
+    Passed to the Groundedness Checker so it can verify sentences about the
+    claim, deadlines and evidence against the case record instead of flagging
+    them as uncited.
+    """
+    facts = claim_facts(base.claim)
+    facts["denial_reason_text"] = base.claim.denial_reason_text
+    plan = base.plan
+    facts["internal_appeal_deadline"] = str(plan.internal_appeal_deadline)
+    facts["external_review_available"] = str(plan.external_review_available)
+    if plan.external_review_deadline:
+        facts["external_review_deadline"] = str(plan.external_review_deadline)
+    facts["expedited_review_eligible"] = str(plan.expedited_eligible)
+    for item in base.checklist.items:
+        facts[f"evidence_{item.item_id}"] = f"{item.description} ({item.priority} priority)"
+    for n, issue in enumerate(base.issues, start=1):
+        facts[f"coding_issue_{n}"] = json.dumps(issue.model_dump(), default=str)
+    return facts
+
+
 def _citation_keys_in_body(body: str) -> set[str]:
     """Return all [S#] tags found in body_markdown."""
     return set(re.findall(r"\[S\d+\]", body))
@@ -62,7 +100,7 @@ class AppealWriter:
 
     name = "appeal_writer"
 
-    @trace(prompt_version="v2")
+    @trace(prompt_version="v3")
     async def run(
         self,
         input: WriterInput | WriterRetryInput,  # noqa: A002
@@ -108,23 +146,13 @@ class AppealWriter:
         claim = base.claim
 
         # ── Render prompt ─────────────────────────────────────────────────────
-        template = _JINJA_ENV.get_template("appeal_writer/v2.md")
+        template = _JINJA_ENV.get_template("appeal_writer/v3.md")
         raw_template = template.render(
             is_retry=is_retry,
             flagged_spans=flagged_spans,
             previous_draft_body=previous_draft_body,
             category=claim.denial_reason_text,
-            claim_facts={
-                "claim_id": claim.claim_id,
-                "payer": claim.payer,
-                "plan_type": claim.plan_type,
-                "service_date": str(claim.service_date),
-                "denial_date": str(claim.denial_date),
-                "cpt_codes": ", ".join(claim.cpt_codes),
-                "icd10_codes": ", ".join(claim.icd10_codes),
-                "billed_amount": str(claim.billed_amount),
-                "denial_reason_code": claim.denial_reason_code or "not stated",
-            },
+            claim_facts=claim_facts(claim),
             sources=[
                 {"key": k, "section": s.section, "text": s.text}
                 for k, s in source_map.items()
@@ -156,7 +184,7 @@ class AppealWriter:
         generated_text = ""
         for attempt, temperature in enumerate((0.3, 0.6), start=1):
             generated_text, t_in, t_out = await client.generate(
-                model_tier="writing",
+                model_tier="drafting",
                 prompt=prompt,
                 max_new_tokens=2500,
                 temperature=temperature,

@@ -1,0 +1,35 @@
+{
+  "case_id": "a36884f5-88dd-d880-afb2-8b3d38eccb4d",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n926 Kimberly Way Suite 475, North Darrylville, NM 84571\nMember Services: 1-800-555-6932\nDate: 2025-08-17\nMember ID: MBR74233305\nClaim #: CLM-A36884F5\nChristopher Taylor\n99974 Laura Falls, Washingtonchester, ME 75398\n\u26a0 Notice of Claim Denial\nDear Christopher Taylor,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nChristopher Taylor\nDate of Service\n2025-07-16\nProvider\nDr. Anne Mccann\nFacility / NPI\nLandry Inc Medical Center / 8596263013\nBilled Amount\n$1218.33\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF32.9\nReason for Denial\nDenial Reason: The service was rendered without required pre-service approval from the Plan.\nDenial Code (CARC/RARC): CO-15\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-15\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-14\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n82606 Brown Villages Apt. 312, North Angela, AS 41696\nFax: 1-800-555-9898\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1438 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Carl Harris\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-A36884F5 | Generated: 2025-08-17",
+  "ground_truth": {
+    "claim_id": "CLM-A36884F5",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2025-07-16",
+    "denial_date": "2025-08-17",
+    "cpt_codes": [
+      "90837"
+    ],
+    "icd10_codes": [
+      "F32.9"
+    ],
+    "billed_amount": "1218.33",
+    "denial_reason_text": "The service was rendered without required pre-service approval from the Plan.",
+    "denial_reason_code": "CO-15",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "317801fe-12ba-4a0c-93fa-6f977bd8eff9"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-15"
+  },
+  "pii_spans": [
+    "8596263013",
+    "99974 Laura Falls, Washingtonchester, ME 75398",
+    "Christopher Taylor",
+    "Dr. Anne Mccann",
+    "MBR74233305"
+  ]
+}

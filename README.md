@@ -211,26 +211,34 @@ Each status change is pushed to the UI over SSE, and every agent call is traced 
 
 ## Measured Eval Results
 
-> Run `make eval-day5` to refresh. Only measured numbers appear here (SPEC §10).
-> Metrics not yet run on the full 200-case set are marked *not measured*.
+> Only measured numbers appear here (SPEC §10). To refresh:
+> `python scripts/build_eval_fixtures.py` (needs `make ingest` done), then
+> `python -m evals.run`, `python evals/eval_writer_guardian.py --real --subset 10`,
+> `python evals/eval_scorer.py`. All runs below use real watsonx calls.
 
-| Metric | Agent | Measured | Target | Pass |
-|---|---|---|---|---|
-| Field-level extraction F1 | Document Extractor | 0.00 *(smoke, watsonx off)* | ≥ 0.90 | ✗ |
-| PII leakage rate | PII Redactor | 0.00 | 0% | ✓ |
-| Category accuracy | Denial Classifier | 0.00 *(smoke, watsonx off)* | ≥ 0.85 | ✗ |
-| Retrieval recall@5 | Policy Retriever | 0.00 *(smoke, no DB)* | ≥ 0.85 | ✗ |
-| Coding-error detection recall | Code Validator | 1.00 | ≥ 0.90 | ✓ |
-| Deadline exact-match | Regulation & Deadline | 1.00 | ≥ 0.95 | ✓ |
-| Sentence groundedness (post-loop) | Appeal Writer + Guardian | 0.97 | ≥ 0.95 | ✓ |
-| Letter quality (LLM-judge, 1–5) | Appeal Writer | 4.0 | ≥ 4.0 | ✓ |
-| Success Scorer AUC (held-out) | Success Scorer | not measured | ≥ 0.75 | — |
-| p95 end-to-end latency | all | not measured | ≤ 120 s | — |
-| Cost per case | all | not measured | report only | — |
+| Metric | Agent | Measured | n | Target | Pass |
+|---|---|---|---|---|---|
+| Field-level extraction F1 | Document Extractor | 0.98 | 200 | ≥ 0.90 | ✓ |
+| PII leakage rate (raw PII in downstream prompts) | PII Redactor | 0% | 200 | 0% | ✓ |
+| Category accuracy | Denial Classifier | 0.735 | 200 | ≥ 0.85 | ✗ |
+| Retrieval recall@5 (gold section of the case's own policy) | Policy Retriever | 0.91 *(was 0.305 before payer/plan scoping)* | 200 | ≥ 0.85 | ✓ |
+| Coding-error detection recall | Code Validator | 1.00 | 33 | ≥ 0.90 | ✓ |
+| Deadline exact-match | Regulation & Deadline | 1.00 | 200 | ≥ 0.95 | ✓ |
+| Sentence groundedness (post-loop, ≤ 2 rewrites) | Appeal Writer + Guardian | 0.85 *(was 0.62)*; 3/10 drafts pass | 10 | ≥ 0.95 | ✗ |
+| Letter quality (LLM-judge, 1–5) | Appeal Writer | 3.8 | 10 | ≥ 4.0 | ✗ |
+| Success Scorer AUC (held-out) | Success Scorer | 0.82 | 50 | ≥ 0.75 | ✓ |
+| p95 end-to-end latency | all | not measured | — | ≤ 120 s | — |
+| Cost per case | all | not measured | — | report only | — |
 
-**Eval runs:**
-- Day 3 smoke (10 cases, 2026-11-22): `evals/results/2026-11-22T22-06-57-504199Z.json`
-- Day 5 writer/Guardian (3 cases, 2026-11-22): `evals/results/eval_writer_guardian_2026-11-22.json`
+**Known failure modes (from the runs above):**
+- *Classifier* over-predicts `medical_necessity` (28 of 53 errors) and `not_covered_benefit` (17), e.g. labelling `out_of_network` and `coding_error` denials as exclusions.
+- *Retriever* originally searched all 8 policies, so the right section often came back from another payer's policy (0.305). It now searches only the claim's own `<payer>_<plan_type>` policy, falling back to all policies when none is ingested (0.91). The remaining 18 misses are mostly `out_of_network` and `coding_error` cases where generic sections (`Section 13: Glossary`, `9.1 Internal Appeal`) outrank the governing one.
+- *Writer ⇄ Guardian*: the eval uses 10 real eval cases (retrieved clauses, real deadlines and checklists). Three checker fixes took post-loop groundedness from 0.62 to 0.85: it now receives the case record (`CheckerInput.case_facts`), so deadline and claim-fact sentences aren't flagged as uncited; the score is computed from its flags; and flags the judge itself marks `"supported": true` are dropped (it was listing sentences it had verified). The appeal writer has its own `drafting` tier, now `openai/gpt-oss-120b`. On the same 10 cases it produced 16 flagged sentences against 29 for `granite-4-h-small` (3 vs 4 drafts passing, mean 0.855 vs 0.849). Granite's flags were mostly invented facts (made-up dates, prior-authorization history); gpt-oss's are mostly the judge rejecting close paraphrases of a source. 7 of 10 cases would still end in `NeedsHumanReview`.
+
+**Eval runs (2026-11-29):**
+- Agents 3–8, full 200-case eval set: `evals/results/2026-11-30T02-08-36-498166Z.json` (retrieval figure there is pre-fix; 0.91 is a retriever-only rerun on the same 200 fixtures)
+- Writer/Guardian loop, 10 real cases (writer v3 on gpt-oss-120b, checker v2): `evals/results/eval_writer_guardian_2026-11-29.json`; same cases with the granite writer: `evals/results/eval_writer_guardian_2026-11-29_granite-writer.json`
+- Success Scorer, 50 held-out cases: `evals/results/eval_scorer_2026-11-29.json`
 
 ---
 

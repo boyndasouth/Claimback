@@ -1,0 +1,35 @@
+{
+  "case_id": "edef5003-1fce-01e3-042b-03ca75a72686",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\nUSCGC Casey, FPO AE 11501\nMember Services: 1-800-555-6015\nDate: 2025-11-28\nMember ID: MBR36442493\nClaim #: CLM-EDEF5003\nScott Pruitt\n65162 Daniel Street Apt. 898, Tylerland, IA 79120\n\u26a0 Notice of Claim Denial\nDear Scott Pruitt,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nScott Pruitt\nDate of Service\n2025-10-26\nProvider\nDr. Ronald Marshall\nFacility / NPI\nEsparza, Henderson and Bullock Medical Center / 3242044820\nBilled Amount\n$929.39\nPlan Type\nMarketplace\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-05-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-07-11\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n9636 Drew Extensions Apt. 476, Michelleton, NM 70423\nFax: 1-800-555-8817\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2798 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Travis Stewart\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-EDEF5003 | Generated: 2025-11-28",
+  "ground_truth": {
+    "claim_id": "CLM-EDEF5003",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "NY",
+    "service_date": "2025-10-26",
+    "denial_date": "2025-11-28",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "929.39",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "b16dd4c8-d7f1-4216-a2a8-4bffe0e4f9e1"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-05-27"
+  },
+  "pii_spans": [
+    "3242044820",
+    "65162 Daniel Street Apt. 898, Tylerland, IA 79120",
+    "Dr. Ronald Marshall",
+    "MBR36442493",
+    "Scott Pruitt"
+  ]
+}

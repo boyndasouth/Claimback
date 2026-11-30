@@ -1,0 +1,36 @@
+{
+  "case_id": "8a89b0f0-1052-91d3-b34c-6c7358330b30",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n438 Cain Road Suite 608, Jeremiahmouth, MH 51992\nMember Services: 1-800-555-5730\nDate: 2026-04-25\nMember ID: MBR16451046\nClaim #: CLM-8A89B0F0\nJohn Landry\n689 Robert Ports, South Tara, PW 79847\n\u26a0 Notice of Claim Denial\nDear John Landry,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJohn Landry\nDate of Service\n2026-03-16\nProvider\nDr. Kim Lopez\nFacility / NPI\nRasmussen, Castro and Marquez Medical Center / 0384576205\nBilled Amount\n$7411.33\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nZ00.00\n99486\nProcedure\nZ00.00\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-22\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-06\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n29832 Barker Pine, South Wendy, WI 19526\nFax: 1-800-555-8749\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3719 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Krystal Moore\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8A89B0F0 | Generated: 2026-04-25",
+  "ground_truth": {
+    "claim_id": "CLM-8A89B0F0",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2026-03-16",
+    "denial_date": "2026-04-25",
+    "cpt_codes": [
+      "77067",
+      "99486"
+    ],
+    "icd10_codes": [
+      "Z00.00"
+    ],
+    "billed_amount": "7411.33",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "45205698-8aa9-492b-ab59-49b49c1fb6b6"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-22"
+  },
+  "pii_spans": [
+    "0384576205",
+    "689 Robert Ports, South Tara, PW 79847",
+    "Dr. Kim Lopez",
+    "John Landry",
+    "MBR16451046"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n9883 Nicholas Mountains Apt. 642, Walterton, PA 52755\nMember Services: 1-800-555-3893\nDate: 2026-07-12\nMember ID: MBR57938970\nClaim #: CLM-02B3C948\nJohnny Orozco\nPSC 4406, Box 3062, APO AA 35504\n\u26a0 Notice of Claim Denial\nDear Johnny Orozco,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJohnny Orozco\nDate of Service\n2026-06-09\nProvider\nDr. Margaret Macias\nFacility / NPI\nHunt-Swanson Medical Center / 5466024161\nBilled Amount\n$3744.13\nPlan Type\nEmployer\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nN18.3\nReason for Denial\nDenial Reason: Coverage for this service has been exhausted for the current benefit period.\nDenial Code (CARC/RARC): CO-96\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-22\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n33053 Cheryl Stream Suite 969, Amberfort, OH 02148\nFax: 1-800-555-4649\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1906 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Francisco Carson\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-02B3C948 | Generated: 2026-07-12",
+  "ground_truth": {
+    "claim_id": "CLM-02B3C948",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "CA",
+    "service_date": "2026-06-09",
+    "denial_date": "2026-07-12",
+    "cpt_codes": [
+      "80053"
+    ],
+    "icd10_codes": [
+      "N18.3"
+    ],
+    "billed_amount": "3744.13",
+    "denial_reason_text": "Coverage for this service has been exhausted for the current benefit period.",
+    "denial_reason_code": "CO-96",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "cc68d6d7-8735-486f-884b-44ae14ea908c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-01-08"
+  },
+  "pii_spans": [
+    "5466024161",
+    "Dr. Margaret Macias",
+    "Johnny Orozco",
+    "MBR57938970",
+    "PSC 4406, Box 3062, APO AA 35504"
+  ]
+}

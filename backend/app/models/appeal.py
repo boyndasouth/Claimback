@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .base import FlaggedSpan, SourceRef
 from .claim import CodeIssue, DenialCategory, ExtractedClaim, PolicyClause
@@ -85,6 +85,10 @@ class CheckerInput(BaseModel):
 
     draft: AppealDraft
     sources: list[SourceRef]
+    # Facts from the case record (claim fields, appeal-plan deadlines, evidence
+    # checklist). The writer is given these as inputs, so sentences that state
+    # them are grounded without an [S#] tag.
+    case_facts: dict[str, str] = Field(default_factory=dict)
 
 
 class SuccessScorerInput(BaseModel):

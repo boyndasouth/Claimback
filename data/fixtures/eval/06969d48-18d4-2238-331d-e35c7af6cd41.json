@@ -1,0 +1,36 @@
+{
+  "case_id": "06969d48-18d4-2238-331d-e35c7af6cd41",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n23467 Cassandra Inlet Apt. 874, North Vickie, NV 08885\nMember Services: 1-800-555-3588\nDate: 2026-03-23\nMember ID: MBR21820970\nClaim #: CLM-06969D48\nMargaret Torres\n597 Ford Canyon, West Debbiemouth, MI 92292\n\u26a0 Notice of Claim Denial\nDear Margaret Torres,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMargaret Torres\nDate of Service\n2026-02-07\nProvider\nDr. Matthew Jones\nFacility / NPI\nWood Inc Medical Center / 2566212867\nBilled Amount\n$910.99\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99213\nOffice/outpatient visit established low complexity\nJ06.9\n99292\nProcedure\nJ06.9\nReason for Denial\nDenial Reason: Coverage for this service has been exhausted for the current benefit period.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-03-23\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-05-22\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n9263 Rachel Street Suite 762, South Hollyton, IA 21201\nFax: 1-800-555-7745\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1185 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Mark Carter\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-06969D48 | Generated: 2026-03-23",
+  "ground_truth": {
+    "claim_id": "CLM-06969D48",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2026-02-07",
+    "denial_date": "2026-03-23",
+    "cpt_codes": [
+      "99213",
+      "99292"
+    ],
+    "icd10_codes": [
+      "J06.9"
+    ],
+    "billed_amount": "910.99",
+    "denial_reason_text": "Coverage for this service has been exhausted for the current benefit period.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "cc68d6d7-8735-486f-884b-44ae14ea908c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-03-23"
+  },
+  "pii_spans": [
+    "2566212867",
+    "597 Ford Canyon, West Debbiemouth, MI 92292",
+    "Dr. Matthew Jones",
+    "MBR21820970",
+    "Margaret Torres"
+  ]
+}

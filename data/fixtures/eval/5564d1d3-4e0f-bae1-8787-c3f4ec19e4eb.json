@@ -1,0 +1,37 @@
+{
+  "case_id": "5564d1d3-4e0f-bae1-8787-c3f4ec19e4eb",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n6335 Matthew Terrace, New Jonathanton, OH 08253\nMember Services: 1-800-555-8861\nDate: 2026-06-27\nMember ID: MBR19186233\nClaim #: CLM-5564D1D3\nLaurie Hampton\n08005 Torres Union, Micheleburgh, ID 83925\n\u26a0 Notice of Claim Denial\nDear Laurie Hampton,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLaurie Hampton\nDate of Service\n2026-05-29\nProvider\nDr. Brandon Powell\nFacility / NPI\nRush, Hughes and Russell Medical Center / 7252145264\nBilled Amount\n$7486.96\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\n90847\nProcedure\nK92.1\n99283\nProcedure\nK92.1\nReason for Denial\nDenial Reason: The rendering provider is not contracted with this Plan.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-25\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-24\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n351 Carol Ports, South Jasmine, FM 23765\nFax: 1-800-555-5042\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7676 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Robin Wallace\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5564D1D3 | Generated: 2026-06-27",
+  "ground_truth": {
+    "claim_id": "CLM-5564D1D3",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-05-29",
+    "denial_date": "2026-06-27",
+    "cpt_codes": [
+      "74177",
+      "90847",
+      "99283"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "7486.96",
+    "denial_reason_text": "The rendering provider is not contracted with this Plan.",
+    "denial_reason_code": null,
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "a4d3322a-0e7c-4e95-95b1-05577c54f3ce"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-25"
+  },
+  "pii_spans": [
+    "08005 Torres Union, Micheleburgh, ID 83925",
+    "7252145264",
+    "Dr. Brandon Powell",
+    "Laurie Hampton",
+    "MBR19186233"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "d9f195d0-1482-2f53-8201-0c62f5f59b22",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n232 Nicole Burg Apt. 563, Erikville, MS 05576\nMember Services: 1-800-555-5150\nDate: 2026-01-17\nMember ID: MBR64005242\nClaim #: CLM-D9F195D0\nTaylor Mathis Jr.\n75433 Donna Locks, Joshualand, WI 37086\n\u26a0 Notice of Claim Denial\nDear Taylor Mathis Jr.,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nTaylor Mathis Jr.\nDate of Service\n2025-12-19\nProvider\nDr. Stephen Mckee\nFacility / NPI\nJohnson, Wood and Tran Medical Center / 6204505331\nBilled Amount\n$3650.53\nPlan Type\nMarketplace\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nS82.001A\n87340\nProcedure\nS82.001A\n93005\nProcedure\nS82.001A\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nDenial Code (CARC/RARC): CO-170\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-07-16\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-08-30\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n850 Natalie Green Apt. 940, New Ryanmouth, NE 79958\nFax: 1-800-555-2488\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5130 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Mrs. Stephanie Lee\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-D9F195D0 | Generated: 2026-01-17",
+  "ground_truth": {
+    "claim_id": "CLM-D9F195D0",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "NY",
+    "service_date": "2025-12-19",
+    "denial_date": "2026-01-17",
+    "cpt_codes": [
+      "97110",
+      "87340",
+      "93005"
+    ],
+    "icd10_codes": [
+      "S82.001A"
+    ],
+    "billed_amount": "3650.53",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": "CO-170",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-07-16"
+  },
+  "pii_spans": [
+    "6204505331",
+    "75433 Donna Locks, Joshualand, WI 37086",
+    "Dr. Stephen Mckee",
+    "MBR64005242",
+    "Taylor Mathis Jr."
+  ]
+}

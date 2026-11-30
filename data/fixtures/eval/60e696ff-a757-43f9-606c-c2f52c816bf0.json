@@ -1,0 +1,36 @@
+{
+  "case_id": "60e696ff-a757-43f9-606c-c2f52c816bf0",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n3098 Johnson View, Sandraview, MS 92680\nMember Services: 1-800-555-4826\nDate: 2026-09-02\nMember ID: MBR13020569\nClaim #: CLM-60E696FF\nKevin Soto\n1893 Ross Centers, New Thomasview, SD 04430\n\u26a0 Notice of Claim Denial\nDear Kevin Soto,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKevin Soto\nDate of Service\n2026-07-28\nProvider\nDr. Daniel Carey\nFacility / NPI\nBell, Montgomery and Hansen Medical Center / 2176619128\nBilled Amount\n$7557.89\nPlan Type\nMarketplace\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nI10\n99504\nProcedure\nI10\nReason for Denial\nDenial Reason: Services rendered at a facility outside the Plan's network without prior approval.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-03-01\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-30\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n3502 Amy Street Suite 037, Port Stacyton, MI 09776\nFax: 1-800-555-3632\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7080 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Linda Salazar\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-60E696FF | Generated: 2026-09-02",
+  "ground_truth": {
+    "claim_id": "CLM-60E696FF",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "PA",
+    "service_date": "2026-07-28",
+    "denial_date": "2026-09-02",
+    "cpt_codes": [
+      "80053",
+      "99504"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "7557.89",
+    "denial_reason_text": "Services rendered at a facility outside the Plan's network without prior approval.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "134a4e04-9acc-4e7a-9dce-d814ab3408eb"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-03-01"
+  },
+  "pii_spans": [
+    "1893 Ross Centers, New Thomasview, SD 04430",
+    "2176619128",
+    "Dr. Daniel Carey",
+    "Kevin Soto",
+    "MBR13020569"
+  ]
+}

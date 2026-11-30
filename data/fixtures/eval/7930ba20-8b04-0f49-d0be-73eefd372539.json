@@ -1,0 +1,35 @@
+{
+  "case_id": "7930ba20-8b04-0f49-d0be-73eefd372539",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n711 Aaron Knoll Suite 885, North Pennyfort, DC 94460\nMember Services: 1-800-555-8104\nDate: 2026-09-18\nMember ID: MBR71775170\nClaim #: CLM-7930BA20\nJimmy Solis\n49331 Lewis Views Apt. 516, Lake Maryshire, DE 59549\n\u26a0 Notice of Claim Denial\nDear Jimmy Solis,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJimmy Solis\nDate of Service\n2026-08-18\nProvider\nDr. Brandon Munoz\nFacility / NPI\nWalsh, Wu and Hart Medical Center / 7550375899\nBilled Amount\n$3222.96\nPlan Type\nEmployer\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH52.13\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-03-17\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-05-01\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n0808 Roberson Orchard, Lake Beth, VA 17328\nFax: 1-800-555-2930\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5051 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Matthew Obrien\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-7930BA20 | Generated: 2026-09-18",
+  "ground_truth": {
+    "claim_id": "CLM-7930BA20",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "IL",
+    "service_date": "2026-08-18",
+    "denial_date": "2026-09-18",
+    "cpt_codes": [
+      "92012"
+    ],
+    "icd10_codes": [
+      "H52.13"
+    ],
+    "billed_amount": "3222.96",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "e26c664b-5d12-485b-932f-5a3ce9563331"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-03-17"
+  },
+  "pii_spans": [
+    "49331 Lewis Views Apt. 516, Lake Maryshire, DE 59549",
+    "7550375899",
+    "Dr. Brandon Munoz",
+    "Jimmy Solis",
+    "MBR71775170"
+  ]
+}

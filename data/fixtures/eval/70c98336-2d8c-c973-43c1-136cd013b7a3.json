@@ -1,0 +1,37 @@
+{
+  "case_id": "70c98336-2d8c-c973-43c1-136cd013b7a3",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n528 Alexis Meadow Apt. 537, North Davidview, GA 86675\nMember Services: 1-800-555-3123\nDate: 2026-09-10\nMember ID: MBR40830373\nClaim #: CLM-70C98336\nTanner King\n2632 Davis Heights Suite 881, East Morgantown, IA 09149\n\u26a0 Notice of Claim Denial\nDear Tanner King,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nTanner King\nDate of Service\n2026-08-18\nProvider\nDr. Stephanie Case\nFacility / NPI\nShaw Ltd Medical Center / 4907938841\nBilled Amount\n$5276.62\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nN18.3\n99475\nProcedure\nN18.3\n97763\nProcedure\nN18.3\nReason for Denial\nDenial Reason: The service does not meet the Plan's medical necessity criteria for the stated diagnosis.\nDenial Code (CARC/RARC): CO-151\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-22\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n17518 Dixon Orchard Suite 151, Gregoryborough, ND 33305\nFax: 1-800-555-2295\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1655 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Susan Oliver\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-70C98336 | Generated: 2026-09-10",
+  "ground_truth": {
+    "claim_id": "CLM-70C98336",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2026-08-18",
+    "denial_date": "2026-09-10",
+    "cpt_codes": [
+      "80053",
+      "99475",
+      "97763"
+    ],
+    "icd10_codes": [
+      "N18.3"
+    ],
+    "billed_amount": "5276.62",
+    "denial_reason_text": "The service does not meet the Plan's medical necessity criteria for the stated diagnosis.",
+    "denial_reason_code": "CO-151",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "633e8059-0259-4367-aeda-153ea7d80f4c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-01-08"
+  },
+  "pii_spans": [
+    "2632 Davis Heights Suite 881, East Morgantown, IA 09149",
+    "4907938841",
+    "Dr. Stephanie Case",
+    "MBR40830373",
+    "Tanner King"
+  ]
+}

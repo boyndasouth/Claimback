@@ -1,0 +1,37 @@
+{
+  "case_id": "18e63a55-77e0-ee02-b2d7-692aeb70bda9",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n74204 Simmons Spur Apt. 137, Wrightfurt, WI 98088\nMember Services: 1-800-555-6879\nDate: 2026-06-23\nMember ID: MBR53970548\nClaim #: CLM-18E63A55\nAnna James\n0423 Glenn Prairie, Perezmouth, AS 92353\n\u26a0 Notice of Claim Denial\nDear Anna James,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAnna James\nDate of Service\n2026-05-31\nProvider\nDr. Linda Leonard\nFacility / NPI\nWalls Group Medical Center / 1827496804\nBilled Amount\n$1681.00\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nC18.9\n99397\nProcedure\nC18.9\n99425\nProcedure\nC18.9\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-197\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-21\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-20\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nUSS Garcia, FPO AE 17802\nFax: 1-800-555-1505\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7326 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Theresa Hart\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-18E63A55 | Generated: 2026-06-23",
+  "ground_truth": {
+    "claim_id": "CLM-18E63A55",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-05-31",
+    "denial_date": "2026-06-23",
+    "cpt_codes": [
+      "74177",
+      "99397",
+      "99425"
+    ],
+    "icd10_codes": [
+      "C18.9"
+    ],
+    "billed_amount": "1681.0",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-197",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "d200ca39-2d0e-414e-a130-9851d9636e77"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-21"
+  },
+  "pii_spans": [
+    "0423 Glenn Prairie, Perezmouth, AS 92353",
+    "1827496804",
+    "Anna James",
+    "Dr. Linda Leonard",
+    "MBR53970548"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "87d292a6-98ee-ac2b-fe9f-ecaa6182f347",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n12770 Harris Spurs Apt. 424, Lake Michaelland, MN 87599\nMember Services: 1-800-555-2334\nDate: 2025-10-06\nMember ID: MBR16845775\nClaim #: CLM-87D292A6\nMark Beard\nPSC 2064, Box 3611, APO AE 28474\n\u26a0 Notice of Claim Denial\nDear Mark Beard,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMark Beard\nDate of Service\n2025-09-09\nProvider\nDr. Jennifer Donaldson\nFacility / NPI\nSimpson LLC Medical Center / 4589297500\nBilled Amount\n$3605.34\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI25.10\n99211\nProcedure\nI25.10\nReason for Denial\nDenial Reason: Missing or invalid member identification information on the submitted claim.\nDenial Code (CARC/RARC): CO-29\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-04\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-05-19\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n387 Alan Junctions, Port Robertberg, NJ 09784\nFax: 1-800-555-7776\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9711 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Brandon Shaffer\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-87D292A6 | Generated: 2025-10-06",
+  "ground_truth": {
+    "claim_id": "CLM-87D292A6",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2025-09-09",
+    "denial_date": "2025-10-06",
+    "cpt_codes": [
+      "93306",
+      "99211"
+    ],
+    "icd10_codes": [
+      "I25.10"
+    ],
+    "billed_amount": "3605.34",
+    "denial_reason_text": "Missing or invalid member identification information on the submitted claim.",
+    "denial_reason_code": "CO-29",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5fc83f79-2d5b-44ef-92c2-330dd7780b75"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-04-04"
+  },
+  "pii_spans": [
+    "4589297500",
+    "Dr. Jennifer Donaldson",
+    "MBR16845775",
+    "Mark Beard",
+    "PSC 2064, Box 3611, APO AE 28474"
+  ]
+}

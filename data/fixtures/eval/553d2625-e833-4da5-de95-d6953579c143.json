@@ -1,0 +1,37 @@
+{
+  "case_id": "553d2625-e833-4da5-de95-d6953579c143",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n24056 Ashley Loaf Apt. 914, Jenniferview, MT 11877\nMember Services: 1-800-555-1871\nDate: 2026-02-21\nMember ID: MBR56990235\nClaim #: CLM-553D2625\nAaron Jennings\n7438 Thompson Landing, Port Jamesland, NV 66822\n\u26a0 Notice of Claim Denial\nDear Aaron Jennings,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAaron Jennings\nDate of Service\n2026-01-23\nProvider\nDr. Joe Grimes\nFacility / NPI\nFord-Olsen Medical Center / 0849588039\nBilled Amount\n$7791.31\nPlan Type\nEmployer\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nS82.001A\n97602\nProcedure\nS82.001A\n99429\nProcedure\nS82.001A\nReason for Denial\nDenial Reason: This service falls under a plan exclusion as described in the Evidence of Coverage.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-08-20\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-10-04\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n235 Oconnor Pine Suite 521, East Jenny, NH 51302\nFax: 1-800-555-6044\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5411 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kelly Smith\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-553D2625 | Generated: 2026-02-21",
+  "ground_truth": {
+    "claim_id": "CLM-553D2625",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "IL",
+    "service_date": "2026-01-23",
+    "denial_date": "2026-02-21",
+    "cpt_codes": [
+      "97110",
+      "97602",
+      "99429"
+    ],
+    "icd10_codes": [
+      "S82.001A"
+    ],
+    "billed_amount": "7791.31",
+    "denial_reason_text": "This service falls under a plan exclusion as described in the Evidence of Coverage.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "91210978-e1d8-40d4-83c5-5588ebe0e081"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-08-20"
+  },
+  "pii_spans": [
+    "0849588039",
+    "7438 Thompson Landing, Port Jamesland, NV 66822",
+    "Aaron Jennings",
+    "Dr. Joe Grimes",
+    "MBR56990235"
+  ]
+}

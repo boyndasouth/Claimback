@@ -1,0 +1,37 @@
+{
+  "case_id": "9da4ec0f-21ee-0f6c-4086-69bb4721194b",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n69362 Payne Glens, North Vickie, GA 05411\nMember Services: 1-800-555-8146\nDate: 2026-08-27\nMember ID: MBR50891776\nClaim #: CLM-9DA4EC0F\nHannah Nguyen\n37271 Elizabeth Valleys Suite 957, Barbaraside, FM 97771\n\u26a0 Notice of Claim Denial\nDear Hannah Nguyen,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nHannah Nguyen\nDate of Service\n2026-08-04\nProvider\nDr. Mrs. Samantha Rivera DDS\nFacility / NPI\nSharp, Adams and Thomas Medical Center / 3196463004\nBilled Amount\n$2331.46\nPlan Type\nEmployer\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI25.10\n99403\nProcedure\nI25.10\n97140\nProcedure\nI25.10\nReason for Denial\nDenial Reason: Claim was received after the timely filing deadline.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-23\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-09\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n298 Drake Tunnel Apt. 306, Nelsonhaven, ME 65889\nFax: 1-800-555-8372\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5448 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Wendy Williams\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-9DA4EC0F | Generated: 2026-08-27",
+  "ground_truth": {
+    "claim_id": "CLM-9DA4EC0F",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "IL",
+    "service_date": "2026-08-04",
+    "denial_date": "2026-08-27",
+    "cpt_codes": [
+      "93306",
+      "99403",
+      "97140"
+    ],
+    "icd10_codes": [
+      "I25.10"
+    ],
+    "billed_amount": "2331.46",
+    "denial_reason_text": "Claim was received after the timely filing deadline.",
+    "denial_reason_code": null,
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-23"
+  },
+  "pii_spans": [
+    "3196463004",
+    "37271 Elizabeth Valleys Suite 957, Barbaraside, FM 97771",
+    "Dr. Mrs. Samantha Rivera DDS",
+    "Hannah Nguyen",
+    "MBR50891776"
+  ]
+}

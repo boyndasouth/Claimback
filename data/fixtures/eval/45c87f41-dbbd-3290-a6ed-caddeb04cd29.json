@@ -1,0 +1,37 @@
+{
+  "case_id": "45c87f41-dbbd-3290-a6ed-caddeb04cd29",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n81793 Johnson Walk Suite 277, Stephanieport, LA 86155\nMember Services: 1-800-555-3641\nDate: 2026-10-04\nMember ID: MBR59102451\nClaim #: CLM-45C87F41\nMichael Serrano\n3453 Steven Squares Apt. 010, East Danielmouth, DC 20073\n\u26a0 Notice of Claim Denial\nDear Michael Serrano,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichael Serrano\nDate of Service\n2026-09-08\nProvider\nDr. Cheryl Jackson\nFacility / NPI\nHolloway-Henry Medical Center / 4949819421\nBilled Amount\n$4722.56\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n76817\nUltrasound obstetric transvaginal\nO09.00\n97162\nProcedure\nO09.00\n99348\nProcedure\nO09.00\nReason for Denial\nDenial Reason: This service required prior authorization which was not obtained before the service was rendered.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-04-02\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-06-01\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n5937 Ortiz Row Suite 370, Ericborough, MI 09159\nFax: 1-800-555-8476\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6925 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ryan Lara\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-45C87F41 | Generated: 2026-10-04",
+  "ground_truth": {
+    "claim_id": "CLM-45C87F41",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2026-09-08",
+    "denial_date": "2026-10-04",
+    "cpt_codes": [
+      "76817",
+      "97162",
+      "99348"
+    ],
+    "icd10_codes": [
+      "O09.00"
+    ],
+    "billed_amount": "4722.56",
+    "denial_reason_text": "This service required prior authorization which was not obtained before the service was rendered.",
+    "denial_reason_code": null,
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "d200ca39-2d0e-414e-a130-9851d9636e77"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-04-02"
+  },
+  "pii_spans": [
+    "3453 Steven Squares Apt. 010, East Danielmouth, DC 20073",
+    "4949819421",
+    "Dr. Cheryl Jackson",
+    "MBR59102451",
+    "Michael Serrano"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "5a853cd8-cbb8-6be0-e355-e636ea8b31f5",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n103 Jason Prairie Suite 051, Williamburgh, MO 28390\nMember Services: 1-800-555-6920\nDate: 2025-11-06\nMember ID: MBR62813721\nClaim #: CLM-5A853CD8\nKelly May\n944 Dixon Estate, Port Cathy, MA 26161\n\u26a0 Notice of Claim Denial\nDear Kelly May,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKelly May\nDate of Service\n2025-09-29\nProvider\nDr. Ryan Perez\nFacility / NPI\nWilliams and Sons Medical Center / 2285566084\nBilled Amount\n$1125.65\nPlan Type\nEmployer\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97110\nTherapeutic exercises\nS82.001A\nReason for Denial\nDenial Reason: The service was rendered without required pre-service approval from the Plan.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-03-06\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-20\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n1470 Morrison Run Suite 321, South Lindaborough, ID 75239\nFax: 1-800-555-9044\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7144 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Elizabeth Norris\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5A853CD8 | Generated: 2025-11-06",
+  "ground_truth": {
+    "claim_id": "CLM-5A853CD8",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "TX",
+    "service_date": "2025-09-29",
+    "denial_date": "2025-11-06",
+    "cpt_codes": [
+      "97110"
+    ],
+    "icd10_codes": [
+      "S82.001A"
+    ],
+    "billed_amount": "1125.65",
+    "denial_reason_text": "The service was rendered without required pre-service approval from the Plan.",
+    "denial_reason_code": null,
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "32407c5b-db51-4a9b-bff8-6bbe461242ea"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-03-06"
+  },
+  "pii_spans": [
+    "2285566084",
+    "944 Dixon Estate, Port Cathy, MA 26161",
+    "Dr. Ryan Perez",
+    "Kelly May",
+    "MBR62813721"
+  ]
+}

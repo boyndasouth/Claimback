@@ -1,0 +1,36 @@
+{
+  "case_id": "fb8a61eb-b7c1-2a4c-6f4a-454fefca07ae",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n791 Kim Island Apt. 221, Kathleenton, AZ 09712\nMember Services: 1-800-555-7076\nDate: 2026-04-19\nMember ID: MBR52753674\nClaim #: CLM-FB8A61EB\nKyle Schultz\n16309 Alejandro Junction Suite 463, East Christine, OK 99031\n\u26a0 Notice of Claim Denial\nDear Kyle Schultz,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKyle Schultz\nDate of Service\n2026-04-02\nProvider\nDr. Dawn Levy\nFacility / NPI\nRiggs, Smith and Lopez Medical Center / 4778948963\nBilled Amount\n$157.04\nPlan Type\nMarketplace\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nS52.501A\n90670\nProcedure\nS52.501A\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nDenial Code (CARC/RARC): CO-97\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-16\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-15\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n20895 George Views Suite 389, East Christopherview, AS 64235\nFax: 1-800-555-7114\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5994 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. David Russell\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-FB8A61EB | Generated: 2026-04-19",
+  "ground_truth": {
+    "claim_id": "CLM-FB8A61EB",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "PA",
+    "service_date": "2026-04-02",
+    "denial_date": "2026-04-19",
+    "cpt_codes": [
+      "97161",
+      "90670"
+    ],
+    "icd10_codes": [
+      "S52.501A"
+    ],
+    "billed_amount": "157.04",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": "CO-97",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "134a4e04-9acc-4e7a-9dce-d814ab3408eb"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-16"
+  },
+  "pii_spans": [
+    "16309 Alejandro Junction Suite 463, East Christine, OK 99031",
+    "4778948963",
+    "Dr. Dawn Levy",
+    "Kyle Schultz",
+    "MBR52753674"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "2167c35e-ce73-34f2-3393-2b6c9d37efb6",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n284 Fisher Stream, Lopezberg, AS 06277\nMember Services: 1-800-555-2691\nDate: 2026-04-03\nMember ID: MBR80466196\nClaim #: CLM-2167C35E\nAndrea Byrd\n685 Silva Plains Apt. 274, Kellytown, NC 77366\n\u26a0 Notice of Claim Denial\nDear Andrea Byrd,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAndrea Byrd\nDate of Service\n2026-03-11\nProvider\nDr. Jeffrey Oliver\nFacility / NPI\nMorgan Ltd Medical Center / 0785931109\nBilled Amount\n$7336.59\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM54.50\nReason for Denial\nDenial Reason: Claim was received after the timely filing deadline.\nDenial Code (CARC/RARC): CO-180\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-30\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-29\n\u23f1 Expedited review may be available if your condition is urgent.\nExpedited decision within 3 business days of request.\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n38806 Gonzalez Flats, Port Casey, ID 88038\nFax: 1-800-555-1165\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3129 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Michael Mcdonald\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-2167C35E | Generated: 2026-04-03",
+  "ground_truth": {
+    "claim_id": "CLM-2167C35E",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2026-03-11",
+    "denial_date": "2026-04-03",
+    "cpt_codes": [
+      "97161"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "7336.59",
+    "denial_reason_text": "Claim was received after the timely filing deadline.",
+    "denial_reason_code": "CO-180",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "b72b3e5d-e5f7-4f77-8a85-750379b555aa"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-09-30"
+  },
+  "pii_spans": [
+    "0785931109",
+    "685 Silva Plains Apt. 274, Kellytown, NC 77366",
+    "Andrea Byrd",
+    "Dr. Jeffrey Oliver",
+    "MBR80466196"
+  ]
+}

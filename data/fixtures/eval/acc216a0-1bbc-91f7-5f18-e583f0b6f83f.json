@@ -1,0 +1,35 @@
+{
+  "case_id": "acc216a0-1bbc-91f7-5f18-e583f0b6f83f",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n937 Derek Avenue Suite 596, Scottchester, GU 85833\nMember Services: 1-800-555-5982\nDate: 2026-01-22\nMember ID: MBR19956046\nClaim #: CLM-ACC216A0\nAlexander Gomez\nUnit 2459 Box 3752, DPO AA 42331\n\u26a0 Notice of Claim Denial\nDear Alexander Gomez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAlexander Gomez\nDate of Service\n2025-12-25\nProvider\nDr. James Taylor\nFacility / NPI\nAdams-Thomas Medical Center / 2646471543\nBilled Amount\n$7029.19\nPlan Type\nMarketplace\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99214\nOffice/outpatient visit established moderate complexity\nH43.10\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nDenial Code (CARC/RARC): CO-11\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-22\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-03-23\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n356 Velasquez Lock Suite 193, Lake Katrina, AK 95818\nFax: 1-800-555-4124\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4420 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Michael Gonzales\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-ACC216A0 | Generated: 2026-01-22",
+  "ground_truth": {
+    "claim_id": "CLM-ACC216A0",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "FL",
+    "service_date": "2025-12-25",
+    "denial_date": "2026-01-22",
+    "cpt_codes": [
+      "99214"
+    ],
+    "icd10_codes": [
+      "H43.10"
+    ],
+    "billed_amount": "7029.19",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": "CO-11",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5fc83f79-2d5b-44ef-92c2-330dd7780b75"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2027-01-22"
+  },
+  "pii_spans": [
+    "2646471543",
+    "Alexander Gomez",
+    "Dr. James Taylor",
+    "MBR19956046",
+    "Unit 2459 Box 3752, DPO AA 42331"
+  ]
+}

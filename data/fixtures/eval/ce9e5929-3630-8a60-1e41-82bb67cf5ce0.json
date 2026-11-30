@@ -1,0 +1,35 @@
+{
+  "case_id": "ce9e5929-3630-8a60-1e41-82bb67cf5ce0",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n1903 Maria Bridge, Rodriguezborough, NV 19425\nMember Services: 1-800-555-3187\nDate: 2025-10-07\nMember ID: MBR69694439\nClaim #: CLM-CE9E5929\nJoseph Cooper\n5668 Ramos Flats, East Paul, ID 87776\n\u26a0 Notice of Claim Denial\nDear Joseph Cooper,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJoseph Cooper\nDate of Service\n2025-09-19\nProvider\nDr. Jennifer Lee\nFacility / NPI\nVazquez-Ray Medical Center / 9132033016\nBilled Amount\n$1332.28\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nC34.90\nReason for Denial\nDenial Reason: This service required prior authorization which was not obtained before the service was rendered.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-05\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-05-20\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n7460 Smith Mountain, North Kimberly, MP 08311\nFax: 1-800-555-1164\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4135 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kelly Harris\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-CE9E5929 | Generated: 2025-10-07",
+  "ground_truth": {
+    "claim_id": "CLM-CE9E5929",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2025-09-19",
+    "denial_date": "2025-10-07",
+    "cpt_codes": [
+      "85025"
+    ],
+    "icd10_codes": [
+      "C34.90"
+    ],
+    "billed_amount": "1332.28",
+    "denial_reason_text": "This service required prior authorization which was not obtained before the service was rendered.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "b16dd4c8-d7f1-4216-a2a8-4bffe0e4f9e1"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-04-05"
+  },
+  "pii_spans": [
+    "5668 Ramos Flats, East Paul, ID 87776",
+    "9132033016",
+    "Dr. Jennifer Lee",
+    "Joseph Cooper",
+    "MBR69694439"
+  ]
+}

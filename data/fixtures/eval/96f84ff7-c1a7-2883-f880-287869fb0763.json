@@ -1,0 +1,36 @@
+{
+  "case_id": "96f84ff7-c1a7-2883-f880-287869fb0763",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n83727 Skinner Extension, New Craigport, DE 70579\nMember Services: 1-800-555-7249\nDate: 2026-12-02\nMember ID: MBR76815118\nClaim #: CLM-96F84FF7\nNicholas Barrera\n04275 Jay Bypass, South Heather, MP 83704\n\u26a0 Notice of Claim Denial\nDear Nicholas Barrera,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nNicholas Barrera\nDate of Service\n2026-11-03\nProvider\nDr. Julia Jones\nFacility / NPI\nLowe, Murray and Cooper Medical Center / 6360041257\nBilled Amount\n$3446.62\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI10\n93000\nProcedure\nI10\nReason for Denial\nDenial Reason: The requested service is not a covered benefit under the member's current plan.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-12-02\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2028-01-31\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n4709 Brandon Lane, East Nicholas, IA 26713\nFax: 1-800-555-2841\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6693 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Javier Hays\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-96F84FF7 | Generated: 2026-12-02",
+  "ground_truth": {
+    "claim_id": "CLM-96F84FF7",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2026-11-03",
+    "denial_date": "2026-12-02",
+    "cpt_codes": [
+      "75571",
+      "93000"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "3446.62",
+    "denial_reason_text": "The requested service is not a covered benefit under the member's current plan.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "91210978-e1d8-40d4-83c5-5588ebe0e081"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-12-02"
+  },
+  "pii_spans": [
+    "04275 Jay Bypass, South Heather, MP 83704",
+    "6360041257",
+    "Dr. Julia Jones",
+    "MBR76815118",
+    "Nicholas Barrera"
+  ]
+}

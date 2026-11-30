@@ -1,0 +1,36 @@
+{
+  "case_id": "0f037337-b9f6-143b-b238-305621ec4754",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n091 Cruz Creek, Port Mariaton, DC 33051\nMember Services: 1-800-555-3077\nDate: 2026-09-25\nMember ID: MBR62736527\nClaim #: CLM-0F037337\nFrederick Harris\n90018 Farrell Corner Apt. 279, Ochoaport, MA 63272\n\u26a0 Notice of Claim Denial\nDear Frederick Harris,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nFrederick Harris\nDate of Service\n2026-08-18\nProvider\nDr. John Blair\nFacility / NPI\nCampbell, Collins and Mcclure Medical Center / 6931216376\nBilled Amount\n$7352.51\nPlan Type\nMarketplace\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99214\nOffice/outpatient visit established moderate complexity\nE11.9\n83036\nProcedure\nE11.9\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-15\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-03-24\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-05-08\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n481 Mallory Cove, Curtischester, FL 00659\nFax: 1-800-555-6647\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7539 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Allison Simmons\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-0F037337 | Generated: 2026-09-25",
+  "ground_truth": {
+    "claim_id": "CLM-0F037337",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "NY",
+    "service_date": "2026-08-18",
+    "denial_date": "2026-09-25",
+    "cpt_codes": [
+      "99214",
+      "83036"
+    ],
+    "icd10_codes": [
+      "E11.9"
+    ],
+    "billed_amount": "7352.51",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-15",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "45205698-8aa9-492b-ab59-49b49c1fb6b6"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-03-24"
+  },
+  "pii_spans": [
+    "6931216376",
+    "90018 Farrell Corner Apt. 279, Ochoaport, MA 63272",
+    "Dr. John Blair",
+    "Frederick Harris",
+    "MBR62736527"
+  ]
+}

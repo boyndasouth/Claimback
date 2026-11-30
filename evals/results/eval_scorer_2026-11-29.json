@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-30T01:33:12.797833Z",
+  "n_cases": 50,
+  "metrics": {
+    "scorer_auc": 0.8182
+  },
+  "targets": {
+    "scorer_auc": 0.75
+  },
+  "passed": {
+    "scorer_auc": true
+  }
+}

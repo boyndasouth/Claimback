@@ -1,0 +1,37 @@
+{
+  "case_id": "5e2ad32d-31ab-0b56-d5c9-fdc7e76adca9",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n207 Green Manor Suite 609, West Jessica, IN 90458\nMember Services: 1-800-555-8813\nDate: 2026-06-21\nMember ID: MBR57437489\nClaim #: CLM-5E2AD32D\nJessica Bennett\n584 Mary Wells Apt. 417, Lake Jonathan, AS 73774\n\u26a0 Notice of Claim Denial\nDear Jessica Bennett,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJessica Bennett\nDate of Service\n2026-05-26\nProvider\nDr. Linda Campbell\nFacility / NPI\nRodriguez, Brown and Mcneil Medical Center / 5444328309\nBilled Amount\n$5503.84\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n72148\nMRI lumbar spine without contrast\nM54.52\n99239\nProcedure\nM54.52\n90632\nProcedure\nM54.52\nReason for Denial\nDenial Reason: This service required prior authorization which was not obtained before the service was rendered.\nDenial Code (CARC/RARC): CO-15\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-18\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-07\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n513 Walker Well, Robertmouth, MN 34653\nFax: 1-800-555-6412\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2086 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Julie Wilson\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5E2AD32D | Generated: 2026-06-21",
+  "ground_truth": {
+    "claim_id": "CLM-5E2AD32D",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2026-05-26",
+    "denial_date": "2026-06-21",
+    "cpt_codes": [
+      "72148",
+      "99239",
+      "90632"
+    ],
+    "icd10_codes": [
+      "M54.52"
+    ],
+    "billed_amount": "5503.84",
+    "denial_reason_text": "This service required prior authorization which was not obtained before the service was rendered.",
+    "denial_reason_code": "CO-15",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "b16dd4c8-d7f1-4216-a2a8-4bffe0e4f9e1"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-18"
+  },
+  "pii_spans": [
+    "5444328309",
+    "584 Mary Wells Apt. 417, Lake Jonathan, AS 73774",
+    "Dr. Linda Campbell",
+    "Jessica Bennett",
+    "MBR57437489"
+  ]
+}

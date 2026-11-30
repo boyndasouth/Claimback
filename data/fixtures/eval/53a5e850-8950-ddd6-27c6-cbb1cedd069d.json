@@ -1,0 +1,36 @@
+{
+  "case_id": "53a5e850-8950-ddd6-27c6-cbb1cedd069d",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\nPSC 9251, Box 5837, APO AA 51368\nMember Services: 1-800-555-4416\nDate: 2025-07-08\nMember ID: MBR97592304\nClaim #: CLM-53A5E850\nAbigail Booker\n65926 Davis Passage Suite 732, Rosehaven, CO 38604\n\u26a0 Notice of Claim Denial\nDear Abigail Booker,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAbigail Booker\nDate of Service\n2025-06-19\nProvider\nDr. David Allen\nFacility / NPI\nDavis-Phelps Medical Center / 2664214764\nBilled Amount\n$5262.68\nPlan Type\nMarketplace\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n72148\nMRI lumbar spine without contrast\nM54.51\n99489\nProcedure\nM54.51\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-04\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n4224 Alexandra Hill, New Charleston, NY 14608\nFax: 1-800-555-5729\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4367 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jennifer Marshall\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-53A5E850 | Generated: 2025-07-08",
+  "ground_truth": {
+    "claim_id": "CLM-53A5E850",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "OH",
+    "service_date": "2025-06-19",
+    "denial_date": "2025-07-08",
+    "cpt_codes": [
+      "72148",
+      "99489"
+    ],
+    "icd10_codes": [
+      "M54.51"
+    ],
+    "billed_amount": "5262.68",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "45205698-8aa9-492b-ab59-49b49c1fb6b6"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-01-04"
+  },
+  "pii_spans": [
+    "2664214764",
+    "65926 Davis Passage Suite 732, Rosehaven, CO 38604",
+    "Abigail Booker",
+    "Dr. David Allen",
+    "MBR97592304"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "4a11be44-4aea-1b8f-b43c-de0afa9fc10e",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n276 Larry Loaf Suite 197, Alvarezburgh, NY 07806\nMember Services: 1-800-555-4775\nDate: 2026-07-28\nMember ID: MBR26952499\nClaim #: CLM-4A11BE44\nBarry Gregory\n695 Flores Burgs Apt. 255, Port Patriciamouth, MS 13260\n\u26a0 Notice of Claim Denial\nDear Barry Gregory,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nBarry Gregory\nDate of Service\n2026-06-18\nProvider\nDr. Jonathan Wagner\nFacility / NPI\nCooper, Heath and Payne Medical Center / 0616756770\nBilled Amount\n$7389.85\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-15\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-24\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-13\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n5033 Deborah Ramp Apt. 141, Geoffreyside, MD 05400\nFax: 1-800-555-4614\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7472 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Scott Bradley\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-4A11BE44 | Generated: 2026-07-28",
+  "ground_truth": {
+    "claim_id": "CLM-4A11BE44",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2026-06-18",
+    "denial_date": "2026-07-28",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "7389.85",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-15",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "d200ca39-2d0e-414e-a130-9851d9636e77"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-01-24"
+  },
+  "pii_spans": [
+    "0616756770",
+    "695 Flores Burgs Apt. 255, Port Patriciamouth, MS 13260",
+    "Barry Gregory",
+    "Dr. Jonathan Wagner",
+    "MBR26952499"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "317979f9-29ed-e760-2334-08ba794e0838",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n4257 Rachel Centers, Jamesport, NY 08843\nMember Services: 1-800-555-7600\nDate: 2025-07-27\nMember ID: MBR63187328\nClaim #: CLM-317979F9\nDeborah Juarez\n7071 Carolyn Heights, East Amy, MD 07934\n\u26a0 Notice of Claim Denial\nDear Deborah Juarez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDeborah Juarez\nDate of Service\n2025-07-01\nProvider\nDr. James Miller\nFacility / NPI\nDrake, Allen and Gilbert Medical Center / 7279083350\nBilled Amount\n$1628.60\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n71046\nX-ray chest 2 views\nJ44.1\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-07-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-09-25\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n8809 Jennifer Islands, Benjaminville, TX 31127\nFax: 1-800-555-6468\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3689 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Aaron Brown\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-317979F9 | Generated: 2025-07-27",
+  "ground_truth": {
+    "claim_id": "CLM-317979F9",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2025-07-01",
+    "denial_date": "2025-07-27",
+    "cpt_codes": [
+      "71046"
+    ],
+    "icd10_codes": [
+      "J44.1"
+    ],
+    "billed_amount": "1628.6",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "5d59f838-32c2-4b6f-9d03-992f236c1595"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-07-27"
+  },
+  "pii_spans": [
+    "7071 Carolyn Heights, East Amy, MD 07934",
+    "7279083350",
+    "Deborah Juarez",
+    "Dr. James Miller",
+    "MBR63187328"
+  ]
+}

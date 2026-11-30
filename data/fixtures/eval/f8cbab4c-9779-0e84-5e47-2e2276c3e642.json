@@ -1,0 +1,35 @@
+{
+  "case_id": "f8cbab4c-9779-0e84-5e47-2e2276c3e642",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n081 Crystal Ways, West Eric, LA 93321\nMember Services: 1-800-555-7155\nDate: 2025-09-10\nMember ID: MBR80156193\nClaim #: CLM-F8CBAB4C\nCarrie Villarreal\n125 Fuentes Crossing Apt. 760, Port Lisa, MA 38086\n\u26a0 Notice of Claim Denial\nDear Carrie Villarreal,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nCarrie Villarreal\nDate of Service\n2025-08-26\nProvider\nDr. Patricia Carrillo\nFacility / NPI\nAdams, Hernandez and Vaughn Medical Center / 8910771199\nBilled Amount\n$3042.64\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM25.511\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-02-07\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n5653 Karen Pines, Cobbberg, AS 56707\nFax: 1-800-555-8393\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8175 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jason Ellis\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F8CBAB4C | Generated: 2025-09-10",
+  "ground_truth": {
+    "claim_id": "CLM-F8CBAB4C",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2025-08-26",
+    "denial_date": "2025-09-10",
+    "cpt_codes": [
+      "97161"
+    ],
+    "icd10_codes": [
+      "M25.511"
+    ],
+    "billed_amount": "3042.64",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "fb79ffe3-ad72-48d0-9185-13c981f219e8"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-01-08"
+  },
+  "pii_spans": [
+    "125 Fuentes Crossing Apt. 760, Port Lisa, MA 38086",
+    "8910771199",
+    "Carrie Villarreal",
+    "Dr. Patricia Carrillo",
+    "MBR80156193"
+  ]
+}

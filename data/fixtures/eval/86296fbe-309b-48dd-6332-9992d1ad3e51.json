@@ -1,0 +1,35 @@
+{
+  "case_id": "86296fbe-309b-48dd-6332-9992d1ad3e51",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n29493 Samuel Islands Suite 884, East Kelseyland, VI 92153\nMember Services: 1-800-555-7982\nDate: 2026-02-16\nMember ID: MBR87411325\nClaim #: CLM-86296FBE\nChristina Lewis\n7325 Perez Lake Suite 344, East Davidchester, NE 52445\n\u26a0 Notice of Claim Denial\nDear Christina Lewis,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nChristina Lewis\nDate of Service\n2026-01-29\nProvider\nDr. William Willis\nFacility / NPI\nGarcia Ltd Medical Center / 5485741721\nBilled Amount\n$7980.63\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH40.1130\nReason for Denial\nDenial Reason: Claim form is incomplete \u2014 required fields are missing or illegible.\nDenial Code (CARC/RARC): CO-29\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-06-16\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-07-16\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n085 Ariel Bypass, Kristyfort, LA 75843\nFax: 1-800-555-9982\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3107 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Austin Jones\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-86296FBE | Generated: 2026-02-16",
+  "ground_truth": {
+    "claim_id": "CLM-86296FBE",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-01-29",
+    "denial_date": "2026-02-16",
+    "cpt_codes": [
+      "92012"
+    ],
+    "icd10_codes": [
+      "H40.1130"
+    ],
+    "billed_amount": "7980.63",
+    "denial_reason_text": "Claim form is incomplete \u2014 required fields are missing or illegible.",
+    "denial_reason_code": "CO-29",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "b72b3e5d-e5f7-4f77-8a85-750379b555aa"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-06-16"
+  },
+  "pii_spans": [
+    "5485741721",
+    "7325 Perez Lake Suite 344, East Davidchester, NE 52445",
+    "Christina Lewis",
+    "Dr. William Willis",
+    "MBR87411325"
+  ]
+}

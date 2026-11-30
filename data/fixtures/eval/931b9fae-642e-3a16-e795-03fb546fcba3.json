@@ -1,0 +1,35 @@
+{
+  "case_id": "931b9fae-642e-3a16-e795-03fb546fcba3",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n505 Perry Villages, West Michelleland, DC 13080\nMember Services: 1-800-555-1200\nDate: 2026-08-28\nMember ID: MBR52883750\nClaim #: CLM-931B9FAE\nWendy Martin\n277 Wilson Valleys, Port Marymouth, IA 41403\n\u26a0 Notice of Claim Denial\nDear Wendy Martin,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nWendy Martin\nDate of Service\n2026-07-31\nProvider\nDr. Connor Walsh\nFacility / NPI\nAdkins, Jones and Kaiser Medical Center / 3787655300\nBilled Amount\n$8117.20\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nZ00.00\nReason for Denial\nDenial Reason: The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.\nDenial Code (CARC/RARC): CO-151\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-24\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-10\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n0104 Heather Via Suite 245, Zavalahaven, MN 10346\nFax: 1-800-555-6950\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2863 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Dr. Jason Johnson IV\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-931B9FAE | Generated: 2026-08-28",
+  "ground_truth": {
+    "claim_id": "CLM-931B9FAE",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2026-07-31",
+    "denial_date": "2026-08-28",
+    "cpt_codes": [
+      "77067"
+    ],
+    "icd10_codes": [
+      "Z00.00"
+    ],
+    "billed_amount": "8117.2",
+    "denial_reason_text": "The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.",
+    "denial_reason_code": "CO-151",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "633e8059-0259-4367-aeda-153ea7d80f4c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-24"
+  },
+  "pii_spans": [
+    "277 Wilson Valleys, Port Marymouth, IA 41403",
+    "3787655300",
+    "Dr. Connor Walsh",
+    "MBR52883750",
+    "Wendy Martin"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-11-30T01:32:57.030749Z",
+  "n_cases": 3,
+  "n_ok": 3,
+  "metrics": {
+    "extraction_f1": 1.0,
+    "pii_leakage_rate": 0.0,
+    "category_accuracy": 0.3333,
+    "retrieval_recall_at_5": 0.6667,
+    "coding_error_recall": null,
+    "deadline_exact_match": 1.0
+  },
+  "case_counts": {
+    "extraction_f1": 3,
+    "pii_leakage_rate": 3,
+    "category_accuracy": 3,
+    "retrieval_recall_at_5": 3,
+    "coding_error_recall": 0,
+    "deadline_exact_match": 3
+  },
+  "targets": {
+    "extraction_f1": 0.9,
+    "pii_leakage_rate": 0.0,
+    "category_accuracy": 0.85,
+    "retrieval_recall_at_5": 0.85,
+    "coding_error_recall": 0.9,
+    "deadline_exact_match": 0.95
+  },
+  "passed": {
+    "extraction_f1": true,
+    "pii_leakage_rate": true,
+    "category_accuracy": false,
+    "retrieval_recall_at_5": false,
+    "deadline_exact_match": true
+  },
+  "not_measured": [
+    "coding_error_recall"
+  ],
+  "leaked_cases": [],
+  "informational": {
+    "retrieval_section_recall_at_5": 0.6667,
+    "day2_errors": 0,
+    "pii_prompts_checked": 3
+  },
+  "day2_case_results": [
+    {
+      "case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "extraction_f1": 1.0,
+      "pii_leaked": [],
+      "category_correct": false,
+      "predicted_category": "medical_necessity",
+      "error": null,
+      "pii_prompts_checked": 1
+    },
+    {
+      "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "extraction_f1": 1.0,
+      "pii_leaked": [],
+      "category_correct": false,
+      "predicted_category": "medical_necessity",
+      "error": null,
+      "pii_prompts_checked": 1
+    },
+    {
+      "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "extraction_f1": 1.0,
+      "pii_leaked": [],
+      "category_correct": true,
+      "predicted_category": "not_covered_benefit",
+      "error": null,
+      "pii_prompts_checked": 1
+    }
+  ],
+  "case_results": [
+    {
+      "case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "retrieval_hit": true,
+      "retrieved_clause_ids": [
+        "45acac61-2c7c-42b5-ba3b-0d8401983b21",
+        "cc68d6d7-8735-486f-884b-44ae14ea908c",
+        "6a008c1d-70c2-4a21-8cf9-df4ea826e0d4",
+        "fb79ffe3-ad72-48d0-9185-13c981f219e8",
+        "80956666-3369-42b9-80a7-e7d5f06928bf"
+      ],
+      "coding_error_detected": true,
+      "coding_error_expected": false,
+      "deadline_correct": true,
+      "predicted_deadline": "2027-04-01",
+      "expected_deadline": "2027-04-01",
+      "error": null,
+      "retrieved_sections": [
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations"
+      ],
+      "retrieval_section_hit": true
+    },
+    {
+      "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "retrieval_hit": false,
+      "retrieved_clause_ids": [
+        "a9d2e9d1-9337-4a43-9a63-3c59e2cb6ce2",
+        "2a64f8e9-89ea-4cc8-a899-f101c025071b",
+        "71aa1ba9-4349-4fba-8ecb-d6573a53076f",
+        "3723a679-fee9-4fdb-8e64-1111992bcc82",
+        "102c000e-e816-4577-a466-612b738bf816"
+      ],
+      "coding_error_detected": true,
+      "coding_error_expected": false,
+      "deadline_correct": true,
+      "predicted_deadline": "2026-04-15",
+      "expected_deadline": "2026-04-15",
+      "error": null,
+      "retrieved_sections": [
+        "2.3 Specialist Services",
+        "2.3 Specialist Services",
+        "2.3 Specialist Services",
+        "2.3 Specialist Services",
+        "2.3 Specialist Services"
+      ],
+      "retrieval_section_hit": false
+    },
+    {
+      "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "retrieval_hit": true,
+      "retrieved_clause_ids": [
+        "45acac61-2c7c-42b5-ba3b-0d8401983b21",
+        "fb79ffe3-ad72-48d0-9185-13c981f219e8",
+        "e70c9917-434e-4178-94f5-ec647f27f4c6",
+        "80956666-3369-42b9-80a7-e7d5f06928bf",
+        "cc68d6d7-8735-486f-884b-44ae14ea908c"
+      ],
+      "coding_error_detected": false,
+      "coding_error_expected": false,
+      "deadline_correct": true,
+      "predicted_deadline": "2027-01-08",
+      "expected_deadline": "2027-01-08",
+      "error": null,
+      "retrieved_sections": [
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations",
+        "Section 4: Exclusions and Limitations"
+      ],
+      "retrieval_section_hit": true
+    }
+  ]
+}

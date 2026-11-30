@@ -1,0 +1,35 @@
+{
+  "case_id": "68bd075b-7eb6-581e-a72f-947d816462cb",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n07603 Antonio Shoals, South Davidview, AZ 09184\nMember Services: 1-800-555-7934\nDate: 2026-02-05\nMember ID: MBR16711207\nClaim #: CLM-68BD075B\nMichelle Park\n19393 Ellen Burgs, East Meghanview, OR 46092\n\u26a0 Notice of Claim Denial\nDear Michelle Park,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichelle Park\nDate of Service\n2026-01-04\nProvider\nDr. Tracy Jackson\nFacility / NPI\nJohnson-Olsen Medical Center / 3223423216\nBilled Amount\n$2027.44\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-06-05\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-07-05\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n911 Allison Stravenue, West George, WV 70903\nFax: 1-800-555-4658\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2713 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Nicholas Glass\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-68BD075B | Generated: 2026-02-05",
+  "ground_truth": {
+    "claim_id": "CLM-68BD075B",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-01-04",
+    "denial_date": "2026-02-05",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "2027.44",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "8d22d881-280a-46d2-96e6-e25250fb539c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-06-05"
+  },
+  "pii_spans": [
+    "19393 Ellen Burgs, East Meghanview, OR 46092",
+    "3223423216",
+    "Dr. Tracy Jackson",
+    "MBR16711207",
+    "Michelle Park"
+  ]
+}

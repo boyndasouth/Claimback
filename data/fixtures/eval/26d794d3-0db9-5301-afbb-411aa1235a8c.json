@@ -1,0 +1,35 @@
+{
+  "case_id": "26d794d3-0db9-5301-afbb-411aa1235a8c",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\nPSC 6527, Box 7584, APO AE 95801\nMember Services: 1-800-555-1877\nDate: 2026-07-30\nMember ID: MBR27722170\nClaim #: CLM-26D794D3\nAndrew Payne\n284 Garcia Islands Suite 479, Jacksonmouth, MI 59107\n\u26a0 Notice of Claim Denial\nDear Andrew Payne,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAndrew Payne\nDate of Service\n2026-07-02\nProvider\nDr. Kaylee Hays\nFacility / NPI\nKennedy, Johnson and Lucas Medical Center / 4505415667\nBilled Amount\n$7736.01\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nC34.90\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-11\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-26\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-03-12\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n640 Emily Lodge Suite 820, Port Cathy, WY 57933\nFax: 1-800-555-8055\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2154 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Austin Osborne\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-26D794D3 | Generated: 2026-07-30",
+  "ground_truth": {
+    "claim_id": "CLM-26D794D3",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2026-07-02",
+    "denial_date": "2026-07-30",
+    "cpt_codes": [
+      "80053"
+    ],
+    "icd10_codes": [
+      "C34.90"
+    ],
+    "billed_amount": "7736.01",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-11",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2027-01-26"
+  },
+  "pii_spans": [
+    "284 Garcia Islands Suite 479, Jacksonmouth, MI 59107",
+    "4505415667",
+    "Andrew Payne",
+    "Dr. Kaylee Hays",
+    "MBR27722170"
+  ]
+}

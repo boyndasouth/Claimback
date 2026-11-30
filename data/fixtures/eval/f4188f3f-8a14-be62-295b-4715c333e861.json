@@ -1,0 +1,35 @@
+{
+  "case_id": "f4188f3f-8a14-be62-295b-4715c333e861",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n9407 Teresa Lane Apt. 849, Barbaraland, AZ 87174\nMember Services: 1-800-555-5412\nDate: 2026-05-01\nMember ID: MBR21819600\nClaim #: CLM-F4188F3F\nPatrick Sanchez\n31647 Martin Knoll Apt. 419, New Jessica, GA 61090\n\u26a0 Notice of Claim Denial\nDear Patrick Sanchez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nPatrick Sanchez\nDate of Service\n2026-04-02\nProvider\nDr. Michelle Miles\nFacility / NPI\nRobinson-Lawrence Medical Center / 0265423511\nBilled Amount\n$7481.38\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK57.30\nReason for Denial\nDenial Reason: The rendering provider is not contracted with this Plan.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-28\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-12\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n503 Linda Locks, Carlshire, FM 94599\nFax: 1-800-555-4633\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8282 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Matthew Foster\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F4188F3F | Generated: 2026-05-01",
+  "ground_truth": {
+    "claim_id": "CLM-F4188F3F",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2026-04-02",
+    "denial_date": "2026-05-01",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K57.30"
+    ],
+    "billed_amount": "7481.38",
+    "denial_reason_text": "The rendering provider is not contracted with this Plan.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "e26c664b-5d12-485b-932f-5a3ce9563331"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-28"
+  },
+  "pii_spans": [
+    "0265423511",
+    "31647 Martin Knoll Apt. 419, New Jessica, GA 61090",
+    "Dr. Michelle Miles",
+    "MBR21819600",
+    "Patrick Sanchez"
+  ]
+}

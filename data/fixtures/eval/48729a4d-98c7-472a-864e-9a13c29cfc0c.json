@@ -1,0 +1,35 @@
+{
+  "case_id": "48729a4d-98c7-472a-864e-9a13c29cfc0c",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n43289 Rodriguez Heights, West David, IA 55528\nMember Services: 1-800-555-4269\nDate: 2026-10-15\nMember ID: MBR78261375\nClaim #: CLM-48729A4D\nBradley Martin\n17980 Jennifer Highway Suite 095, New Robert, TN 88085\n\u26a0 Notice of Claim Denial\nDear Bradley Martin,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nBradley Martin\nDate of Service\n2026-09-14\nProvider\nDr. Zachary Brooks\nFacility / NPI\nFlores Inc Medical Center / 5220472779\nBilled Amount\n$4770.55\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n71046\nX-ray chest 2 views\nJ18.9\nReason for Denial\nDenial Reason: This service required prior authorization which was not obtained before the service was rendered.\nDenial Code (CARC/RARC): CO-197\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-12\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-03-29\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n88888 Peter Mountains Apt. 654, West Kristinastad, IA 96569\nFax: 1-800-555-1646\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5351 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ashley Perkins\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-48729A4D | Generated: 2026-10-15",
+  "ground_truth": {
+    "claim_id": "CLM-48729A4D",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2026-09-14",
+    "denial_date": "2026-10-15",
+    "cpt_codes": [
+      "71046"
+    ],
+    "icd10_codes": [
+      "J18.9"
+    ],
+    "billed_amount": "4770.55",
+    "denial_reason_text": "This service required prior authorization which was not obtained before the service was rendered.",
+    "denial_reason_code": "CO-197",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "5efa8205-e3c2-48d9-8f21-c51b30ec1ce4"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-12"
+  },
+  "pii_spans": [
+    "17980 Jennifer Highway Suite 095, New Robert, TN 88085",
+    "5220472779",
+    "Bradley Martin",
+    "Dr. Zachary Brooks",
+    "MBR78261375"
+  ]
+}

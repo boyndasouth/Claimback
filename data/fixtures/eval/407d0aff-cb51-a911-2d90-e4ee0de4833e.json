@@ -1,0 +1,36 @@
+{
+  "case_id": "407d0aff-cb51-a911-2d90-e4ee0de4833e",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n46249 Dylan Wells, Lake Danieltown, MH 60905\nMember Services: 1-800-555-2437\nDate: 2026-05-29\nMember ID: MBR17030376\nClaim #: CLM-407D0AFF\nSavannah Neal\n8754 Sara Corner, Ryanberg, MO 66324\n\u26a0 Notice of Claim Denial\nDear Savannah Neal,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSavannah Neal\nDate of Service\n2026-04-18\nProvider\nDr. Kayla Edwards\nFacility / NPI\nErickson-Rios Medical Center / 8123567983\nBilled Amount\n$5772.04\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG35\n99424\nProcedure\nG35\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-25\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-09\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n74510 Dennis Manors Apt. 436, New Joshua, PA 65200\nFax: 1-800-555-7639\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9853 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Ashley Williams\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-407D0AFF | Generated: 2026-05-29",
+  "ground_truth": {
+    "claim_id": "CLM-407D0AFF",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2026-04-18",
+    "denial_date": "2026-05-29",
+    "cpt_codes": [
+      "70553",
+      "99424"
+    ],
+    "icd10_codes": [
+      "G35"
+    ],
+    "billed_amount": "5772.04",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "45acac61-2c7c-42b5-ba3b-0d8401983b21"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-25"
+  },
+  "pii_spans": [
+    "8123567983",
+    "8754 Sara Corner, Ryanberg, MO 66324",
+    "Dr. Kayla Edwards",
+    "MBR17030376",
+    "Savannah Neal"
+  ]
+}

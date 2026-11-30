@@ -1,0 +1,35 @@
+{
+  "case_id": "edcabf94-65f6-ba53-d226-a8b3b674410d",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n525 Emily Village, North Roberthaven, CT 90350\nMember Services: 1-800-555-7806\nDate: 2025-02-05\nMember ID: MBR83667428\nClaim #: CLM-EDCABF94\nJames Turner\n443 Andrew Course, New Dianeborough, PA 84135\n\u26a0 Notice of Claim Denial\nDear James Turner,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJames Turner\nDate of Service\n2025-01-01\nProvider\nDr. Melanie Williams\nFacility / NPI\nWalsh, Blanchard and Reynolds Medical Center / 4544149673\nBilled Amount\n$6196.77\nPlan Type\nEmployer\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nO26.00\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nDenial Code (CARC/RARC): CO-4\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-06-05\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-07-20\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n92692 Heather Glen, Stevenland, SC 59934\nFax: 1-800-555-3166\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4220 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Destiny Simmons\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-EDCABF94 | Generated: 2025-02-05",
+  "ground_truth": {
+    "claim_id": "CLM-EDCABF94",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "TX",
+    "service_date": "2025-01-01",
+    "denial_date": "2025-02-05",
+    "cpt_codes": [
+      "70553"
+    ],
+    "icd10_codes": [
+      "O26.00"
+    ],
+    "billed_amount": "6196.77",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": "CO-4",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-06-05"
+  },
+  "pii_spans": [
+    "443 Andrew Course, New Dianeborough, PA 84135",
+    "4544149673",
+    "Dr. Melanie Williams",
+    "James Turner",
+    "MBR83667428"
+  ]
+}

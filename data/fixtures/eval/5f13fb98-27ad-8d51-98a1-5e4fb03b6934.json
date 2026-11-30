@@ -1,0 +1,35 @@
+{
+  "case_id": "5f13fb98-27ad-8d51-98a1-5e4fb03b6934",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n09484 Julia Street Apt. 284, East Jeremyshire, WV 76689\nMember Services: 1-800-555-2516\nDate: 2025-06-01\nMember ID: MBR13577908\nClaim #: CLM-5F13FB98\nLee Daniel\n051 Timothy Mills, South Jamesside, OR 28680\n\u26a0 Notice of Claim Denial\nDear Lee Daniel,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLee Daniel\nDate of Service\n2025-05-15\nProvider\nDr. Katie Nelson\nFacility / NPI\nBradford, Medina and Miller Medical Center / 0798334233\nBilled Amount\n$1435.22\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73721\nMRI joint lower extremity without contrast\nQ21.1\nReason for Denial\nDenial Reason: The procedure code submitted is not a covered service under the submitted revenue code.\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-09-29\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-11-13\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n096 Jennifer Mills Apt. 997, West Karenview, NM 83224\nFax: 1-800-555-8680\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7696 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jordan Palmer\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5F13FB98 | Generated: 2025-06-01",
+  "ground_truth": {
+    "claim_id": "CLM-5F13FB98",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2025-05-15",
+    "denial_date": "2025-06-01",
+    "cpt_codes": [
+      "73721"
+    ],
+    "icd10_codes": [
+      "Q21.1"
+    ],
+    "billed_amount": "1435.22",
+    "denial_reason_text": "The procedure code submitted is not a covered service under the submitted revenue code.",
+    "denial_reason_code": null,
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-09-29"
+  },
+  "pii_spans": [
+    "051 Timothy Mills, South Jamesside, OR 28680",
+    "0798334233",
+    "Dr. Katie Nelson",
+    "Lee Daniel",
+    "MBR13577908"
+  ]
+}

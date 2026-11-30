@@ -1,0 +1,37 @@
+{
+  "case_id": "f6e39356-a814-9562-da00-3f16b9469bcf",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n29451 Paul Locks Suite 487, Port Isabellashire, NC 55498\nMember Services: 1-800-555-9052\nDate: 2026-05-16\nMember ID: MBR93806868\nClaim #: CLM-F6E39356\nJoshua Arellano\n99911 Kristi Ways, Natalieview, MS 86325\n\u26a0 Notice of Claim Denial\nDear Joshua Arellano,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJoshua Arellano\nDate of Service\n2026-04-24\nProvider\nDr. Scott Johnson\nFacility / NPI\nLester, Mcbride and Byrd Medical Center / 9217223320\nBilled Amount\n$4817.00\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nE11.9\n93306\nEchocardiography complete with spectral Doppler\nE11.9\n99345\nProcedure\nE11.9\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-96\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-12\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-02\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n24629 Williams Isle Apt. 074, Andrewport, ME 37246\nFax: 1-800-555-9620\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4052 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Shannon Cohen\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-F6E39356 | Generated: 2026-05-16",
+  "ground_truth": {
+    "claim_id": "CLM-F6E39356",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2026-04-24",
+    "denial_date": "2026-05-16",
+    "cpt_codes": [
+      "85025",
+      "93306",
+      "99345"
+    ],
+    "icd10_codes": [
+      "E11.9"
+    ],
+    "billed_amount": "4817.0",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-96",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "cc68d6d7-8735-486f-884b-44ae14ea908c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-12"
+  },
+  "pii_spans": [
+    "9217223320",
+    "99911 Kristi Ways, Natalieview, MS 86325",
+    "Dr. Scott Johnson",
+    "Joshua Arellano",
+    "MBR93806868"
+  ]
+}

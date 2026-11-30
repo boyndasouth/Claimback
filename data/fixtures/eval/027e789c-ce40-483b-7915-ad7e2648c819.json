@@ -1,0 +1,36 @@
+{
+  "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\nPSC 2125, Box 9020, APO AE 84117\nMember Services: 1-800-555-5200\nDate: 2025-10-17\nMember ID: MBR01382412\nClaim #: CLM-027E789C\nTeresa Powell\n343 Lance Light, Gregoryberg, OK 41859\n\u26a0 Notice of Claim Denial\nDear Teresa Powell,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nTeresa Powell\nDate of Service\n2025-09-02\nProvider\nDr. Mark Wilkinson\nFacility / NPI\nCollins PLC Medical Center / 5157919711\nBilled Amount\n$3476.66\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nC18.9\n88141\nProcedure\nC18.9\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-15\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-05-30\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n3244 Baker Overpass, Bethstad, WI 84626\nFax: 1-800-555-6648\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3944 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Sandra Mcdaniel\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-027E789C | Generated: 2025-10-17",
+  "ground_truth": {
+    "claim_id": "CLM-027E789C",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2025-09-02",
+    "denial_date": "2025-10-17",
+    "cpt_codes": [
+      "74177",
+      "88141"
+    ],
+    "icd10_codes": [
+      "C18.9"
+    ],
+    "billed_amount": "3476.66",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "a4d3322a-0e7c-4e95-95b1-05577c54f3ce"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-04-15"
+  },
+  "pii_spans": [
+    "343 Lance Light, Gregoryberg, OK 41859",
+    "5157919711",
+    "Dr. Mark Wilkinson",
+    "MBR01382412",
+    "Teresa Powell"
+  ]
+}

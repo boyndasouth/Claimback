@@ -1,0 +1,35 @@
+{
+  "case_id": "86d895e5-219b-606d-205c-8491a06109db",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n585 Kristen Manors Suite 120, Stacyshire, KS 26402\nMember Services: 1-800-555-2190\nDate: 2025-05-23\nMember ID: MBR70462268\nClaim #: CLM-86D895E5\nDustin Hughes\n0740 Miranda Mount Suite 095, Ronaldport, WI 03585\n\u26a0 Notice of Claim Denial\nDear Dustin Hughes,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDustin Hughes\nDate of Service\n2025-04-10\nProvider\nDr. Alexandria Flores\nFacility / NPI\nHunter, Parks and Smith Medical Center / 6604641978\nBilled Amount\n$3864.46\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n77067\nScreening mammography bilateral\nY93.89\nReason for Denial\nDenial Reason: The procedure code submitted is not a covered service under the submitted revenue code.\nDenial Code (CARC/RARC): CO-5\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-11-19\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-03\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n5607 Evans Camp, West Jessicaside, WA 52433\nFax: 1-800-555-9445\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7557 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Bradley Davis\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-86D895E5 | Generated: 2025-05-23",
+  "ground_truth": {
+    "claim_id": "CLM-86D895E5",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2025-04-10",
+    "denial_date": "2025-05-23",
+    "cpt_codes": [
+      "77067"
+    ],
+    "icd10_codes": [
+      "Y93.89"
+    ],
+    "billed_amount": "3864.46",
+    "denial_reason_text": "The procedure code submitted is not a covered service under the submitted revenue code.",
+    "denial_reason_code": "CO-5",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "28a1d1ac-1c41-4848-9c5f-1c05322764d1"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-11-19"
+  },
+  "pii_spans": [
+    "0740 Miranda Mount Suite 095, Ronaldport, WI 03585",
+    "6604641978",
+    "Dr. Alexandria Flores",
+    "Dustin Hughes",
+    "MBR70462268"
+  ]
+}

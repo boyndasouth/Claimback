@@ -1,0 +1,35 @@
+{
+  "case_id": "dc8ab6a7-533c-2ed5-a3fe-047946c79b36",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n77294 Julie Vista Apt. 954, West Wendyshire, NJ 83217\nMember Services: 1-800-555-9251\nDate: 2025-06-20\nMember ID: MBR15931952\nClaim #: CLM-DC8AB6A7\nBrian Miller\n6052 Melanie Valleys Apt. 027, Evansburgh, AK 72320\n\u26a0 Notice of Claim Denial\nDear Brian Miller,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nBrian Miller\nDate of Service\n2025-05-22\nProvider\nDr. Cheryl Price\nFacility / NPI\nFlores-Diaz Medical Center / 2899316087\nBilled Amount\n$7308.58\nPlan Type\nEmployer\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH52.13\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nDenial Code (CARC/RARC): CO-170\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-17\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-31\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n756 Jones Stream Suite 438, Davismouth, WV 76573\nFax: 1-800-555-2755\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3788 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Amy Michael\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-DC8AB6A7 | Generated: 2025-06-20",
+  "ground_truth": {
+    "claim_id": "CLM-DC8AB6A7",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "IL",
+    "service_date": "2025-05-22",
+    "denial_date": "2025-06-20",
+    "cpt_codes": [
+      "92012"
+    ],
+    "icd10_codes": [
+      "H52.13"
+    ],
+    "billed_amount": "7308.58",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": "CO-170",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-17"
+  },
+  "pii_spans": [
+    "2899316087",
+    "6052 Melanie Valleys Apt. 027, Evansburgh, AK 72320",
+    "Brian Miller",
+    "Dr. Cheryl Price",
+    "MBR15931952"
+  ]
+}

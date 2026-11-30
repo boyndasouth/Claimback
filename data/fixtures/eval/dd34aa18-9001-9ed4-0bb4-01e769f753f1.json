@@ -1,0 +1,35 @@
+{
+  "case_id": "dd34aa18-9001-9ed4-0bb4-01e769f753f1",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n321 Austin Junction Suite 020, Bergerton, CT 50780\nMember Services: 1-800-555-9479\nDate: 2025-01-27\nMember ID: MBR70184094\nClaim #: CLM-DD34AA18\nLinda Miller\n2997 Edwards Viaduct Apt. 817, North Lisa, PW 92067\n\u26a0 Notice of Claim Denial\nDear Linda Miller,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLinda Miller\nDate of Service\n2024-12-26\nProvider\nDr. Patricia Lambert\nFacility / NPI\nHernandez-Hill Medical Center / 0988138585\nBilled Amount\n$2070.66\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nG43.909\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-16\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-28\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n7733 Michelle Ridges Suite 562, Kristinamouth, NH 64399\nFax: 1-800-555-3046\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6742 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. John Bell\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-DD34AA18 | Generated: 2025-01-27",
+  "ground_truth": {
+    "claim_id": "CLM-DD34AA18",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2024-12-26",
+    "denial_date": "2025-01-27",
+    "cpt_codes": [
+      "75571"
+    ],
+    "icd10_codes": [
+      "G43.909"
+    ],
+    "billed_amount": "2070.66",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-16",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "b72b3e5d-e5f7-4f77-8a85-750379b555aa"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-01-27"
+  },
+  "pii_spans": [
+    "0988138585",
+    "2997 Edwards Viaduct Apt. 817, North Lisa, PW 92067",
+    "Dr. Patricia Lambert",
+    "Linda Miller",
+    "MBR70184094"
+  ]
+}

@@ -39,9 +39,24 @@ def _extract_json_block(text: str) -> str:
 
 
 def _count_sentences(text: str) -> int:
-    """Very rough sentence count for groundedness_score denominator."""
-    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
-    return max(len([s for s in sentences if s.strip()]), 1)
+    """Count the sentences that could carry a factual claim.
+
+    Headings, bold-only lines, the salutation/closing ("Dear ...,", "Sincerely,")
+    and short label lines without terminal punctuation (date, RE line,
+    signature) are excluded, so boilerplate doesn't dilute the score.
+    """
+    kept: list[str] = []
+    for raw in text.splitlines():
+        line = raw.strip().lstrip("-*>0123456789. ").strip()
+        if not line or raw.lstrip().startswith("#"):
+            continue
+        if re.fullmatch(r"\*\*[^*]+\*\*:?", line) or line.endswith(","):
+            continue
+        if not re.search(r"[.!?](\s|$)", line) and len(line.split()) < 12:
+            continue
+        kept.append(line)
+    sentences = re.split(r"(?<=[.!?])\s+", " ".join(kept))
+    return max(len([x for x in sentences if x.strip()]), 1)
 
 
 class GroundednessChecker:
@@ -54,7 +69,7 @@ class GroundednessChecker:
 
     name = "groundedness_checker"
 
-    @trace(prompt_version="v1")
+    @trace(prompt_version="v2")
     async def run(
         self,
         input: CheckerInput,  # noqa: A002
@@ -72,7 +87,7 @@ class GroundednessChecker:
         start = time.monotonic()
 
         # ── Render prompt ─────────────────────────────────────────────────────
-        template = _JINJA_ENV.get_template("groundedness_checker/v1.md")
+        template = _JINJA_ENV.get_template("groundedness_checker/v2.md")
         # Build a sources dict keyed by S# for template rendering
         sources_for_template: dict[str, SourceRef] = dict(input.draft.citations)
         # Also include any extra sources passed directly (not yet cited)
@@ -84,6 +99,7 @@ class GroundednessChecker:
         raw_template = template.render(
             body_markdown=input.draft.body_markdown,
             sources={k: v.model_dump() for k, v in sources_for_template.items()},
+            case_facts=input.case_facts,
         )
         prompt = re.sub(r"^---\n.*?\n---\n", "", raw_template, flags=re.DOTALL).strip()
 
@@ -111,19 +127,18 @@ class GroundednessChecker:
         json_str = _extract_json_block(generated_text)
         try:
             parsed = json.loads(json_str)
+            # The judge sometimes lists sentences it then calls supported;
+            # keep only entries it explicitly marks unsupported.
             flagged_spans = [
-                FlaggedSpan(**span) for span in parsed.get("flagged_spans", [])
+                FlaggedSpan(span=item["span"], reason=item.get("reason", ""))
+                for item in parsed.get("flagged_spans", [])
+                if item.get("supported", False) is not True
             ]
-            # Use model-provided score if present; else compute from sentence count
-            if "groundedness_score" in parsed:
-                groundedness_score = float(parsed["groundedness_score"])
-            else:
-                total = _count_sentences(input.draft.body_markdown)
-                groundedness_score = max(0.0, (total - len(flagged_spans)) / total)
-            passed = bool(parsed.get("passed", len(flagged_spans) == 0))
-            # Enforce: cannot pass if score < 0.95 or spans exist
-            if flagged_spans or groundedness_score < 0.95:
-                passed = False
+            # Score in code from the flags: the model's self-reported score
+            # didn't track its own flag count from run to run.
+            total = _count_sentences(input.draft.body_markdown)
+            groundedness_score = round(max(0.0, (total - len(flagged_spans)) / total), 4)
+            passed = not flagged_spans and groundedness_score >= 0.95
         except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             raise ValueError(
                 f"GroundednessChecker: could not parse model response: {exc!r}\n"

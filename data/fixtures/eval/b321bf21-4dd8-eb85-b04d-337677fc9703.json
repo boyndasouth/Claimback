@@ -1,0 +1,37 @@
+{
+  "case_id": "b321bf21-4dd8-eb85-b04d-337677fc9703",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n078 May Hollow Suite 364, Joneston, GA 58120\nMember Services: 1-800-555-8901\nDate: 2025-04-01\nMember ID: MBR35841438\nClaim #: CLM-B321BF21\nElizabeth Martin\n59255 Hester Curve Suite 881, Johnville, KY 59430\n\u26a0 Notice of Claim Denial\nDear Elizabeth Martin,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nElizabeth Martin\nDate of Service\n2025-02-26\nProvider\nDr. Caroline David\nFacility / NPI\nJackson PLC Medical Center / 9590010943\nBilled Amount\n$2061.52\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nC18.9\n82570\nProcedure\nC18.9\n93350\nProcedure\nC18.9\nReason for Denial\nDenial Reason: This service is specifically excluded from coverage under the member's benefit plan.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-09-28\n\u23f1 Expedited review may be available if your condition is urgent.\nExpedited decision within 3 business days of request.\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n46963 Lisa Ports, Jamesburgh, NM 67967\nFax: 1-800-555-7263\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6711 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Shawn Jimenez\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-B321BF21 | Generated: 2025-04-01",
+  "ground_truth": {
+    "claim_id": "CLM-B321BF21",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2025-02-26",
+    "denial_date": "2025-04-01",
+    "cpt_codes": [
+      "74177",
+      "82570",
+      "93350"
+    ],
+    "icd10_codes": [
+      "C18.9"
+    ],
+    "billed_amount": "2061.52",
+    "denial_reason_text": "This service is specifically excluded from coverage under the member's benefit plan.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "80956666-3369-42b9-80a7-e7d5f06928bf"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-09-28"
+  },
+  "pii_spans": [
+    "59255 Hester Curve Suite 881, Johnville, KY 59430",
+    "9590010943",
+    "Dr. Caroline David",
+    "Elizabeth Martin",
+    "MBR35841438"
+  ]
+}

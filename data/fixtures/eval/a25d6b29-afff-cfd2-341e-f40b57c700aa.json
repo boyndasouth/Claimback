@@ -1,0 +1,35 @@
+{
+  "case_id": "a25d6b29-afff-cfd2-341e-f40b57c700aa",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n9096 Smith Knoll Suite 668, South Jeffrey, NE 64155\nMember Services: 1-800-555-4994\nDate: 2026-03-28\nMember ID: MBR87277434\nClaim #: CLM-A25D6B29\nStephanie Simmons\n627 Tina Place Apt. 699, North Dawnberg, VI 61016\n\u26a0 Notice of Claim Denial\nDear Stephanie Simmons,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nStephanie Simmons\nDate of Service\n2026-03-12\nProvider\nDr. Cynthia Rogers\nFacility / NPI\nMiller, Hernandez and Reyes Medical Center / 2316658760\nBilled Amount\n$6588.85\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n76817\nUltrasound obstetric transvaginal\nO09.00\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-242\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-24\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-08\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n5375 Juarez Light Suite 641, Smithside, AR 46371\nFax: 1-800-555-4228\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5954 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Barry Bernard\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-A25D6B29 | Generated: 2026-03-28",
+  "ground_truth": {
+    "claim_id": "CLM-A25D6B29",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2026-03-12",
+    "denial_date": "2026-03-28",
+    "cpt_codes": [
+      "76817"
+    ],
+    "icd10_codes": [
+      "O09.00"
+    ],
+    "billed_amount": "6588.85",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-242",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "08d2c20a-ad3f-4428-ae76-9039dc09aa90"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-09-24"
+  },
+  "pii_spans": [
+    "2316658760",
+    "627 Tina Place Apt. 699, North Dawnberg, VI 61016",
+    "Dr. Cynthia Rogers",
+    "MBR87277434",
+    "Stephanie Simmons"
+  ]
+}

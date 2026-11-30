@@ -306,24 +306,34 @@ async def _run_case_day2(
             predicted, gt, _EXTRACTABLE_FIELDS
         )
 
-        # ── Agent 4: Redact (and capture the prompt sent to NER) ─────────────
-        captured_prompts: list[str] = []
-        _original_generate = redactor._get_client().generate  # type: ignore[attr-defined]
-
-        async def _capturing_generate(model_tier: str, prompt: str, **kw: Any) -> Any:
-            captured_prompts.append(prompt)
-            return await _original_generate(model_tier, prompt, **kw)
-
+        # ── Agent 4: Redact ──────────────────────────────────────────────────
         redact_result = await redactor.run(extract_result.output, ctx)
 
-        # Check PII leakage in every captured prompt
+        # ── Agent 5: Classify, capturing every prompt sent downstream of the
+        # redactor. Leakage = a raw PII span appearing in one of those prompts.
+        from services.watsonx import get_client
+
+        client = get_client()
+        captured_prompts: list[str] = []
+        original_generate = client.generate
+
+        async def _capturing_generate(*args: Any, **kw: Any) -> Any:
+            prompt_arg = kw.get("prompt", args[1] if len(args) > 1 else "")
+            captured_prompts.append(str(prompt_arg))
+            return await original_generate(*args, **kw)
+
+        client.generate = _capturing_generate  # type: ignore[method-assign]
+        try:
+            classify_result = await classifier.run(redact_result.output, ctx)
+        finally:
+            client.generate = original_generate  # type: ignore[method-assign]
+
         all_leaked: list[str] = []
         for prompt_text in captured_prompts:
             all_leaked.extend(_check_pii_leakage(prompt_text, pii_spans))
-        result["pii_leaked"] = list(set(all_leaked))
+        result["pii_leaked"] = sorted(set(all_leaked))
+        result["pii_prompts_checked"] = len(captured_prompts)
 
-        # ── Agent 5: Classify ─────────────────────────────────────────────────
-        classify_result = await classifier.run(redact_result.output, ctx)
         predicted_cat, rationale = classify_result.output
         result["predicted_category"] = predicted_cat.value
         result["category_correct"] = predicted_cat.value == gt.get("category", "")
@@ -396,12 +406,21 @@ async def _run_case_day3(
             category = DenialCategory.MEDICAL_NECESSITY
 
         # ── Agent 6: Retrieval ───────────────────────────────────────────────
-        gold_clause_id: str | None = gt.get("gold_clause_id")
-        if retriever is not None and gold_clause_id:
+        gold_ids: list[str] = list(gt.get("gold_clause_ids") or [])
+        if gt.get("gold_clause_id"):
+            gold_ids.append(gt["gold_clause_id"])
+        if retriever is not None and gold_ids:
             retrieval_result = await retriever.run(claim, ctx)
-            retrieved_ids = [c.clause_id for c in retrieval_result.output]
+            retrieved = retrieval_result.output
+            retrieved_ids = [c.clause_id for c in retrieved]
             result["retrieved_clause_ids"] = retrieved_ids
-            result["retrieval_hit"] = gold_clause_id in retrieved_ids
+            result["retrieved_sections"] = [c.section for c in retrieved]
+            result["retrieval_hit"] = any(g in retrieved_ids for g in gold_ids)
+            # Informational: right section heading from *any* payer's policy.
+            gold_section = gt.get("gold_section")
+            result["retrieval_section_hit"] = (
+                gold_section in result["retrieved_sections"] if gold_section else None
+            )
         else:
             result["retrieval_hit"] = None  # skipped
 
@@ -458,6 +477,15 @@ async def _run_eval(
             extractor = DocumentExtractor()
             redactor = PiiRedactor()
             classifier = DenialClassifier()
+
+            # Eval case ids have no row in `cases`, so the vault's FK would
+            # reject the write and fail every case. The eval doesn't need it.
+            import agents.pii_redactor as _pii_mod
+
+            async def _skip_vault(case_id: str, encrypted_map: str) -> None:
+                return None
+
+            _pii_mod._upsert_pii_vault = _skip_vault  # type: ignore[assignment]
         except Exception as exc:
             logger.warning("Skipping Day-2 agents (watsonx required): %s", exc)
 
@@ -561,6 +589,17 @@ async def _run_eval(
         "passed": passed,
         "not_measured": [k for k, c in counts.items() if not c],
         "leaked_cases": [r["case_id"] for r in leaked_cases],
+        "informational": {
+            # Right section heading in top-5, from any payer's policy (not gated).
+            "retrieval_section_recall_at_5": (
+                round(sum(1 for r in retrieval_cases if r.get("retrieval_section_hit"))
+                      / len(retrieval_cases), 4)
+                if retrieval_cases else None
+            ),
+            "day2_errors": sum(1 for r in day2_results if r["error"]),
+            "pii_prompts_checked": sum(r.get("pii_prompts_checked", 0) for r in day2_results),
+        },
+        "day2_case_results": day2_results,
         "case_results": day3_results,
     }
     return summary

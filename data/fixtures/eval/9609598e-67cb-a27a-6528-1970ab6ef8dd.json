@@ -1,0 +1,36 @@
+{
+  "case_id": "9609598e-67cb-a27a-6528-1970ab6ef8dd",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n7536 Gregory Island Apt. 562, Larsenfort, PA 54503\nMember Services: 1-800-555-6375\nDate: 2026-07-12\nMember ID: MBR89320649\nClaim #: CLM-9609598E\nApril Jones\n4836 Anna Islands, Emilychester, MO 58428\n\u26a0 Notice of Claim Denial\nDear April Jones,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nApril Jones\nDate of Service\n2026-06-06\nProvider\nDr. Catherine Evans\nFacility / NPI\nGolden Ltd Medical Center / 7769587413\nBilled Amount\n$2039.57\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH26.009\n99309\nProcedure\nH26.009\nReason for Denial\nDenial Reason: Claim form is incomplete \u2014 required fields are missing or illegible.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-07-12\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-09-10\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n47350 West Forges Apt. 831, Davidside, AK 95164\nFax: 1-800-555-8417\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2933 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. James Deleon\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-9609598E | Generated: 2026-07-12",
+  "ground_truth": {
+    "claim_id": "CLM-9609598E",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2026-06-06",
+    "denial_date": "2026-07-12",
+    "cpt_codes": [
+      "92012",
+      "99309"
+    ],
+    "icd10_codes": [
+      "H26.009"
+    ],
+    "billed_amount": "2039.57",
+    "denial_reason_text": "Claim form is incomplete \u2014 required fields are missing or illegible.",
+    "denial_reason_code": null,
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "28a1d1ac-1c41-4848-9c5f-1c05322764d1"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-07-12"
+  },
+  "pii_spans": [
+    "4836 Anna Islands, Emilychester, MO 58428",
+    "7769587413",
+    "April Jones",
+    "Dr. Catherine Evans",
+    "MBR89320649"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "271a919f-92a9-7acd-3d88-49386ad65b8c",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n9181 Buck Port, Shermanborough, LA 42485\nMember Services: 1-800-555-2975\nDate: 2026-04-15\nMember ID: MBR14415298\nClaim #: CLM-271A919F\nJoshua Rubio\n6666 Tracy Overpass, West Annafurt, ME 65724\n\u26a0 Notice of Claim Denial\nDear Joshua Rubio,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJoshua Rubio\nDate of Service\n2026-03-20\nProvider\nDr. Tamara Pace DVM\nFacility / NPI\nDecker, Bowers and Raymond Medical Center / 8153523736\nBilled Amount\n$5899.24\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI10\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nDenial Code (CARC/RARC): CO-197\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-12\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nUnit 4080 Box 3149, DPO AP 75379\nFax: 1-800-555-1797\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1822 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Margaret Stevenson\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-271A919F | Generated: 2026-04-15",
+  "ground_truth": {
+    "claim_id": "CLM-271A919F",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2026-03-20",
+    "denial_date": "2026-04-15",
+    "cpt_codes": [
+      "75571"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "5899.24",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": "CO-197",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "d200ca39-2d0e-414e-a130-9851d9636e77"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-12"
+  },
+  "pii_spans": [
+    "6666 Tracy Overpass, West Annafurt, ME 65724",
+    "8153523736",
+    "Dr. Tamara Pace DVM",
+    "Joshua Rubio",
+    "MBR14415298"
+  ]
+}

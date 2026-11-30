@@ -1,0 +1,35 @@
+{
+  "case_id": "2baa43c9-7b4e-9ecd-de07-87b178ae8d5d",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n6703 Nicolas Shoals, Patelport, AZ 71482\nMember Services: 1-800-555-4501\nDate: 2026-02-15\nMember ID: MBR97413283\nClaim #: CLM-2BAA43C9\nAmy Mccullough\n549 Katherine Junctions, Glennton, AS 14815\n\u26a0 Notice of Claim Denial\nDear Amy Mccullough,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAmy Mccullough\nDate of Service\n2026-01-16\nProvider\nDr. David Alexander\nFacility / NPI\nBenton-Smith Medical Center / 0449641049\nBilled Amount\n$5874.69\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nI10\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nDenial Code (CARC/RARC): CO-29\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-02-15\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-04-16\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n769 Martin Light Suite 320, Laurenview, CO 33260\nFax: 1-800-555-7507\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2697 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Elizabeth Duncan\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-2BAA43C9 | Generated: 2026-02-15",
+  "ground_truth": {
+    "claim_id": "CLM-2BAA43C9",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2026-01-16",
+    "denial_date": "2026-02-15",
+    "cpt_codes": [
+      "85025"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "5874.69",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": "CO-29",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "a56277b0-dd2d-41a8-9e03-bd3d4f170523"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-02-15"
+  },
+  "pii_spans": [
+    "0449641049",
+    "549 Katherine Junctions, Glennton, AS 14815",
+    "Amy Mccullough",
+    "Dr. David Alexander",
+    "MBR97413283"
+  ]
+}

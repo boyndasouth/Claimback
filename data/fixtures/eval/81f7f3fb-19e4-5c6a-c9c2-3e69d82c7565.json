@@ -1,0 +1,35 @@
+{
+  "case_id": "81f7f3fb-19e4-5c6a-c9c2-3e69d82c7565",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\nPSC 3457, Box 8610, APO AE 49320\nMember Services: 1-800-555-8138\nDate: 2026-10-21\nMember ID: MBR54691373\nClaim #: CLM-81F7F3FB\nEric Manning\n79855 Mary Green Apt. 406, East Melissaborough, PR 29513\n\u26a0 Notice of Claim Denial\nDear Eric Manning,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nEric Manning\nDate of Service\n2026-09-27\nProvider\nDr. Ana Mckinney\nFacility / NPI\nTaylor-York Medical Center / 9023303070\nBilled Amount\n$5935.26\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH40.1130\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-04-19\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-06-03\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n6800 Buck Rue, New Lauren, IN 33582\nFax: 1-800-555-7993\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1166 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Terri Marquez\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-81F7F3FB | Generated: 2026-10-21",
+  "ground_truth": {
+    "claim_id": "CLM-81F7F3FB",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2026-09-27",
+    "denial_date": "2026-10-21",
+    "cpt_codes": [
+      "92012"
+    ],
+    "icd10_codes": [
+      "H40.1130"
+    ],
+    "billed_amount": "5935.26",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "5d59f838-32c2-4b6f-9d03-992f236c1595"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-04-19"
+  },
+  "pii_spans": [
+    "79855 Mary Green Apt. 406, East Melissaborough, PR 29513",
+    "9023303070",
+    "Dr. Ana Mckinney",
+    "Eric Manning",
+    "MBR54691373"
+  ]
+}

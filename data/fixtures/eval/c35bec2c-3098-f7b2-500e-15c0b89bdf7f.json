@@ -1,0 +1,37 @@
+{
+  "case_id": "c35bec2c-3098-f7b2-500e-15c0b89bdf7f",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n68872 Hansen Orchard Suite 495, Fitzgeraldville, WA 30617\nMember Services: 1-800-555-8008\nDate: 2026-07-29\nMember ID: MBR62473149\nClaim #: CLM-C35BEC2C\nSara Johnston\n38658 Eugene Roads, Port Christopherberg, NJ 79176\n\u26a0 Notice of Claim Denial\nDear Sara Johnston,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSara Johnston\nDate of Service\n2026-06-20\nProvider\nDr. Autumn Smith\nFacility / NPI\nHarris, Brock and Ortiz Medical Center / 1269448695\nBilled Amount\n$5020.92\nPlan Type\nMarketplace\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI10\n99223\nProcedure\nI10\n97761\nProcedure\nI10\nReason for Denial\nDenial Reason: The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-25\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-03-11\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n3519 Jenny Locks, Jenniferton, WI 23474\nFax: 1-800-555-4277\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1285 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jessica Harris\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-C35BEC2C | Generated: 2026-07-29",
+  "ground_truth": {
+    "claim_id": "CLM-C35BEC2C",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "NY",
+    "service_date": "2026-06-20",
+    "denial_date": "2026-07-29",
+    "cpt_codes": [
+      "93306",
+      "99223",
+      "97761"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "5020.92",
+    "denial_reason_text": "The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "633e8059-0259-4367-aeda-153ea7d80f4c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-01-25"
+  },
+  "pii_spans": [
+    "1269448695",
+    "38658 Eugene Roads, Port Christopherberg, NJ 79176",
+    "Dr. Autumn Smith",
+    "MBR62473149",
+    "Sara Johnston"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "e645f129-629c-2ae3-1d9a-f65982ec9f2d",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n974 Jesse Squares Suite 713, Kristinshire, TN 26429\nMember Services: 1-800-555-8065\nDate: 2025-01-28\nMember ID: MBR13186999\nClaim #: CLM-E645F129\nRobert Avery\n242 Brian Turnpike, Brookeshire, PW 38329\n\u26a0 Notice of Claim Denial\nDear Robert Avery,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nRobert Avery\nDate of Service\n2025-01-02\nProvider\nDr. Wanda Torres\nFacility / NPI\nBrown, Choi and Garcia Medical Center / 3341232812\nBilled Amount\n$8073.10\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI50.9\n92014\nProcedure\nI50.9\nReason for Denial\nDenial Reason: Missing or invalid member identification information on the submitted claim.\nDenial Code (CARC/RARC): CO-29\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-07-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-08-16\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n464 Kim Rapid Apt. 659, Anthonybury, TX 75893\nFax: 1-800-555-5351\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8693 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Alicia Hubbard\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-E645F129 | Generated: 2025-01-28",
+  "ground_truth": {
+    "claim_id": "CLM-E645F129",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2025-01-02",
+    "denial_date": "2025-01-28",
+    "cpt_codes": [
+      "93306",
+      "92014"
+    ],
+    "icd10_codes": [
+      "I50.9"
+    ],
+    "billed_amount": "8073.1",
+    "denial_reason_text": "Missing or invalid member identification information on the submitted claim.",
+    "denial_reason_code": "CO-29",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-07-27"
+  },
+  "pii_spans": [
+    "242 Brian Turnpike, Brookeshire, PW 38329",
+    "3341232812",
+    "Dr. Wanda Torres",
+    "MBR13186999",
+    "Robert Avery"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "b9efaad6-000c-d21a-65a7-ba30f5b70dd9",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n58591 Vasquez Village Apt. 238, Port Sheri, IN 86904\nMember Services: 1-800-555-9212\nDate: 2025-10-05\nMember ID: MBR05070260\nClaim #: CLM-B9EFAAD6\nDeborah Morris\n649 John Glen, Lake Donna, MA 93622\n\u26a0 Notice of Claim Denial\nDear Deborah Morris,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDeborah Morris\nDate of Service\n2025-09-07\nProvider\nDr. Gregory Walker\nFacility / NPI\nMcneil-Rodriguez Medical Center / 7768729047\nBilled Amount\n$331.21\nPlan Type\nEmployer\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI21.9\nReason for Denial\nDenial Reason: Services rendered at a facility outside the Plan's network without prior approval.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-03\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-05-18\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nUnit 9889 Box 4256, DPO AA 87166\nFax: 1-800-555-3640\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3973 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Noah Rosales\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-B9EFAAD6 | Generated: 2025-10-05",
+  "ground_truth": {
+    "claim_id": "CLM-B9EFAAD6",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "CA",
+    "service_date": "2025-09-07",
+    "denial_date": "2025-10-05",
+    "cpt_codes": [
+      "75571"
+    ],
+    "icd10_codes": [
+      "I21.9"
+    ],
+    "billed_amount": "331.21",
+    "denial_reason_text": "Services rendered at a facility outside the Plan's network without prior approval.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "0cfb087c-ab9b-484b-af4d-12903952249d"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-04-03"
+  },
+  "pii_spans": [
+    "649 John Glen, Lake Donna, MA 93622",
+    "7768729047",
+    "Deborah Morris",
+    "Dr. Gregory Walker",
+    "MBR05070260"
+  ]
+}

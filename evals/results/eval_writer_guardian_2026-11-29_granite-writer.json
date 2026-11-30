@@ -1,0 +1,281 @@
+{
+  "timestamp": "2026-11-30T04:11:26.588966Z",
+  "n_cases": 10,
+  "n_ok": 10,
+  "metrics": {
+    "mean_groundedness_score": 0.8489,
+    "mean_letter_quality": 4.0
+  },
+  "targets": {
+    "mean_groundedness_score": 0.95,
+    "mean_letter_quality": 4.0
+  },
+  "passed": {
+    "mean_groundedness_score": false,
+    "mean_letter_quality": true
+  },
+  "case_results": [
+    {
+      "case_idx": 0,
+      "groundedness_score": 0.7917,
+      "first_pass_groundedness": 0.72,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 5,
+      "flagged_spans": [
+        {
+          "span": "The internal appeal deadline according to Section 12 of your policy is April 1, 2027 [S3].",
+          "reason": "Section 12 does not mention the internal appeal deadline; it discusses continuation coverage."
+        },
+        {
+          "span": "If this appeal is not resolved satisfactorily within the internal review period, I understand from Section 13 that I have the right to request an external review by an independent third party [S3].",
+          "reason": "The tag [S3] refers to Section 12, not Section 13, and does not support the statement about external review rights."
+        },
+        {
+          "span": "Section 4 of the plan outlines that certain services require prior authorization before they can be covered [S4].",
+          "reason": "The provided Section 4 [S4] is actually a glossary and does not outline services that require prior authorization."
+        },
+        {
+          "span": "However, Section 5 also states that a service can be medically necessary if it meets established clinical standards and is supported by comprehensive clinical documentation [S5].",
+          "reason": "The provided Section 5 [S5] discusses out-of-network coverage and does not mention medical necessity or clinical documentation."
+        },
+        {
+          "span": "While not explicitly denied in this case, it is important to confirm that all services were provided by in-network providers as defined in Section 6 of the plan [S6].",
+          "reason": "The tag [S6] refers to Section 12, which discusses continuation coverage, not in-network providers."
+        }
+      ],
+      "case_id": "001a9a8b-d56f-0350-8c45-9ce267f48ad5",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 1,
+      "groundedness_score": 0.5625,
+      "first_pass_groundedness": 0.6,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 7,
+      "flagged_spans": [
+        {
+          "span": "The procedure (88141) was performed as part of a comprehensive diagnostic evaluation for colorectal cancer (ICD\u201110 C18.9).",
+          "reason": "The case record does not support the statement that the procedure was part of a comprehensive diagnostic evaluation for colorectal cancer."
+        },
+        {
+          "span": "I will submit documentation demonstrating that no in\u2011network specialist offering the required service was reasonably accessible to me at the time of treatment",
+          "reason": "The case record does not contain information about the availability of in-network specialists at the time of treatment."
+        },
+        {
+          "span": "I will provide detailed clinical notes from my physician that describe the indication, findings, and clinical context supporting the need for this procedure",
+          "reason": "The case record does not contain information about the clinical notes from the physician."
+        },
+        {
+          "span": "A decision on this internal appeal must be issued within 30 days for post\u2011service claims per your policy.",
+          "reason": "The policy source S5 states that the decision will be issued within 30 days for post-service claims, but it also mentions that expedited appeal decisions are issued within 72 hours for urgent care situations, which is not relevant to this case. However, the policy source S5 does support the 30-day timeframe for post-service claims."
+        },
+        {
+          "span": "If additional information or clarification is needed, please contact me at your earliest convenience.",
+          "reason": "This sentence is a request and not a factual statement."
+        },
+        {
+          "span": "Please reverse the denial decision and reprocess my claim for payment based on the evidence provided below.",
+          "reason": "This sentence is a request and not a factual statement."
+        },
+        {
+          "span": "I am submitting this appeal within the required 60\u2011day window from receipt of your denial notice on October 17, 2025, as stipulated under Section\u202f9.1 Internal Appeal",
+          "reason": "The case record does not contain information about the receipt of the denial notice, but the policy source S5 does support the 60-day window for submitting an appeal."
+        }
+      ],
+      "case_id": "027e789c-ce40-483b-7915-ad7e2648c819",
+      "category": "out_of_network",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 2,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 0.7308,
+      "rewrites": 1,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "02b3c948-4db6-f475-27dd-1ac44282b6e4",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 2,
+      "error": null
+    },
+    {
+      "case_idx": 3,
+      "groundedness_score": 0.8125,
+      "first_pass_groundedness": 0.6875,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "The services billed (97161 - therapeutic exercise; 99498 - comprehensive care management; 97022 - application of a modality to one or more areas) are all covered under the plan when medically necessary [S2].",
+          "reason": "S2 does not mention the services 97161, 99498, or 97022, it talks about diagnostic imaging services."
+        },
+        {
+          "span": "According to Section 9.1 of your policy, I have until October 29, 2026 to submit this internal appeal [S3].",
+          "reason": "S3 states that the appeal must be submitted within 90 days of receiving the denial notice, not by October 29, 2026."
+        },
+        {
+          "span": "If an expedited review is appropriate due to potential impact on my health while waiting for a decision, I would appreciate your consideration of this option as expedited review is eligible under your policy [S5].",
+          "reason": "The policy [S5] requires the treating physician to certify that the standard appeal timeframe could seriously jeopardize the member's life, health, or ability to regain maximum function, which is not mentioned in the sentence."
+        }
+      ],
+      "case_id": "04c4f46a-e461-0160-134d-695aba388c8f",
+      "category": "medical_necessity",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 4,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 1.0,
+      "rewrites": 0,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "06969d48-18d4-2238-331d-e35c7af6cd41",
+      "category": "not_covered_benefit",
+      "quality_score": 4.0,
+      "draft_version": 1,
+      "error": null
+    },
+    {
+      "case_idx": 5,
+      "groundedness_score": 0.7273,
+      "first_pass_groundedness": 0.7273,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 6,
+      "flagged_spans": [
+        {
+          "span": "The denial notice arrived on February 8, 2026, which is three days after submission.",
+          "reason": "The case record does not support the claim submission date."
+        },
+        {
+          "span": "Therefore, the claim meets Nexus Health Partners' own timely filing requirement.",
+          "reason": "The policy source S3 does not support the claim meeting the timely filing requirement based on the provided information."
+        },
+        {
+          "span": "This documentation satisfies the plan's criteria for medical necessity as defined in Section 9 [S4].",
+          "reason": "Policy source S4 does not define the plan's criteria for medical necessity."
+        },
+        {
+          "span": "Per your policy, I have until February 8, 2027 to submit this internal appeal [S1].",
+          "reason": "Policy source S1 states that the internal appeal must be submitted within 180 days of receiving the denial notice, but it does not specify the exact date of February 8, 2027."
+        },
+        {
+          "span": "If additional time is needed to gather further documentation, I request consideration under your standard appeal timeline.",
+          "reason": "Policy sources do not mention consideration under the standard appeal timeline for additional time to gather documentation."
+        },
+        {
+          "span": "Should this internal appeal be denied, I understand I have the right to request an external independent review through an approved Independent Review Organization within 30 days of receiving your decision [S5].",
+          "reason": "Policy source S5 supports the right to an external independent review, but the case record does not support that this appeal is eligible for external review."
+        }
+      ],
+      "case_id": "07d2fd4d-ae61-716a-1fb6-21aeec4e8cbb",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 6,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 1.0,
+      "rewrites": 0,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "07e3c39a-a925-2745-d276-9c9665262474",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 1,
+      "error": null
+    },
+    {
+      "case_idx": 7,
+      "groundedness_score": 1.0,
+      "first_pass_groundedness": 0.8,
+      "rewrites": 1,
+      "passed": true,
+      "flagged_count": 0,
+      "flagged_spans": [],
+      "case_id": "084a6780-9136-f1f8-f310-46dc6202bee6",
+      "category": "administrative",
+      "quality_score": 4.0,
+      "draft_version": 2,
+      "error": null
+    },
+    {
+      "case_idx": 8,
+      "groundedness_score": 0.8333,
+      "first_pass_groundedness": 0.7778,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 3,
+      "flagged_spans": [
+        {
+          "span": "The denial letter states that \"the submitted procedure code is not compatible with the submitted diagnosis code.\"",
+          "reason": "The case record does not contain the exact quote from the denial letter, only a denial reason text that states the same idea, but not verbatim."
+        },
+        {
+          "span": "While prior authorization was not obtained in this instance, I am prepared to submit the required authorization form (see Evidence Checklist item **E3**) as part of this appeal.",
+          "reason": "The case record does not indicate that prior authorization was required for this specific claim, only that it is generally required for non-emergency MRI procedures."
+        },
+        {
+          "span": "Alternative Diagnosis Documentation \u2013 showing other relevant diagnoses (G20, G35, M54.4) that further support the need for imaging [E2].",
+          "reason": "The case record does indicate that these diagnoses are valid for CPT 70553, but it does not state that they are relevant to this specific claim."
+        }
+      ],
+      "case_id": "0c472187-fea3-5d37-980b-68530c7031eb",
+      "category": "coding_error",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    },
+    {
+      "case_idx": 9,
+      "groundedness_score": 0.7619,
+      "first_pass_groundedness": 0.8095,
+      "rewrites": 2,
+      "passed": false,
+      "flagged_count": 5,
+      "flagged_spans": [
+        {
+          "span": "The policy requires prior authorization for advanced diagnostic imaging services such as MRI scans (CPT code 73221) before they are rendered [S1].",
+          "reason": "The policy source [S1] does support that MRI scans require prior authorization, but it does not explicitly state that the policy requires prior authorization for CPT code 73221 specifically. However, since MRI scans are mentioned, and the CPT code 73221 is for an MRI, this sentence is not entirely unsupported. It is a paraphrase of the source that keeps its meaning."
+        },
+        {
+          "span": "Based on the policy requirements outlined in Section 3 and supported by the evidence I will provide, I respectfully request that you reverse your denial decision and process my claim for payment of $2,446.10 [S1][S3].",
+          "reason": "The amount $2,446.10 is found in the case record, but the policy source [S3] does not support the claim that the policy requires payment of this specific amount."
+        },
+        {
+          "span": "If Summit Care Insurance determines that an expedited review is warranted due to potential serious jeopardy to my health from delayed treatment, I would be grateful if you would expedite this appeal in accordance with Section 9.3 [S4].",
+          "reason": "The case record states 'expedited_review_eligible: False', which means that the appeal is not eligible for expedited review."
+        },
+        {
+          "span": "However, please note that expedited review is not a requirement for this appeal.",
+          "reason": "This sentence is not entirely unsupported, as it is the patient's position or opinion. But the case record does state 'expedited_review_eligible: False', which implies that expedited review is not required."
+        },
+        {
+          "span": "Should an internal appeal be denied, I understand that I have the right to request an external independent review through an approved Independent Review Organization within 60 days of receiving your decision [S5].",
+          "reason": "The policy source [S5] supports the right to an external independent review, but the case record states 'external_review_deadline: 2027-02-15', which is more than 60 days after the internal appeal deadline of '2027-01-01'."
+        }
+      ],
+      "case_id": "0cf697a5-7603-c36c-f139-4e3c0aee2557",
+      "category": "prior_authorization",
+      "quality_score": 4.0,
+      "draft_version": 3,
+      "error": null
+    }
+  ]
+}

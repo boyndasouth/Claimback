@@ -1,0 +1,36 @@
+{
+  "case_id": "56ea57b3-beed-10b6-4f6e-274bdedab027",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n40785 Terri Courts, Lake John, ND 97108\nMember Services: 1-800-555-9174\nDate: 2025-04-22\nMember ID: MBR47687014\nClaim #: CLM-56EA57B3\nManuel Sanchez\n652 Joel Island, Robintown, VT 92324\n\u26a0 Notice of Claim Denial\nDear Manuel Sanchez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nManuel Sanchez\nDate of Service\n2025-03-17\nProvider\nDr. Rebekah Norton\nFacility / NPI\nCasey-Howard Medical Center / 8759856420\nBilled Amount\n$2122.84\nPlan Type\nMarketplace\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nI10\n97018\nProcedure\nI10\nReason for Denial\nDenial Reason: No prior authorization on file for the submitted procedure code.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-22\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-06-21\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n378 Thompson Camp, North Jessebury, AK 69503\nFax: 1-800-555-6371\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8177 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Gary Mendez\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-56EA57B3 | Generated: 2025-04-22",
+  "ground_truth": {
+    "claim_id": "CLM-56EA57B3",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "FL",
+    "service_date": "2025-03-17",
+    "denial_date": "2025-04-22",
+    "cpt_codes": [
+      "85025",
+      "97018"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "2122.84",
+    "denial_reason_text": "No prior authorization on file for the submitted procedure code.",
+    "denial_reason_code": null,
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "317801fe-12ba-4a0c-93fa-6f977bd8eff9"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-04-22"
+  },
+  "pii_spans": [
+    "652 Joel Island, Robintown, VT 92324",
+    "8759856420",
+    "Dr. Rebekah Norton",
+    "MBR47687014",
+    "Manuel Sanchez"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "97fe56c5-4c9a-9f24-d7b4-c294bd44089d",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n3920 Mendoza Plains Apt. 856, South Tiffany, UT 68423\nMember Services: 1-800-555-1532\nDate: 2025-05-19\nMember ID: MBR42373334\nClaim #: CLM-97FE56C5\nHayden Shannon\n36915 Salazar Green, New Jose, KY 62281\n\u26a0 Notice of Claim Denial\nDear Hayden Shannon,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nHayden Shannon\nDate of Service\n2025-04-09\nProvider\nDr. Brian Mora\nFacility / NPI\nSosa, Vasquez and Smith Medical Center / 8075957947\nBilled Amount\n$2367.18\nPlan Type\nMarketplace\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI10\n82570\nProcedure\nI10\n99500\nProcedure\nI10\nReason for Denial\nDenial Reason: The service does not meet the Plan's medical necessity criteria for the stated diagnosis.\nDenial Code (CARC/RARC): CO-57\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-11-15\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-14\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nUSNV Diaz, FPO AA 56068\nFax: 1-800-555-8442\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7502 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Michael Watson\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-97FE56C5 | Generated: 2025-05-19",
+  "ground_truth": {
+    "claim_id": "CLM-97FE56C5",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "PA",
+    "service_date": "2025-04-09",
+    "denial_date": "2025-05-19",
+    "cpt_codes": [
+      "75571",
+      "82570",
+      "99500"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "2367.18",
+    "denial_reason_text": "The service does not meet the Plan's medical necessity criteria for the stated diagnosis.",
+    "denial_reason_code": "CO-57",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "633e8059-0259-4367-aeda-153ea7d80f4c"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-11-15"
+  },
+  "pii_spans": [
+    "36915 Salazar Green, New Jose, KY 62281",
+    "8075957947",
+    "Dr. Brian Mora",
+    "Hayden Shannon",
+    "MBR42373334"
+  ]
+}

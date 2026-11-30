@@ -1,0 +1,36 @@
+{
+  "case_id": "1e38f711-e2ec-13f4-bba1-aed944cdbfdd",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n27769 Turner Via, Hannahfurt, AS 40170\nMember Services: 1-800-555-7520\nDate: 2026-06-22\nMember ID: MBR18017226\nClaim #: CLM-1E38F711\nDawn Scott\n31030 Timothy Drive, South Megan, PR 71094\n\u26a0 Notice of Claim Denial\nDear Dawn Scott,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDawn Scott\nDate of Service\n2026-06-04\nProvider\nDr. Nicole Cole\nFacility / NPI\nPeterson-Hull Medical Center / 2321941680\nBilled Amount\n$3157.03\nPlan Type\nMarketplace\nState\nCA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI10\n0002U\nProcedure\nI10\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nDenial Code (CARC/RARC): CO-170\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-19\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-02\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n2760 Gabriel Drives Suite 770, Richardsborough, LA 75137\nFax: 1-800-555-1424\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2212 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jenna Cook\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-1E38F711 | Generated: 2026-06-22",
+  "ground_truth": {
+    "claim_id": "CLM-1E38F711",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "CA",
+    "service_date": "2026-06-04",
+    "denial_date": "2026-06-22",
+    "cpt_codes": [
+      "93306",
+      "0002U"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "3157.03",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": "CO-170",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "87b638db-23fa-4a97-aa23-e677087b9482"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-19"
+  },
+  "pii_spans": [
+    "2321941680",
+    "31030 Timothy Drive, South Megan, PR 71094",
+    "Dawn Scott",
+    "Dr. Nicole Cole",
+    "MBR18017226"
+  ]
+}

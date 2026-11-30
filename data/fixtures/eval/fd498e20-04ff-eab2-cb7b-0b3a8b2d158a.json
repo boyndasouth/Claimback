@@ -1,0 +1,36 @@
+{
+  "case_id": "fd498e20-04ff-eab2-cb7b-0b3a8b2d158a",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n017 Mayer Mills, East Juliaview, TX 93456\nMember Services: 1-800-555-2152\nDate: 2026-11-16\nMember ID: MBR74355379\nClaim #: CLM-FD498E20\nGrace Green\n433 Coffey Camp, Trevorborough, AL 26202\n\u26a0 Notice of Claim Denial\nDear Grace Green,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nGrace Green\nDate of Service\n2026-10-09\nProvider\nDr. Adam Thompson\nFacility / NPI\nWoodard, Warner and Farmer Medical Center / 8118071569\nBilled Amount\n$2812.63\nPlan Type\nMarketplace\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73221\nMRI joint upper extremity without contrast\nM23.611\n82570\nProcedure\nM23.611\nReason for Denial\nDenial Reason: The rendering provider is not contracted with this Plan.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-05-15\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nUnit 6149 Box 8728, DPO AE 86987\nFax: 1-800-555-7525\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6815 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Megan Morrison\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-FD498E20 | Generated: 2026-11-16",
+  "ground_truth": {
+    "claim_id": "CLM-FD498E20",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "OH",
+    "service_date": "2026-10-09",
+    "denial_date": "2026-11-16",
+    "cpt_codes": [
+      "73221",
+      "82570"
+    ],
+    "icd10_codes": [
+      "M23.611"
+    ],
+    "billed_amount": "2812.63",
+    "denial_reason_text": "The rendering provider is not contracted with this Plan.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "0da8a12c-69b8-4ecb-8115-5d79ecba6381"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-05-15"
+  },
+  "pii_spans": [
+    "433 Coffey Camp, Trevorborough, AL 26202",
+    "8118071569",
+    "Dr. Adam Thompson",
+    "Grace Green",
+    "MBR74355379"
+  ]
+}

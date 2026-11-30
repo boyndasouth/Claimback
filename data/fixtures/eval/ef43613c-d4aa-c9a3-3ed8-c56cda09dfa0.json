@@ -1,0 +1,35 @@
+{
+  "case_id": "ef43613c-d4aa-c9a3-3ed8-c56cda09dfa0",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n8147 Johnson Land, Chaseland, RI 78368\nMember Services: 1-800-555-2020\nDate: 2026-08-24\nMember ID: MBR83552312\nClaim #: CLM-EF43613C\nJordan Wilson\n807 Marc Mountains Apt. 071, Toniland, NY 85190\n\u26a0 Notice of Claim Denial\nDear Jordan Wilson,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJordan Wilson\nDate of Service\n2026-07-20\nProvider\nDr. Raymond Snyder\nFacility / NPI\nWolf, Cole and Glass Medical Center / 9955271774\nBilled Amount\n$7255.46\nPlan Type\nEmployer\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF41.9\nReason for Denial\nDenial Reason: Coverage for this service has been exhausted for the current benefit period.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-22\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-05\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n778 Michael Haven, Ortizmouth, TX 78867\nFax: 1-800-555-2730\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3469 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Mark Cook\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-EF43613C | Generated: 2026-08-24",
+  "ground_truth": {
+    "claim_id": "CLM-EF43613C",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "TX",
+    "service_date": "2026-07-20",
+    "denial_date": "2026-08-24",
+    "cpt_codes": [
+      "90837"
+    ],
+    "icd10_codes": [
+      "F41.9"
+    ],
+    "billed_amount": "7255.46",
+    "denial_reason_text": "Coverage for this service has been exhausted for the current benefit period.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "80956666-3369-42b9-80a7-e7d5f06928bf"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-22"
+  },
+  "pii_spans": [
+    "807 Marc Mountains Apt. 071, Toniland, NY 85190",
+    "9955271774",
+    "Dr. Raymond Snyder",
+    "Jordan Wilson",
+    "MBR83552312"
+  ]
+}

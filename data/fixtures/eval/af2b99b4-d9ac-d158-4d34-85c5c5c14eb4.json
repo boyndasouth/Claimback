@@ -1,0 +1,37 @@
+{
+  "case_id": "af2b99b4-d9ac-d158-4d34-85c5c5c14eb4",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n6226 Vincent Village, Charleston, NE 02957\nMember Services: 1-800-555-6163\nDate: 2026-03-18\nMember ID: MBR90147679\nClaim #: CLM-AF2B99B4\nAnthony Moore\n9696 Roberts Lodge, West Georgemouth, MP 90889\n\u26a0 Notice of Claim Denial\nDear Anthony Moore,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAnthony Moore\nDate of Service\n2026-02-28\nProvider\nDr. Brian Gregory\nFacility / NPI\nTucker, Estrada and Williams Medical Center / 6900343244\nBilled Amount\n$7243.96\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99214\nOffice/outpatient visit established moderate complexity\nF32.9\n99382\nProcedure\nF32.9\n75571\nCT heart calcium scoring\nF32.9\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-100\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-14\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-10-04\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\nPSC 1613, Box 6968, APO AE 52374\nFax: 1-800-555-4664\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-1084 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Nichole Walker\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-AF2B99B4 | Generated: 2026-03-18",
+  "ground_truth": {
+    "claim_id": "CLM-AF2B99B4",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2026-02-28",
+    "denial_date": "2026-03-18",
+    "cpt_codes": [
+      "99214",
+      "99382",
+      "75571"
+    ],
+    "icd10_codes": [
+      "F32.9"
+    ],
+    "billed_amount": "7243.96",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-100",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "134a4e04-9acc-4e7a-9dce-d814ab3408eb"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-09-14"
+  },
+  "pii_spans": [
+    "6900343244",
+    "9696 Roberts Lodge, West Georgemouth, MP 90889",
+    "Anthony Moore",
+    "Dr. Brian Gregory",
+    "MBR90147679"
+  ]
+}

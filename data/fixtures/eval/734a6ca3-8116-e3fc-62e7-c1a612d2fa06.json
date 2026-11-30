@@ -1,0 +1,36 @@
+{
+  "case_id": "734a6ca3-8116-e3fc-62e7-c1a612d2fa06",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n042 Hunter Points Apt. 845, Port Williamview, FM 71005\nMember Services: 1-800-555-5874\nDate: 2026-05-25\nMember ID: MBR98839205\nClaim #: CLM-734A6CA3\nKelly Lee\n769 Carrillo Throughway Suite 779, South Darrenland, MS 83556\n\u26a0 Notice of Claim Denial\nDear Kelly Lee,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKelly Lee\nDate of Service\n2026-04-16\nProvider\nDr. James Willis\nFacility / NPI\nSmith, Padilla and Calhoun Medical Center / 8489554393\nBilled Amount\n$4807.90\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nI10\n99381\nProcedure\nI10\nReason for Denial\nDenial Reason: The service does not meet the Plan's medical necessity criteria for the stated diagnosis.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-21\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-05\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n356 Black Branch, Johnland, MO 88803\nFax: 1-800-555-8339\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2665 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Gloria Spencer\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-734A6CA3 | Generated: 2026-05-25",
+  "ground_truth": {
+    "claim_id": "CLM-734A6CA3",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2026-04-16",
+    "denial_date": "2026-05-25",
+    "cpt_codes": [
+      "80053",
+      "99381"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "4807.9",
+    "denial_reason_text": "The service does not meet the Plan's medical necessity criteria for the stated diagnosis.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "cbdad91a-1155-4f74-9cce-92804940dba3"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-21"
+  },
+  "pii_spans": [
+    "769 Carrillo Throughway Suite 779, South Darrenland, MS 83556",
+    "8489554393",
+    "Dr. James Willis",
+    "Kelly Lee",
+    "MBR98839205"
+  ]
+}

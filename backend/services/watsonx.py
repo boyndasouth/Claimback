@@ -90,6 +90,9 @@ _circuit = _CircuitBreaker()
 # ── Retry policy ──────────────────────────────────────────────────────────────
 
 _TIMEOUT_SECONDS = 30.0
+# Per-tier overrides. The drafting tier is a reasoning model writing a full
+# letter; under load it ran past 30 s and every retry timed out.
+_TIER_TIMEOUT_SECONDS: dict[str, float] = {"drafting": 120.0}
 
 
 def _is_transient(exc: BaseException) -> bool:
@@ -175,8 +178,10 @@ class WatsonxClient:
             return result
         except RetryError as exc:
             _circuit.record_failure(model_tier)
+            last = exc.last_attempt.exception() if exc.last_attempt else None
             raise RuntimeError(
-                f"watsonx generate failed for tier '{model_tier}' after retries"
+                f"watsonx generate failed for tier '{model_tier}' after retries: "
+                f"{type(last).__name__}: {last}"
             ) from exc
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
@@ -274,7 +279,7 @@ class WatsonxClient:
         async def _attempt() -> tuple[str, int, int]:
             return await asyncio.wait_for(
                 self._call_sdk(model_tier, prompt, **kwargs),
-                timeout=_TIMEOUT_SECONDS,
+                timeout=_TIER_TIMEOUT_SECONDS.get(model_tier, _TIMEOUT_SECONDS),
             )
 
         return await _attempt()

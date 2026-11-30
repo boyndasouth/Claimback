@@ -1,0 +1,37 @@
+{
+  "case_id": "bff30c8d-83ff-3e96-6721-3a7017d50f59",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n919 Nelson Port, Simmonsstad, WY 10549\nMember Services: 1-800-555-3318\nDate: 2026-12-05\nMember ID: MBR05696591\nClaim #: CLM-BFF30C8D\nAlex Harrison\n468 Gonzalez Locks Suite 987, North Courtney, NC 24951\n\u26a0 Notice of Claim Denial\nDear Alex Harrison,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAlex Harrison\nDate of Service\n2026-10-23\nProvider\nDr. Mary Jackson\nFacility / NPI\nCox-Graham Medical Center / 7183440496\nBilled Amount\n$6793.91\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99213\nOffice/outpatient visit established low complexity\nJ06.9\n99394\nProcedure\nJ06.9\n92002\nProcedure\nJ06.9\nReason for Denial\nDenial Reason: Based on the information submitted, this service is not considered medically necessary under Plan guidelines.\nDenial Code (CARC/RARC): CO-57\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-06-03\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-07-18\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n748 Michael Stream, New Jamesmouth, FL 32007\nFax: 1-800-555-8190\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5444 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Michael Evans\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-BFF30C8D | Generated: 2026-12-05",
+  "ground_truth": {
+    "claim_id": "CLM-BFF30C8D",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2026-10-23",
+    "denial_date": "2026-12-05",
+    "cpt_codes": [
+      "99213",
+      "99394",
+      "92002"
+    ],
+    "icd10_codes": [
+      "J06.9"
+    ],
+    "billed_amount": "6793.91",
+    "denial_reason_text": "Based on the information submitted, this service is not considered medically necessary under Plan guidelines.",
+    "denial_reason_code": "CO-57",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "a0859f71-3d4d-4083-b2f8-75f410c03ab2"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-06-03"
+  },
+  "pii_spans": [
+    "468 Gonzalez Locks Suite 987, North Courtney, NC 24951",
+    "7183440496",
+    "Alex Harrison",
+    "Dr. Mary Jackson",
+    "MBR05696591"
+  ]
+}

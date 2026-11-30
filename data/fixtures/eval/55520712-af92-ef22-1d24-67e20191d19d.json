@@ -1,0 +1,37 @@
+{
+  "case_id": "55520712-af92-ef22-1d24-67e20191d19d",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n2925 David Ways Suite 875, West Marie, MS 72607\nMember Services: 1-800-555-6299\nDate: 2025-08-13\nMember ID: MBR84366044\nClaim #: CLM-55520712\nNancy Lee\n562 Austin Trace Apt. 459, New Brianberg, NM 08873\n\u26a0 Notice of Claim Denial\nDear Nancy Lee,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nNancy Lee\nDate of Service\n2025-07-09\nProvider\nDr. John Browning\nFacility / NPI\nGriffin Group Medical Center / 8297514743\nBilled Amount\n$5541.20\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF32.9\n99500\nProcedure\nF32.9\n85025\nComplete blood count with differential\nF32.9\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nDenial Code (CARC/RARC): CO-242\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-02-09\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-10\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nPSC 2218, Box 2315, APO AA 44824\nFax: 1-800-555-3046\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2666 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Greg Jones\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-55520712 | Generated: 2025-08-13",
+  "ground_truth": {
+    "claim_id": "CLM-55520712",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2025-07-09",
+    "denial_date": "2025-08-13",
+    "cpt_codes": [
+      "90837",
+      "99500",
+      "85025"
+    ],
+    "icd10_codes": [
+      "F32.9"
+    ],
+    "billed_amount": "5541.2",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": "CO-242",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "a4d3322a-0e7c-4e95-95b1-05577c54f3ce"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-02-09"
+  },
+  "pii_spans": [
+    "562 Austin Trace Apt. 459, New Brianberg, NM 08873",
+    "8297514743",
+    "Dr. John Browning",
+    "MBR84366044",
+    "Nancy Lee"
+  ]
+}

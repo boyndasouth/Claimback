@@ -1,0 +1,35 @@
+{
+  "case_id": "cebd3b2b-9cfb-bce7-e8f2-c584ccca1e14",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\nUnit 6826 Box 9116, DPO AE 28197\nMember Services: 1-800-555-6179\nDate: 2025-04-13\nMember ID: MBR26460917\nClaim #: CLM-CEBD3B2B\nPatrick Clark\nUnit 9422 Box 6865, DPO AE 55312\n\u26a0 Notice of Claim Denial\nDear Patrick Clark,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nPatrick Clark\nDate of Service\n2025-03-19\nProvider\nDr. Paul Hayes\nFacility / NPI\nJohnson-Weber Medical Center / 2959660487\nBilled Amount\n$1071.48\nPlan Type\nEmployer\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n75571\nCT heart calcium scoring\nI25.10\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-167\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-10-10\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-11-24\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\nPSC 4551, Box 5888, APO AA 30005\nFax: 1-800-555-6830\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9488 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kathleen Marshall\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-CEBD3B2B | Generated: 2025-04-13",
+  "ground_truth": {
+    "claim_id": "CLM-CEBD3B2B",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "IL",
+    "service_date": "2025-03-19",
+    "denial_date": "2025-04-13",
+    "cpt_codes": [
+      "75571"
+    ],
+    "icd10_codes": [
+      "I25.10"
+    ],
+    "billed_amount": "1071.48",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-167",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "cbdad91a-1155-4f74-9cce-92804940dba3"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-10-10"
+  },
+  "pii_spans": [
+    "2959660487",
+    "Dr. Paul Hayes",
+    "MBR26460917",
+    "Patrick Clark",
+    "Unit 9422 Box 6865, DPO AE 55312"
+  ]
+}

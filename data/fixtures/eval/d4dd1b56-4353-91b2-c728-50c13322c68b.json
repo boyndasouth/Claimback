@@ -1,0 +1,36 @@
+{
+  "case_id": "d4dd1b56-4353-91b2-c728-50c13322c68b",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n5598 Allen Harbor, New Patrick, FM 14442\nMember Services: 1-800-555-6193\nDate: 2025-06-26\nMember ID: MBR04145456\nClaim #: CLM-D4DD1B56\nJohn Hicks\n93371 Shelly River, Kevinfort, WV 26977\n\u26a0 Notice of Claim Denial\nDear John Hicks,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJohn Hicks\nDate of Service\n2025-05-13\nProvider\nDr. Patrick Lewis\nFacility / NPI\nRamirez-Obrien Medical Center / 6247554110\nBilled Amount\n$256.46\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK57.30\n71046\nX-ray chest 2 views\nK57.30\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-23\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-02-06\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n23684 Jacobson Mission, South Carloschester, NC 66544\nFax: 1-800-555-1435\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6106 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Carol Hill\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-D4DD1B56 | Generated: 2025-06-26",
+  "ground_truth": {
+    "claim_id": "CLM-D4DD1B56",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2025-05-13",
+    "denial_date": "2025-06-26",
+    "cpt_codes": [
+      "74177",
+      "71046"
+    ],
+    "icd10_codes": [
+      "K57.30"
+    ],
+    "billed_amount": "256.46",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "5efa8205-e3c2-48d9-8f21-c51b30ec1ce4"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-23"
+  },
+  "pii_spans": [
+    "6247554110",
+    "93371 Shelly River, Kevinfort, WV 26977",
+    "Dr. Patrick Lewis",
+    "John Hicks",
+    "MBR04145456"
+  ]
+}

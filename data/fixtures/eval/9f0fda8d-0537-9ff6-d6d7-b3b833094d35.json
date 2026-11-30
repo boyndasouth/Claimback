@@ -1,0 +1,35 @@
+{
+  "case_id": "9f0fda8d-0537-9ff6-d6d7-b3b833094d35",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n165 Parrish Stravenue Apt. 494, Dalehaven, IL 20781\nMember Services: 1-800-555-5999\nDate: 2026-03-31\nMember ID: MBR11836736\nClaim #: CLM-9F0FDA8D\nJody Jacobs\n58514 Lindsay Vista, New Sarahview, AK 24148\n\u26a0 Notice of Claim Denial\nDear Jody Jacobs,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJody Jacobs\nDate of Service\n2026-03-01\nProvider\nDr. Maurice Brooks\nFacility / NPI\nMcdaniel Group Medical Center / 1111615280\nBilled Amount\n$5220.52\nPlan Type\nMarketplace\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nH52.13\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-5\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-09-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-11\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n5022 Jones Streets Apt. 183, Barnesmouth, GA 49004\nFax: 1-800-555-4026\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2926 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Frederick Pugh\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-9F0FDA8D | Generated: 2026-03-31",
+  "ground_truth": {
+    "claim_id": "CLM-9F0FDA8D",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "NY",
+    "service_date": "2026-03-01",
+    "denial_date": "2026-03-31",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "H52.13"
+    ],
+    "billed_amount": "5220.52",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-5",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-09-27"
+  },
+  "pii_spans": [
+    "1111615280",
+    "58514 Lindsay Vista, New Sarahview, AK 24148",
+    "Dr. Maurice Brooks",
+    "Jody Jacobs",
+    "MBR11836736"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "e05fb8bc-8a16-a06c-c958-e75e21d53971",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n42939 Rhodes Plains Suite 621, Brianchester, IN 10464\nMember Services: 1-800-555-2153\nDate: 2026-05-15\nMember ID: MBR87002176\nClaim #: CLM-E05FB8BC\nAnna Gray\n0477 Michael Lane Suite 296, Port Christinebury, VT 10135\n\u26a0 Notice of Claim Denial\nDear Anna Gray,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAnna Gray\nDate of Service\n2026-04-10\nProvider\nDr. Sean Clay\nFacility / NPI\nNelson-Glass Medical Center / 4890250392\nBilled Amount\n$8190.16\nPlan Type\nEmployer\nState\nPA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n93306\nEchocardiography complete with spectral Doppler\nI10\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-242\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-11\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-10\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n2655 Christopher Inlet, Wardview, CT 17868\nFax: 1-800-555-8699\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5075 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jeffrey Hawkins\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-E05FB8BC | Generated: 2026-05-15",
+  "ground_truth": {
+    "claim_id": "CLM-E05FB8BC",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "PA",
+    "service_date": "2026-04-10",
+    "denial_date": "2026-05-15",
+    "cpt_codes": [
+      "93306"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "8190.16",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-242",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "0cfb087c-ab9b-484b-af4d-12903952249d"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-11"
+  },
+  "pii_spans": [
+    "0477 Michael Lane Suite 296, Port Christinebury, VT 10135",
+    "4890250392",
+    "Anna Gray",
+    "Dr. Sean Clay",
+    "MBR87002176"
+  ]
+}

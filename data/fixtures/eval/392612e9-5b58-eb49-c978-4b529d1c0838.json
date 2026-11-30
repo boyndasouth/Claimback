@@ -1,0 +1,37 @@
+{
+  "case_id": "392612e9-5b58-eb49-c978-4b529d1c0838",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n95003 Justin Forges Suite 258, East James, HI 34814\nMember Services: 1-800-555-7349\nDate: 2026-06-21\nMember ID: MBR94652170\nClaim #: CLM-392612E9\nKenneth Mccarty\nPSC 0261, Box 5347, APO AE 48950\n\u26a0 Notice of Claim Denial\nDear Kenneth Mccarty,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nKenneth Mccarty\nDate of Service\n2026-05-13\nProvider\nDr. Cynthia Navarro\nFacility / NPI\nAguirre-Bennett Medical Center / 6205015081\nBilled Amount\n$7840.67\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG20\n97163\nProcedure\nG20\n99350\nProcedure\nG20\nReason for Denial\nDenial Reason: Based on the information submitted, this service is not considered medically necessary under Plan guidelines.\nDenial Code (CARC/RARC): CO-50\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-18\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-07\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n961 Drew Curve, East Amanda, UT 49555\nFax: 1-800-555-7680\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6011 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Jeffrey Fields\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-392612E9 | Generated: 2026-06-21",
+  "ground_truth": {
+    "claim_id": "CLM-392612E9",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2026-05-13",
+    "denial_date": "2026-06-21",
+    "cpt_codes": [
+      "70553",
+      "97163",
+      "99350"
+    ],
+    "icd10_codes": [
+      "G20"
+    ],
+    "billed_amount": "7840.67",
+    "denial_reason_text": "Based on the information submitted, this service is not considered medically necessary under Plan guidelines.",
+    "denial_reason_code": "CO-50",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "07f12158-9f24-49c9-9452-bfe693af3822"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-18"
+  },
+  "pii_spans": [
+    "6205015081",
+    "Dr. Cynthia Navarro",
+    "Kenneth Mccarty",
+    "MBR94652170",
+    "PSC 0261, Box 5347, APO AE 48950"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "369147eb-89a2-688b-12c1-36e019985f15",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n7738 Leon Underpass Apt. 148, Clarencebury, TX 41188\nMember Services: 1-800-555-3826\nDate: 2025-01-27\nMember ID: MBR83561595\nClaim #: CLM-369147EB\nApril Frost\n00379 Stanley Roads, Lake Heather, NM 52884\n\u26a0 Notice of Claim Denial\nDear April Frost,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nApril Frost\nDate of Service\n2024-12-26\nProvider\nDr. Edward Martinez\nFacility / NPI\nOrtega-Gray Medical Center / 2994680443\nBilled Amount\n$6024.56\nPlan Type\nEmployer\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n72148\nMRI lumbar spine without contrast\nX58.XXXA\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nDenial Code (CARC/RARC): CO-18\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-07-26\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-09-09\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n63287 Angela Vista, South Dennismouth, TN 70117\nFax: 1-800-555-7565\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5535 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Linda Dodson DVM\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-369147EB | Generated: 2025-01-27",
+  "ground_truth": {
+    "claim_id": "CLM-369147EB",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "NC",
+    "service_date": "2024-12-26",
+    "denial_date": "2025-01-27",
+    "cpt_codes": [
+      "72148"
+    ],
+    "icd10_codes": [
+      "X58.XXXA"
+    ],
+    "billed_amount": "6024.56",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": "CO-18",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "98e9b7c2-3501-474d-80a1-efb01af4d464"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-07-26"
+  },
+  "pii_spans": [
+    "00379 Stanley Roads, Lake Heather, NM 52884",
+    "2994680443",
+    "April Frost",
+    "Dr. Edward Martinez",
+    "MBR83561595"
+  ]
+}

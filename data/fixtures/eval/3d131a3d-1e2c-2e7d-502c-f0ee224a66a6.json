@@ -1,0 +1,35 @@
+{
+  "case_id": "3d131a3d-1e2c-2e7d-502c-f0ee224a66a6",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n715 Megan Estates Apt. 257, West Frank, KY 47839\nMember Services: 1-800-555-2892\nDate: 2025-05-17\nMember ID: MBR04947873\nClaim #: CLM-3D131A3D\nJames Spencer\n44818 Katie Falls Apt. 928, Moniqueport, KY 90343\n\u26a0 Notice of Claim Denial\nDear James Spencer,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJames Spencer\nDate of Service\n2025-04-25\nProvider\nDr. Maxwell Roberts\nFacility / NPI\nVasquez Ltd Medical Center / 3014719597\nBilled Amount\n$1701.04\nPlan Type\nMarketplace\nState\nIL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nS52.501A\nReason for Denial\nDenial Reason: Modifier is missing or invalid for the submitted procedure.\nDenial Code (CARC/RARC): CO-18\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-11-13\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-12-28\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n89520 April Landing Suite 652, East Ericbury, MP 25197\nFax: 1-800-555-5687\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9293 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kristin Norris\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-3D131A3D | Generated: 2025-05-17",
+  "ground_truth": {
+    "claim_id": "CLM-3D131A3D",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "IL",
+    "service_date": "2025-04-25",
+    "denial_date": "2025-05-17",
+    "cpt_codes": [
+      "80053"
+    ],
+    "icd10_codes": [
+      "S52.501A"
+    ],
+    "billed_amount": "1701.04",
+    "denial_reason_text": "Modifier is missing or invalid for the submitted procedure.",
+    "denial_reason_code": "CO-18",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2025-11-13"
+  },
+  "pii_spans": [
+    "3014719597",
+    "44818 Katie Falls Apt. 928, Moniqueport, KY 90343",
+    "Dr. Maxwell Roberts",
+    "James Spencer",
+    "MBR04947873"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "5fbbf0b1-8083-89c8-657e-01c90da23e5c",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n271 Christina Roads, Powellfort, MS 01112\nMember Services: 1-800-555-7164\nDate: 2025-01-25\nMember ID: MBR17381684\nClaim #: CLM-5FBBF0B1\nLauren Blackburn\n505 Andrew Avenue, East Heather, MI 41407\n\u26a0 Notice of Claim Denial\nDear Lauren Blackburn,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLauren Blackburn\nDate of Service\n2025-01-02\nProvider\nDr. Keith Knox\nFacility / NPI\nThomas-Huffman Medical Center / 2175250074\nBilled Amount\n$2545.44\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nG20\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-97\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-01-25\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-26\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n942 Madison Hills Suite 789, Ryanberg, MA 64749\nFax: 1-800-555-4290\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3194 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Colin Vaughan\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5FBBF0B1 | Generated: 2025-01-25",
+  "ground_truth": {
+    "claim_id": "CLM-5FBBF0B1",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2025-01-02",
+    "denial_date": "2025-01-25",
+    "cpt_codes": [
+      "70553"
+    ],
+    "icd10_codes": [
+      "G20"
+    ],
+    "billed_amount": "2545.44",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-97",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "a4d3322a-0e7c-4e95-95b1-05577c54f3ce"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-01-25"
+  },
+  "pii_spans": [
+    "2175250074",
+    "505 Andrew Avenue, East Heather, MI 41407",
+    "Dr. Keith Knox",
+    "Lauren Blackburn",
+    "MBR17381684"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "69b7c0fa-26c4-32f6-6b35-2f85504e2687",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n175 Ward Points Suite 506, West Michelleborough, OK 75984\nMember Services: 1-800-555-2641\nDate: 2026-10-08\nMember ID: MBR93143866\nClaim #: CLM-69B7C0FA\nJerry Duncan\n5587 Preston Light, Stevenberg, VI 22465\n\u26a0 Notice of Claim Denial\nDear Jerry Duncan,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJerry Duncan\nDate of Service\n2026-09-16\nProvider\nDr. Chad Barry\nFacility / NPI\nHolmes, Le and Floyd Medical Center / 4489061203\nBilled Amount\n$4537.73\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n73721\nMRI joint lower extremity without contrast\nM17.12\n99368\nProcedure\nM17.12\n99502\nProcedure\nM17.12\nReason for Denial\nDenial Reason: The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.\nDenial Code (CARC/RARC): CO-151\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-10-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-12-07\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n9961 Fernando Forks Suite 544, Nelsonmouth, WI 48101\nFax: 1-800-555-7935\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2637 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Kelly Cole\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-69B7C0FA | Generated: 2026-10-08",
+  "ground_truth": {
+    "claim_id": "CLM-69B7C0FA",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2026-09-16",
+    "denial_date": "2026-10-08",
+    "cpt_codes": [
+      "73721",
+      "99368",
+      "99502"
+    ],
+    "icd10_codes": [
+      "M17.12"
+    ],
+    "billed_amount": "4537.73",
+    "denial_reason_text": "The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.",
+    "denial_reason_code": "CO-151",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "52c7417a-83a8-47e5-b033-d7c56846a9e3"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-10-08"
+  },
+  "pii_spans": [
+    "4489061203",
+    "5587 Preston Light, Stevenberg, VI 22465",
+    "Dr. Chad Barry",
+    "Jerry Duncan",
+    "MBR93143866"
+  ]
+}

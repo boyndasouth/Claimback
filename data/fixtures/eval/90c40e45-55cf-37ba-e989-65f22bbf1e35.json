@@ -1,0 +1,36 @@
+{
+  "case_id": "90c40e45-55cf-37ba-e989-65f22bbf1e35",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n6504 Hopkins Isle Apt. 290, West Oscarfort, MS 51408\nMember Services: 1-800-555-5422\nDate: 2026-06-08\nMember ID: MBR51229462\nClaim #: CLM-90C40E45\nStacey Huerta\n655 Russell Junctions Apt. 548, South Juan, CO 59466\n\u26a0 Notice of Claim Denial\nDear Stacey Huerta,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nStacey Huerta\nDate of Service\n2026-04-27\nProvider\nDr. Rebecca Smith\nFacility / NPI\nButler, Jackson and York Medical Center / 3848075203\nBilled Amount\n$1131.58\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99214\nOffice/outpatient visit established moderate complexity\nI10\n97162\nProcedure\nI10\nReason for Denial\nDenial Reason: Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.\nDenial Code (CARC/RARC): CO-242\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-05\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-19\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\nPSC 1581, Box 0213, APO AE 23714\nFax: 1-800-555-8590\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-5446 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Christian Solis\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-90C40E45 | Generated: 2026-06-08",
+  "ground_truth": {
+    "claim_id": "CLM-90C40E45",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2026-04-27",
+    "denial_date": "2026-06-08",
+    "cpt_codes": [
+      "99214",
+      "97162"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "1131.58",
+    "denial_reason_text": "Out-of-network provider \u2014 member did not obtain required referral for out-of-network care.",
+    "denial_reason_code": "CO-242",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "3833221c-9cfe-4940-b5b3-61df289f6213"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-05"
+  },
+  "pii_spans": [
+    "3848075203",
+    "655 Russell Junctions Apt. 548, South Juan, CO 59466",
+    "Dr. Rebecca Smith",
+    "MBR51229462",
+    "Stacey Huerta"
+  ]
+}

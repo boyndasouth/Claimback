@@ -1,0 +1,35 @@
+{
+  "case_id": "601bfbcb-f0ee-bcce-8d93-e14a5b167158",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n72006 Hernandez Isle Suite 908, Mendozafurt, PR 95890\nMember Services: 1-800-555-4996\nDate: 2026-11-11\nMember ID: MBR14066504\nClaim #: CLM-601BFBCB\nPatricia Scott\n306 Martinez Plain, Mathewport, MO 07735\n\u26a0 Notice of Claim Denial\nDear Patricia Scott,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nPatricia Scott\nDate of Service\n2026-10-24\nProvider\nDr. Cassandra Vasquez\nFacility / NPI\nFernandez Group Medical Center / 3917410119\nBilled Amount\n$1437.75\nPlan Type\nEmployer\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nK92.1\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-05-10\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n8517 Holland Fall, South Donnaport, UT 51632\nFax: 1-800-555-3059\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8648 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Lydia Howard\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-601BFBCB | Generated: 2026-11-11",
+  "ground_truth": {
+    "claim_id": "CLM-601BFBCB",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "OH",
+    "service_date": "2026-10-24",
+    "denial_date": "2026-11-11",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "K92.1"
+    ],
+    "billed_amount": "1437.75",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "32407c5b-db51-4a9b-bff8-6bbe461242ea"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-05-10"
+  },
+  "pii_spans": [
+    "306 Martinez Plain, Mathewport, MO 07735",
+    "3917410119",
+    "Dr. Cassandra Vasquez",
+    "MBR14066504",
+    "Patricia Scott"
+  ]
+}

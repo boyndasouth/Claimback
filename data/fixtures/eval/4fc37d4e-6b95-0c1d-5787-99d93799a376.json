@@ -1,0 +1,36 @@
+{
+  "case_id": "4fc37d4e-6b95-0c1d-5787-99d93799a376",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n832 Wood Well Apt. 273, Davidland, MH 04549\nMember Services: 1-800-555-1142\nDate: 2026-09-11\nMember ID: MBR64085721\nClaim #: CLM-4FC37D4E\nBrooke Marks\n3973 Teresa Parkway Apt. 952, South Jennifer, CA 01403\n\u26a0 Notice of Claim Denial\nDear Brooke Marks,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nBrooke Marks\nDate of Service\n2026-08-25\nProvider\nDr. Lisa Taylor\nFacility / NPI\nGordon, Miller and Duncan Medical Center / 6059329715\nBilled Amount\n$746.06\nPlan Type\nMarketplace\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nN18.3\n99425\nProcedure\nN18.3\nReason for Denial\nDenial Reason: Prior authorization was denied; service performed without an approved authorization.\nDenial Code (CARC/RARC): CO-197\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-01-09\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-02-08\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n761 Rosario Stravenue Apt. 980, Castilloton, LA 52719\nFax: 1-800-555-9140\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7595 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Molly Williams\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-4FC37D4E | Generated: 2026-09-11",
+  "ground_truth": {
+    "claim_id": "CLM-4FC37D4E",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "GA",
+    "service_date": "2026-08-25",
+    "denial_date": "2026-09-11",
+    "cpt_codes": [
+      "80053",
+      "99425"
+    ],
+    "icd10_codes": [
+      "N18.3"
+    ],
+    "billed_amount": "746.06",
+    "denial_reason_text": "Prior authorization was denied; service performed without an approved authorization.",
+    "denial_reason_code": "CO-197",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "317801fe-12ba-4a0c-93fa-6f977bd8eff9"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-01-09"
+  },
+  "pii_spans": [
+    "3973 Teresa Parkway Apt. 952, South Jennifer, CA 01403",
+    "6059329715",
+    "Brooke Marks",
+    "Dr. Lisa Taylor",
+    "MBR64085721"
+  ]
+}

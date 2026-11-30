@@ -1,0 +1,35 @@
+{
+  "case_id": "a3596667-9971-4b2b-f353-3e8a3781d306",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n8332 Becker Walks, Alyssahaven, OR 80777\nMember Services: 1-800-555-6126\nDate: 2025-10-15\nMember ID: MBR65725659\nClaim #: CLM-A3596667\nJonathan Barrett\nPSC 3607, Box 9848, APO AA 06335\n\u26a0 Notice of Claim Denial\nDear Jonathan Barrett,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJonathan Barrett\nDate of Service\n2025-09-20\nProvider\nDr. Dr. Charles Henson\nFacility / NPI\nHunt Group Medical Center / 4326005595\nBilled Amount\n$2609.65\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n74177\nCT abdomen and pelvis with contrast\nI21.9\nReason for Denial\nDenial Reason: Duplicate claim or service already adjudicated for the same date of service.\nDenial Code (CARC/RARC): CO-11\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-02-12\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-03-29\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n9176 Sloan Rest, West Mary, IN 59387\nFax: 1-800-555-8325\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8543 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Steven Phelps\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-A3596667 | Generated: 2025-10-15",
+  "ground_truth": {
+    "claim_id": "CLM-A3596667",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2025-09-20",
+    "denial_date": "2025-10-15",
+    "cpt_codes": [
+      "74177"
+    ],
+    "icd10_codes": [
+      "I21.9"
+    ],
+    "billed_amount": "2609.65",
+    "denial_reason_text": "Duplicate claim or service already adjudicated for the same date of service.",
+    "denial_reason_code": "CO-11",
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "2f2a0653-c404-406c-a317-7f7b45513e26"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-02-12"
+  },
+  "pii_spans": [
+    "4326005595",
+    "Dr. Dr. Charles Henson",
+    "Jonathan Barrett",
+    "MBR65725659",
+    "PSC 3607, Box 9848, APO AA 06335"
+  ]
+}

@@ -279,3 +279,56 @@ class TestPolicyRetrieverSources:
         clause_ids = {c.clause_id for c in result.output}
         source_ids = {s.clause_id for s in result.sources}
         assert clause_ids == source_ids
+
+
+class TestPolicyScoping:
+    def test_policy_source_file_slug(self) -> None:
+        from agents.policy_retriever import policy_source_file
+
+        assert policy_source_file("BluePeak Health", "employer") == "bluepeak_health_employer.html"
+        assert (
+            policy_source_file("Meridian Insurance Group", "marketplace")
+            == "meridian_insurance_group_marketplace.html"
+        )
+        assert policy_source_file("  ", "employer") is None
+
+    async def _run_with_results(self, batches: list[list[tuple]]) -> tuple[list, AsyncMock]:
+        from agents.policy_retriever import PolicyRetriever
+
+        mock_client = MagicMock()
+        mock_client.embed = AsyncMock(return_value=[[0.1] * 768])
+        results = []
+        for rows in batches:
+            r = MagicMock()
+            r.fetchall.return_value = rows
+            results.append(r)
+        mock_db_session = MagicMock()
+        mock_db_session.execute = AsyncMock(side_effect=results)
+
+        class _FakeAsyncCtx:
+            async def __aenter__(self) -> MagicMock:
+                return mock_db_session
+
+            async def __aexit__(self, *a: object) -> bool:
+                return False
+
+        with (
+            patch("agents.policy_retriever.get_client", return_value=mock_client),
+            patch("agents.policy_retriever.AsyncSessionFactory", return_value=_FakeAsyncCtx()),
+        ):
+            result = await PolicyRetriever().run(_claim(), _make_ctx())
+        return result.output, mock_db_session.execute
+
+    async def test_query_scoped_to_claim_policy(self) -> None:
+        output, execute = await self._run_with_results([_make_fake_rows(2)])
+        assert len(output) == 2
+        assert execute.await_count == 1
+        params = execute.await_args_list[0].args[1]
+        assert params["source_file"] == "unitedhealth_employer.html"
+
+    async def test_falls_back_to_all_policies_when_scope_empty(self) -> None:
+        output, execute = await self._run_with_results([[], _make_fake_rows(3)])
+        assert len(output) == 3
+        assert execute.await_count == 2
+        # params dict is mutated in place for the retry; second call is unscoped
+        assert execute.await_args_list[1].args[1]["source_file"] is None

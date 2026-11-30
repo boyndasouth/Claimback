@@ -1,0 +1,35 @@
+{
+  "case_id": "5683ede0-17d5-b563-fa60-ede1e5eb772d",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n8263 Jennifer Fords, Hallshire, WY 72933\nMember Services: 1-800-555-6207\nDate: 2026-05-01\nMember ID: MBR88814311\nClaim #: CLM-5683EDE0\nSteven Phillips\n1536 Clark Mission Apt. 529, West Sherry, AL 66010\n\u26a0 Notice of Claim Denial\nDear Steven Phillips,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSteven Phillips\nDate of Service\n2026-04-07\nProvider\nDr. Gary Turner\nFacility / NPI\nBruce, Lee and Munoz Medical Center / 2840445669\nBilled Amount\n$2914.64\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n72148\nMRI lumbar spine without contrast\nM54.50\nReason for Denial\nDenial Reason: Coverage for this service has been exhausted for the current benefit period.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-10-28\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-11-17\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\n3666 Nguyen Brooks Apt. 225, Bairdborough, MO 08851\nFax: 1-800-555-6153\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8103 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Chelsea Rodriguez\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-5683EDE0 | Generated: 2026-05-01",
+  "ground_truth": {
+    "claim_id": "CLM-5683EDE0",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2026-04-07",
+    "denial_date": "2026-05-01",
+    "cpt_codes": [
+      "72148"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "2914.64",
+    "denial_reason_text": "Coverage for this service has been exhausted for the current benefit period.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "e70c9917-434e-4178-94f5-ec647f27f4c6"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-10-28"
+  },
+  "pii_spans": [
+    "1536 Clark Mission Apt. 529, West Sherry, AL 66010",
+    "2840445669",
+    "Dr. Gary Turner",
+    "MBR88814311",
+    "Steven Phillips"
+  ]
+}

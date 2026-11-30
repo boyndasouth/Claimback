@@ -1,0 +1,35 @@
+{
+  "case_id": "cafbc4fe-531f-04af-b93c-92d513c37b5d",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n715 Brown Lakes Suite 082, East Theresaville, DE 72651\nMember Services: 1-800-555-6140\nDate: 2026-07-28\nMember ID: MBR32020326\nClaim #: CLM-CAFBC4FE\nJanice Williams\n4768 Tammy Parkways, South Lori, FM 67466\n\u26a0 Notice of Claim Denial\nDear Janice Williams,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Advantage HMO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJanice Williams\nDate of Service\n2026-06-25\nProvider\nDr. Sean Arellano\nFacility / NPI\nHayes-Lewis Medical Center / 9487148552\nBilled Amount\n$6899.65\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n85025\nComplete blood count with differential\nI10\nReason for Denial\nDenial Reason: The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.\nDenial Code (CARC/RARC): CO-151\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-11-25\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-12-25\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n35892 Lauren Lake, Lake Stacey, NC 22357\nFax: 1-800-555-5063\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-3866 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Brett Martin\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-CAFBC4FE | Generated: 2026-07-28",
+  "ground_truth": {
+    "claim_id": "CLM-CAFBC4FE",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-06-25",
+    "denial_date": "2026-07-28",
+    "cpt_codes": [
+      "85025"
+    ],
+    "icd10_codes": [
+      "I10"
+    ],
+    "billed_amount": "6899.65",
+    "denial_reason_text": "The requested service is not supported by nationally recognized clinical guidelines for the submitted diagnosis.",
+    "denial_reason_code": "CO-151",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "07f12158-9f24-49c9-9452-bfe693af3822"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-11-25"
+  },
+  "pii_spans": [
+    "4768 Tammy Parkways, South Lori, FM 67466",
+    "9487148552",
+    "Dr. Sean Arellano",
+    "Janice Williams",
+    "MBR32020326"
+  ]
+}

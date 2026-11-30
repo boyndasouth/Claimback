@@ -1,0 +1,36 @@
+{
+  "case_id": "e4347d51-c158-1092-f335-cba3513a7052",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n69594 Johnson Village, Hillshire, VI 90390\nMember Services: 1-800-555-9168\nDate: 2026-02-19\nMember ID: MBR21969379\nClaim #: CLM-E4347D51\nMichael White\n743 Robinson Field, Ericaberg, SC 13236\n\u26a0 Notice of Claim Denial\nDear Michael White,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Total Care PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMichael White\nDate of Service\n2026-01-08\nProvider\nDr. Stephanie Marshall\nFacility / NPI\nByrd-Moore Medical Center / 7594647436\nBilled Amount\n$7162.86\nPlan Type\nEmployer\nState\nGA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n80053\nComprehensive metabolic panel\nE11.9\n99233\nProcedure\nE11.9\nReason for Denial\nDenial Reason: The requested service is not a covered benefit under the member's current plan.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-06-19\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-07-19\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nPSC 0470, Box 9521, APO AA 43324\nFax: 1-800-555-6445\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-7725 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Casey Anderson\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-E4347D51 | Generated: 2026-02-19",
+  "ground_truth": {
+    "claim_id": "CLM-E4347D51",
+    "payer": "Summit Care Insurance",
+    "plan_type": "employer",
+    "state": "GA",
+    "service_date": "2026-01-08",
+    "denial_date": "2026-02-19",
+    "cpt_codes": [
+      "80053",
+      "99233"
+    ],
+    "icd10_codes": [
+      "E11.9"
+    ],
+    "billed_amount": "7162.86",
+    "denial_reason_text": "The requested service is not a covered benefit under the member's current plan.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "2ee00328-3b8e-412a-8c82-a7c5529f8737"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-06-19"
+  },
+  "pii_spans": [
+    "743 Robinson Field, Ericaberg, SC 13236",
+    "7594647436",
+    "Dr. Stephanie Marshall",
+    "MBR21969379",
+    "Michael White"
+  ]
+}

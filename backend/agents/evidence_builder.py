@@ -82,7 +82,9 @@ class EvidenceBuilder:
         generated_text, tokens_in, tokens_out = await client.generate(
             model_tier="routing",
             prompt=prompt,
-            max_new_tokens=512,
+            # 7 items with rationales ran past 512 tokens; the truncated JSON
+            # then parsed as a single item and failed on missing "items".
+            max_new_tokens=1200,
         )
 
         # ── Parse response ────────────────────────────────────────────────────

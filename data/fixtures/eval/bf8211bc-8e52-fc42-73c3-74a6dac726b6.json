@@ -1,0 +1,35 @@
+{
+  "case_id": "bf8211bc-8e52-fc42-73c3-74a6dac726b6",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n837 David Place, North Joshua, IL 32651\nMember Services: 1-800-555-8296\nDate: 2025-10-29\nMember ID: MBR67922877\nClaim #: CLM-BF8211BC\nMr. Jesse Morgan\n89569 Travis Brooks Suite 626, Port Allisonfurt, KS 12431\n\u26a0 Notice of Claim Denial\nDear Mr. Jesse Morgan,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMr. Jesse Morgan\nDate of Service\n2025-10-12\nProvider\nDr. David Foster\nFacility / NPI\nWilliams, Santiago and Ramos Medical Center / 4120948181\nBilled Amount\n$7027.67\nPlan Type\nMarketplace\nState\nNC\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n70553\nMRI Brain with and without contrast\nE11.65\nReason for Denial\nDenial Reason: The submitted procedure code is not compatible with the submitted diagnosis code.\nNote: A discrepancy was identified between the submitted procedure code(s) and the\nsupporting diagnosis code(s). Please review for potential coding correction.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-04-27\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-06-11\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n242 Jonathan Corners, West Stephanie, TX 22677\nFax: 1-800-555-7070\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6044 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Tyrone White\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-BF8211BC | Generated: 2025-10-29",
+  "ground_truth": {
+    "claim_id": "CLM-BF8211BC",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "NC",
+    "service_date": "2025-10-12",
+    "denial_date": "2025-10-29",
+    "cpt_codes": [
+      "70553"
+    ],
+    "icd10_codes": [
+      "E11.65"
+    ],
+    "billed_amount": "7027.67",
+    "denial_reason_text": "The submitted procedure code is not compatible with the submitted diagnosis code.",
+    "denial_reason_code": null,
+    "category": "coding_error",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": true,
+    "expected_deadline": "2026-04-27"
+  },
+  "pii_spans": [
+    "4120948181",
+    "89569 Travis Brooks Suite 626, Port Allisonfurt, KS 12431",
+    "Dr. David Foster",
+    "MBR67922877",
+    "Mr. Jesse Morgan"
+  ]
+}

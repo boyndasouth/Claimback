@@ -1,0 +1,37 @@
+{
+  "case_id": "3d4196fe-963a-8617-bdab-07e79d9d028e",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n3564 Bolton Mountain, West Christopherberg, AR 35432\nMember Services: 1-800-555-5464\nDate: 2025-02-26\nMember ID: MBR94484631\nClaim #: CLM-3D4196FE\nDavid Duran\n723 Roth Village, North Theresabury, MS 58560\n\u26a0 Notice of Claim Denial\nDear David Duran,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nDavid Duran\nDate of Service\n2025-01-22\nProvider\nDr. Michael Vasquez\nFacility / NPI\nSmith-Williams Medical Center / 8021442703\nBilled Amount\n$193.27\nPlan Type\nEmployer\nState\nFL\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n90837\nPsychotherapy 60 minutes\nF32.9\n93460\nProcedure\nF32.9\n96133\nProcedure\nF32.9\nReason for Denial\nDenial Reason: This service falls under a plan exclusion as described in the Evidence of Coverage.\nDenial Code (CARC/RARC): CO-45\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 365 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-02-26\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-04-27\n\u23f1 Expedited review may be available if your condition is urgent.\nExpedited decision within 3 business days of request.\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n71837 Maldonado Inlet, Ericton, WA 72535\nFax: 1-800-555-9751\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-6524 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Dawn Little\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-3D4196FE | Generated: 2025-02-26",
+  "ground_truth": {
+    "claim_id": "CLM-3D4196FE",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "FL",
+    "service_date": "2025-01-22",
+    "denial_date": "2025-02-26",
+    "cpt_codes": [
+      "90837",
+      "93460",
+      "96133"
+    ],
+    "icd10_codes": [
+      "F32.9"
+    ],
+    "billed_amount": "193.27",
+    "denial_reason_text": "This service falls under a plan exclusion as described in the Evidence of Coverage.",
+    "denial_reason_code": "CO-45",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "91210978-e1d8-40d4-83c5-5588ebe0e081"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-02-26"
+  },
+  "pii_spans": [
+    "723 Roth Village, North Theresabury, MS 58560",
+    "8021442703",
+    "David Duran",
+    "Dr. Michael Vasquez",
+    "MBR94484631"
+  ]
+}

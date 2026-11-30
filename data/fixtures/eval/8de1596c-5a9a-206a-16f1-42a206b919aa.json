@@ -1,0 +1,37 @@
+{
+  "case_id": "8de1596c-5a9a-206a-16f1-42a206b919aa",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n032 Gerald Causeway Suite 179, Port Brittany, GU 14438\nMember Services: 1-800-555-9002\nDate: 2025-02-24\nMember ID: MBR03093761\nClaim #: CLM-8DE1596C\nJessica Lopez\n36565 Theresa Ports, West Mary, WY 28449\n\u26a0 Notice of Claim Denial\nDear Jessica Lopez,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Bronze Choice plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nJessica Lopez\nDate of Service\n2025-01-26\nProvider\nDr. Anthony French\nFacility / NPI\nSullivan and Sons Medical Center / 8782931027\nBilled Amount\n$1565.34\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM54.50\n97116\nProcedure\nM54.50\n99416\nProcedure\nM54.50\nReason for Denial\nDenial Reason: Required documentation was not submitted with the claim.\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-06-24\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2025-08-08\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n1142 Jackson Land, South John, OR 05835\nFax: 1-800-555-3750\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-9339 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Richard Chen\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8DE1596C | Generated: 2025-02-24",
+  "ground_truth": {
+    "claim_id": "CLM-8DE1596C",
+    "payer": "Nexus Health Partners",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2025-01-26",
+    "denial_date": "2025-02-24",
+    "cpt_codes": [
+      "97161",
+      "97116",
+      "99416"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "1565.34",
+    "denial_reason_text": "Required documentation was not submitted with the claim.",
+    "denial_reason_code": null,
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "87b638db-23fa-4a97-aa23-e677087b9482"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-06-24"
+  },
+  "pii_spans": [
+    "36565 Theresa Ports, West Mary, WY 28449",
+    "8782931027",
+    "Dr. Anthony French",
+    "Jessica Lopez",
+    "MBR03093761"
+  ]
+}

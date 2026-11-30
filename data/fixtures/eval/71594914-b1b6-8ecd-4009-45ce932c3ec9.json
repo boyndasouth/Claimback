@@ -1,0 +1,36 @@
+{
+  "case_id": "71594914-b1b6-8ecd-4009-45ce932c3ec9",
+  "denial_text": "Notice of Claim Denial \u2014 Summit Care Insurance\nSummit Care Insurance\n41662 Atkins Club, New Jenniferchester, AK 02433\nMember Services: 1-800-555-6465\nDate: 2025-08-22\nMember ID: MBR08358328\nClaim #: CLM-71594914\nPamela Tran\n96394 Coleman Summit, West Joshuaborough, CT 35139\n\u26a0 Notice of Claim Denial\nDear Pamela Tran,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Summit Platinum Select plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nPamela Tran\nDate of Service\n2025-08-07\nProvider\nDr. Juan Wright\nFacility / NPI\nJohnson Inc Medical Center / 8186702440\nBilled Amount\n$714.08\nPlan Type\nMarketplace\nState\nOH\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n72148\nMRI lumbar spine without contrast\nM54.51\n99284\nProcedure\nM54.51\nReason for Denial\nDenial Reason: The requested service is not a covered benefit under the member's current plan.\nDenial Code (CARC/RARC): CO-253\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-02-18\nTo submit an appeal, please send a written request to:\nSummit Care Insurance \u2014 Appeals Department\nUnit 9764 Box 6136, DPO AP 37012\nFax: 1-800-555-7381\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-4455 or visit\nsummitcareinsurance.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Dr. Joseph Sanchez\nClinical Review Department\nSummit Care Insurance\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-71594914 | Generated: 2025-08-22",
+  "ground_truth": {
+    "claim_id": "CLM-71594914",
+    "payer": "Summit Care Insurance",
+    "plan_type": "marketplace",
+    "state": "OH",
+    "service_date": "2025-08-07",
+    "denial_date": "2025-08-22",
+    "cpt_codes": [
+      "72148",
+      "99284"
+    ],
+    "icd10_codes": [
+      "M54.51"
+    ],
+    "billed_amount": "714.08",
+    "denial_reason_text": "The requested service is not a covered benefit under the member's current plan.",
+    "denial_reason_code": "CO-253",
+    "category": "not_covered_benefit",
+    "gold_section": "Section 4: Exclusions and Limitations",
+    "gold_clause_ids": [
+      "e70c9917-434e-4178-94f5-ec647f27f4c6"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-02-18"
+  },
+  "pii_spans": [
+    "8186702440",
+    "96394 Coleman Summit, West Joshuaborough, CT 35139",
+    "Dr. Juan Wright",
+    "MBR08358328",
+    "Pamela Tran"
+  ]
+}

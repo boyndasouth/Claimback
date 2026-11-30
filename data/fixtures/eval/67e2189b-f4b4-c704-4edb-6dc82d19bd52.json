@@ -1,0 +1,35 @@
+{
+  "case_id": "67e2189b-f4b4-c704-4edb-6dc82d19bd52",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n7876 Taylor Course Suite 588, West Crystalview, VI 38373\nMember Services: 1-800-555-1711\nDate: 2025-08-16\nMember ID: MBR56793279\nClaim #: CLM-67E2189B\nAlyssa Powers\n5393 Compton Fields, Zacharychester, KY 35092\n\u26a0 Notice of Claim Denial\nDear Alyssa Powers,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Silver Marketplace plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nAlyssa Powers\nDate of Service\n2025-07-28\nProvider\nDr. Raymond Reynolds\nFacility / NPI\nButler PLC Medical Center / 1205464754\nBilled Amount\n$1309.95\nPlan Type\nMarketplace\nState\nTX\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n92012\nOphthalmological services established patient\nH26.009\nReason for Denial\nDenial Reason: Clinical documentation does not support the medical necessity of the requested procedure.\nDenial Code (CARC/RARC): CO-50\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 120 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2025-12-14\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2026-01-28\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n243 Marquez Plaza, Jamesmouth, OR 68673\nFax: 1-800-555-1972\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8267 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Nathaniel Walter\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-67E2189B | Generated: 2025-08-16",
+  "ground_truth": {
+    "claim_id": "CLM-67E2189B",
+    "payer": "BluePeak Health",
+    "plan_type": "marketplace",
+    "state": "TX",
+    "service_date": "2025-07-28",
+    "denial_date": "2025-08-16",
+    "cpt_codes": [
+      "92012"
+    ],
+    "icd10_codes": [
+      "H26.009"
+    ],
+    "billed_amount": "1309.95",
+    "denial_reason_text": "Clinical documentation does not support the medical necessity of the requested procedure.",
+    "denial_reason_code": "CO-50",
+    "category": "medical_necessity",
+    "gold_section": "Section 5: Medical Necessity Criteria",
+    "gold_clause_ids": [
+      "1494fc2f-d090-4082-837d-c73dbbcf02e8"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2025-12-14"
+  },
+  "pii_spans": [
+    "1205464754",
+    "5393 Compton Fields, Zacharychester, KY 35092",
+    "Alyssa Powers",
+    "Dr. Raymond Reynolds",
+    "MBR56793279"
+  ]
+}

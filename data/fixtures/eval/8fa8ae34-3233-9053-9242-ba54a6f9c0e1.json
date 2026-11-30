@@ -1,0 +1,35 @@
+{
+  "case_id": "8fa8ae34-3233-9053-9242-ba54a6f9c0e1",
+  "denial_text": "Notice of Claim Denial \u2014 Meridian Insurance Group\nMeridian Insurance Group\n417 Obrien Ways Suite 091, New Codybury, MN 76538\nMember Services: 1-800-555-8275\nDate: 2026-10-22\nMember ID: MBR43811995\nClaim #: CLM-8FA8AE34\nSharon Freeman\n0577 Shelby Via Suite 039, North Crystal, MA 13451\n\u26a0 Notice of Claim Denial\nDear Sharon Freeman,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Meridian Gold Exchange plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nSharon Freeman\nDate of Service\n2026-10-03\nProvider\nDr. Diana Ramsey\nFacility / NPI\nConway-Bowman Medical Center / 5645101739\nBilled Amount\n$3603.41\nPlan Type\nMarketplace\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n99213\nOffice/outpatient visit established low complexity\nJ06.9\nReason for Denial\nDenial Reason: Claim was received after the timely filing deadline.\nDenial Code (CARC/RARC): CO-170\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-04-20\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-05-10\nTo submit an appeal, please send a written request to:\nMeridian Insurance Group \u2014 Appeals Department\n74555 Joshua Tunnel Apt. 574, East Angela, VI 72233\nFax: 1-800-555-3167\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8417 or visit\nmeridianinsurancegroup.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Natalie Mullins\nClinical Review Department\nMeridian Insurance Group\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-8FA8AE34 | Generated: 2026-10-22",
+  "ground_truth": {
+    "claim_id": "CLM-8FA8AE34",
+    "payer": "Meridian Insurance Group",
+    "plan_type": "marketplace",
+    "state": "WA",
+    "service_date": "2026-10-03",
+    "denial_date": "2026-10-22",
+    "cpt_codes": [
+      "99213"
+    ],
+    "icd10_codes": [
+      "J06.9"
+    ],
+    "billed_amount": "3603.41",
+    "denial_reason_text": "Claim was received after the timely filing deadline.",
+    "denial_reason_code": "CO-170",
+    "category": "administrative",
+    "gold_section": "Section 8: Claims Submission",
+    "gold_clause_ids": [
+      "5bd2d1fc-666d-4203-b185-a581dd6f6cc0"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-04-20"
+  },
+  "pii_spans": [
+    "0577 Shelby Via Suite 039, North Crystal, MA 13451",
+    "5645101739",
+    "Dr. Diana Ramsey",
+    "MBR43811995",
+    "Sharon Freeman"
+  ]
+}

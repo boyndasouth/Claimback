@@ -1,0 +1,35 @@
+{
+  "case_id": "e1886146-fc40-a3d4-e5eb-45497e0a04c2",
+  "denial_text": "Notice of Claim Denial \u2014 Nexus Health Partners\nNexus Health Partners\n459 Villa Points Apt. 192, Lake Javierburgh, KS 74381\nMember Services: 1-800-555-5232\nDate: 2026-06-21\nMember ID: MBR35228705\nClaim #: CLM-E1886146\nLarry Kennedy\n9994 Clark Alley Apt. 319, East Fred, VI 00533\n\u26a0 Notice of Claim Denial\nDear Larry Kennedy,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your Nexus Flex HDHP plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nLarry Kennedy\nDate of Service\n2026-05-30\nProvider\nDr. Cody Benson\nFacility / NPI\nEllis, Davis and Weber Medical Center / 9215835034\nBilled Amount\n$6823.90\nPlan Type\nEmployer\nState\nWA\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n97161\nPhysical therapy evaluation low complexity\nM54.50\nReason for Denial\nDenial Reason: The service was rendered without required pre-service approval from the Plan.\nDenial Code (CARC/RARC): CO-198\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2026-12-18\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-01-07\nTo submit an appeal, please send a written request to:\nNexus Health Partners \u2014 Appeals Department\n87675 Mason Crest, New Phillip, WI 51033\nFax: 1-800-555-1956\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-2037 or visit\nnexushealthpartners.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Heather Roberson\nClinical Review Department\nNexus Health Partners\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-E1886146 | Generated: 2026-06-21",
+  "ground_truth": {
+    "claim_id": "CLM-E1886146",
+    "payer": "Nexus Health Partners",
+    "plan_type": "employer",
+    "state": "WA",
+    "service_date": "2026-05-30",
+    "denial_date": "2026-06-21",
+    "cpt_codes": [
+      "97161"
+    ],
+    "icd10_codes": [
+      "M54.50"
+    ],
+    "billed_amount": "6823.9",
+    "denial_reason_text": "The service was rendered without required pre-service approval from the Plan.",
+    "denial_reason_code": "CO-198",
+    "category": "prior_authorization",
+    "gold_section": "Section 3: Prior Authorization Requirements",
+    "gold_clause_ids": [
+      "d200ca39-2d0e-414e-a130-9851d9636e77"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2026-12-18"
+  },
+  "pii_spans": [
+    "9215835034",
+    "9994 Clark Alley Apt. 319, East Fred, VI 00533",
+    "Dr. Cody Benson",
+    "Larry Kennedy",
+    "MBR35228705"
+  ]
+}

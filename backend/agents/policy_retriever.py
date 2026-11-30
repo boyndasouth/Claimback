@@ -10,6 +10,7 @@ Output: list[PolicyClause]  — top-k clauses with RRF scores
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any
 
 from sqlalchemy import text as sa_text
@@ -38,6 +39,7 @@ WITH
       (1 - (embedding <=> CAST(:query_vec AS vector))) AS vec_score,
       RANK() OVER (ORDER BY embedding <=> CAST(:query_vec AS vector)) AS rk
     FROM chunks
+    WHERE (CAST(:source_file AS text) IS NULL OR metadata->>'source_file' = :source_file)
     ORDER BY embedding <=> CAST(:query_vec AS vector)
     LIMIT :k_ann
   ),
@@ -48,6 +50,7 @@ WITH
       RANK() OVER (ORDER BY ts_rank_cd(ts_text, query) DESC) AS rk
     FROM chunks, plainto_tsquery('english', :query_text) query
     WHERE ts_text @@ query
+      AND (CAST(:source_file AS text) IS NULL OR metadata->>'source_file' = :source_file)
     ORDER BY fts_score DESC
     LIMIT :k_fts
   ),
@@ -84,6 +87,18 @@ def _build_query_string(claim: ExtractedClaim) -> str:
     return " ".join(parts)
 
 
+def policy_source_file(payer: str, plan_type: str) -> str | None:
+    """Policy file the claim is governed by, as stored in chunk metadata.
+
+    Ingest names each policy ``<payer_slug>_<plan_type>.html`` (e.g.
+    ``bluepeak_health_employer.html``). Returns None when the payer is blank.
+    """
+    slug = re.sub(r"[^a-z0-9]+", "_", payer.lower()).strip("_")
+    if not slug:
+        return None
+    return f"{slug}_{plan_type}.html"
+
+
 def _vec_to_pg(vec: list[float]) -> str:
     """Format a float list as a Postgres vector literal string."""
     return "[" + ",".join(f"{v:.8f}" for v in vec) + "]"
@@ -107,19 +122,27 @@ class PolicyRetriever:
         query_vec = vectors[0]
         vec_literal = _vec_to_pg(query_vec)
 
+        params: dict[str, Any] = {
+            "query_vec": vec_literal,
+            "query_text": query_text,
+            "k_ann": _K_ANN,
+            "k_fts": _K_FTS,
+            "rrf_k": _RRF_K,
+            "top_k": _TOP_K,
+            "source_file": policy_source_file(input.payer, input.plan_type),
+        }
         async with AsyncSessionFactory() as session:
-            rows = await session.execute(
-                sa_text(_HYBRID_SQL),
-                {
-                    "query_vec": vec_literal,
-                    "query_text": query_text,
-                    "k_ann": _K_ANN,
-                    "k_fts": _K_FTS,
-                    "rrf_k": _RRF_K,
-                    "top_k": _TOP_K,
-                },
-            )
+            rows = await session.execute(sa_text(_HYBRID_SQL), params)
             result_rows: list[Any] = list(rows.fetchall())
+            if not result_rows and params["source_file"] is not None:
+                # No ingested policy for this payer/plan — search every policy.
+                logger.info(
+                    "No chunks for %s; retrieving across all policies",
+                    params["source_file"],
+                )
+                params["source_file"] = None
+                rows = await session.execute(sa_text(_HYBRID_SQL), params)
+                result_rows = list(rows.fetchall())
 
         clauses: list[PolicyClause] = []
         for row in result_rows:

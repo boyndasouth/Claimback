@@ -1,0 +1,36 @@
+{
+  "case_id": "21df5609-e959-137f-795e-6f2b02472360",
+  "denial_text": "Notice of Claim Denial \u2014 BluePeak Health\nBluePeak Health\n164 Jennifer Ways Apt. 271, Marisaside, VI 61685\nMember Services: 1-800-555-3912\nDate: 2026-11-09\nMember ID: MBR20918435\nClaim #: CLM-21DF5609\nMolly Barron\n78333 Karen Shoals Apt. 160, West Raven, WI 37248\n\u26a0 Notice of Claim Denial\nDear Molly Barron,\nWe have reviewed the claim referenced above and have made a determination regarding\ncoverage under your BluePeak Select PPO plan. After careful review,\nwe are unable to authorize payment for the services described below.\nClaim Summary\nField\nValue\nPatient Name\nMolly Barron\nDate of Service\n2026-09-29\nProvider\nDr. Mark Mcmahon\nFacility / NPI\nSmith-Ward Medical Center / 0573976915\nBilled Amount\n$2254.19\nPlan Type\nEmployer\nState\nNY\nServices Reviewed\nCPT Code\nDescription\nICD-10 Diagnosis\n76817\nUltrasound obstetric transvaginal\nO60.00\n99492\nProcedure\nO60.00\nReason for Denial\nDenial Reason: The facility where services were rendered is not an approved in-network facility.\nDenial Code (CARC/RARC): CO-242\nYour Right to Appeal\nYou have the right to appeal this decision. Under your plan and applicable law, you must\nsubmit a written appeal within 180 days of\nthe date of this notice. The deadline for submitting your internal appeal is:\n\ud83d\udcc5 Internal Appeal Deadline: 2027-05-08\n\ud83d\udccb External Independent Review available after internal appeal is exhausted.\nExternal review deadline: 2027-06-22\nTo submit an appeal, please send a written request to:\nBluePeak Health \u2014 Appeals Department\n712 Davis Square Suite 399, Lake Matthewfurt, SD 84662\nFax: 1-800-555-6628\nPlease include your member ID, claim number, and any supporting documentation\n(medical records, physician statements, clinical guidelines) with your appeal.\nNeed Help?\nIf you have questions about this denial or need assistance with your appeal, please\ncontact Member Services at 1-800-555-8482 or visit\nbluepeakhealth.example.com/appeals .\nYou may also contact your state insurance commissioner for assistance.\nSincerely,\nDr. Tracy Kim\nClinical Review Department\nBluePeak Health\nSYNTHETIC DATA \u2014 FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.\nThis document was generated with fictitious data and does not represent a real insurance\ndetermination. Claim ID: CLM-21DF5609 | Generated: 2026-11-09",
+  "ground_truth": {
+    "claim_id": "CLM-21DF5609",
+    "payer": "BluePeak Health",
+    "plan_type": "employer",
+    "state": "NY",
+    "service_date": "2026-09-29",
+    "denial_date": "2026-11-09",
+    "cpt_codes": [
+      "76817",
+      "99492"
+    ],
+    "icd10_codes": [
+      "O60.00"
+    ],
+    "billed_amount": "2254.19",
+    "denial_reason_text": "The facility where services were rendered is not an approved in-network facility.",
+    "denial_reason_code": "CO-242",
+    "category": "out_of_network",
+    "gold_section": "Section 6: Out-of-Network Coverage",
+    "gold_clause_ids": [
+      "e26c664b-5d12-485b-932f-5a3ce9563331"
+    ],
+    "has_coding_error": false,
+    "expected_deadline": "2027-05-08"
+  },
+  "pii_spans": [
+    "0573976915",
+    "78333 Karen Shoals Apt. 160, West Raven, WI 37248",
+    "Dr. Mark Mcmahon",
+    "MBR20918435",
+    "Molly Barron"
+  ]
+}
