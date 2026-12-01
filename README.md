@@ -2,6 +2,8 @@
 
 > **Multi-agent health-insurance appeal assistant** — turns a denied claim into a plain-language explanation, a cited appeal letter, deadline plan, and likelihood-of-success estimate. Built on IBM watsonx Orchestrate + watsonx.ai. All data is synthetic; no real PHI is ever used.
 
+**Live demo:** https://claimback-lovat.vercel.app/ (backend on Render's free tier — the first request after idle can take ~1 min)
+
 ---
 
 ## ⚠️ Demo disclaimer
@@ -426,7 +428,7 @@ orchestrate agents import -f orchestrate/agents/claimback_supervisor.yaml
 | **3** ✅ | Agents 6–8 (RAG, codes, deadlines); recall@5 and deadline metrics reported |
 | **4** ✅ | Orchestrate supervisor, collaborators, approval flow; `make orchestrate-import`; chat can create a case and fetch status |
 | **5** ✅ | Full pipeline → approved draft for a sample case |
-| 6 | Frontend on Vercel; trace view; evals in CI |
+| **6** ✅ | Frontend on Vercel; trace view; evals in CI |
 | **7** ✅ | Replay mode; rate limit; README with measured metrics; demo video |
 
 See [`SPEC.md`](SPEC.md) for full technical specification.
@@ -456,7 +458,7 @@ See [`SPEC.md`](SPEC.md) for full technical specification.
 
 4. **Update `ALLOWED_ORIGINS`** on the Render backend to include your Vercel domain:
    ```
-   ALLOWED_ORIGINS=https://claimback.vercel.app,http://localhost:3000
+   ALLOWED_ORIGINS=https://claimback-lovat.vercel.app,http://localhost:3000
    ```
 
 5. **Deploy** — Vercel will run `npm run build` automatically on every push to `main`.
