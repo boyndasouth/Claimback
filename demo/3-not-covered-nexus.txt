@@ -1,0 +1,72 @@
+Notice of Claim Denial — Nexus Health Partners
+Nexus Health Partners
+876 Jacob Lake, Garrettton, IL 35504
+Member Services: 1-800-555-5162
+Date: 2026-10-03
+Member ID: MBR78742967
+Claim #: CLM-001A9A8B
+Andrew Avila
+7109 Jennifer Inlet Apt. 861, Port Robin, NH 15897
+⚠ Notice of Claim Denial
+Dear Andrew Avila,
+We have reviewed the claim referenced above and have made a determination regarding
+coverage under your Nexus Flex HDHP plan. After careful review,
+we are unable to authorize payment for the services described below.
+Claim Summary
+Field
+Value
+Patient Name
+Andrew Avila
+Date of Service
+2026-08-22
+Provider
+Dr. Shannon Rivera
+Facility / NPI
+Simpson, Bates and Morales Medical Center / 8071545168
+Billed Amount
+$6777.69
+Plan Type
+Employer
+State
+IL
+Services Reviewed
+CPT Code
+Description
+ICD-10 Diagnosis
+73721
+MRI joint lower extremity without contrast
+M17.12
+0002U
+Procedure
+M17.12
+99500
+Procedure
+M17.12
+Reason for Denial
+Denial Reason: This service is specifically excluded from coverage under the member's benefit plan.
+Denial Code (CARC/RARC): CO-253
+Your Right to Appeal
+You have the right to appeal this decision. Under your plan and applicable law, you must
+submit a written appeal within 180 days of
+the date of this notice. The deadline for submitting your internal appeal is:
+📅 Internal Appeal Deadline: 2027-04-01
+📋 External Independent Review available after internal appeal is exhausted.
+External review deadline: 2027-05-16
+To submit an appeal, please send a written request to:
+Nexus Health Partners — Appeals Department
+4846 Baird Gardens, Arnoldfurt, ID 79062
+Fax: 1-800-555-2879
+Please include your member ID, claim number, and any supporting documentation
+(medical records, physician statements, clinical guidelines) with your appeal.
+Need Help?
+If you have questions about this denial or need assistance with your appeal, please
+contact Member Services at 1-800-555-4756 or visit
+nexushealthpartners.example.com/appeals .
+You may also contact your state insurance commissioner for assistance.
+Sincerely,
+Dr. Sherry Shields
+Clinical Review Department
+Nexus Health Partners
+SYNTHETIC DATA — FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.
+This document was generated with fictitious data and does not represent a real insurance
+determination. Claim ID: CLM-001A9A8B | Generated: 2026-10-03

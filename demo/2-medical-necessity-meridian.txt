@@ -1,0 +1,72 @@
+Notice of Claim Denial — Meridian Insurance Group
+Meridian Insurance Group
+826 James Course Suite 425, Randyfurt, CT 97007
+Member Services: 1-800-555-9851
+Date: 2026-08-25
+Member ID: MBR55983541
+Claim #: CLM-1CC464ED
+Sarah Gates
+915 Scott Canyon Apt. 824, South Jeffreybury, IA 30101
+⚠ Notice of Claim Denial
+Dear Sarah Gates,
+We have reviewed the claim referenced above and have made a determination regarding
+coverage under your Meridian Gold Exchange plan. After careful review,
+we are unable to authorize payment for the services described below.
+Claim Summary
+Field
+Value
+Patient Name
+Sarah Gates
+Date of Service
+2026-07-21
+Provider
+Dr. Christina Chase
+Facility / NPI
+Bell-Shaffer Medical Center / 5225013948
+Billed Amount
+$3908.01
+Plan Type
+Marketplace
+State
+CA
+Services Reviewed
+CPT Code
+Description
+ICD-10 Diagnosis
+92012
+Ophthalmological services established patient
+H52.13
+94010
+Procedure
+H52.13
+99343
+Procedure
+H52.13
+Reason for Denial
+Denial Reason: Clinical documentation does not support the medical necessity of the requested procedure.
+Denial Code (CARC/RARC): CO-57
+Your Right to Appeal
+You have the right to appeal this decision. Under your plan and applicable law, you must
+submit a written appeal within 180 days of
+the date of this notice. The deadline for submitting your internal appeal is:
+📅 Internal Appeal Deadline: 2027-02-21
+📋 External Independent Review available after internal appeal is exhausted.
+External review deadline: 2027-04-07
+To submit an appeal, please send a written request to:
+Meridian Insurance Group — Appeals Department
+04309 Massey Mall, South Jacob, NC 76640
+Fax: 1-800-555-9222
+Please include your member ID, claim number, and any supporting documentation
+(medical records, physician statements, clinical guidelines) with your appeal.
+Need Help?
+If you have questions about this denial or need assistance with your appeal, please
+contact Member Services at 1-800-555-1933 or visit
+meridianinsurancegroup.example.com/appeals .
+You may also contact your state insurance commissioner for assistance.
+Sincerely,
+Dr. Kenneth Barrera
+Clinical Review Department
+Meridian Insurance Group
+SYNTHETIC DATA — FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.
+This document was generated with fictitious data and does not represent a real insurance
+determination. Claim ID: CLM-1CC464ED | Generated: 2026-08-25

@@ -1,0 +1,69 @@
+Notice of Claim Denial — Nexus Health Partners
+Nexus Health Partners
+377 Albert Grove, Lake Branditon, CT 28166
+Member Services: 1-800-555-5332
+Date: 2026-02-08
+Member ID: MBR25223728
+Claim #: CLM-07D2FD4D
+Dylan Jordan
+9847 Sherman Rapids, Rogersmouth, MD 31905
+⚠ Notice of Claim Denial
+Dear Dylan Jordan,
+We have reviewed the claim referenced above and have made a determination regarding
+coverage under your Nexus Bronze Choice plan. After careful review,
+we are unable to authorize payment for the services described below.
+Claim Summary
+Field
+Value
+Patient Name
+Dylan Jordan
+Date of Service
+2026-01-03
+Provider
+Dr. Clayton Malone
+Facility / NPI
+Bird-Savage Medical Center / 7912141614
+Billed Amount
+$6403.83
+Plan Type
+Marketplace
+State
+FL
+Services Reviewed
+CPT Code
+Description
+ICD-10 Diagnosis
+73221
+MRI joint upper extremity without contrast
+M17.11
+99284
+Procedure
+M17.11
+Reason for Denial
+Denial Reason: Claim was received after the timely filing deadline.
+Denial Code (CARC/RARC): CO-180
+Your Right to Appeal
+You have the right to appeal this decision. Under your plan and applicable law, you must
+submit a written appeal within 365 days of
+the date of this notice. The deadline for submitting your internal appeal is:
+📅 Internal Appeal Deadline: 2027-02-08
+📋 External Independent Review available after internal appeal is exhausted.
+External review deadline: 2027-04-09
+To submit an appeal, please send a written request to:
+Nexus Health Partners — Appeals Department
+USCGC Gray, FPO AE 47166
+Fax: 1-800-555-1359
+Please include your member ID, claim number, and any supporting documentation
+(medical records, physician statements, clinical guidelines) with your appeal.
+Need Help?
+If you have questions about this denial or need assistance with your appeal, please
+contact Member Services at 1-800-555-4971 or visit
+nexushealthpartners.example.com/appeals .
+You may also contact your state insurance commissioner for assistance.
+Sincerely,
+Dr. Renee Smith
+Clinical Review Department
+Nexus Health Partners
+SYNTHETIC DATA — FOR DEMONSTRATION PURPOSES ONLY. NOT MEDICAL OR LEGAL ADVICE.
+This document was generated with fictitious data and does not represent a real insurance
+determination. Claim ID: CLM-07D2FD4D | Generated: 2026-02-08
