@@ -30,10 +30,10 @@ export default function ArchitecturePage() {
    │              │               │              │
    ▼              ▼               ▼              ▼
 watsonx.ai   watsonx          Postgres +     Langfuse /
-(Granite,    Orchestrate      pgvector       OpenTelemetry
- Guardian,   (supervisor,     (Supabase/Neon)
- embeddings, collaborators,
- extraction) flows)`}
+(Granite 4,  Orchestrate      pgvector       OpenTelemetry
+ gpt-oss,    (supervisor,     (Supabase/Neon)
+ Llama 3.3,  collaborators,
+ embeddings) flows)`}
         </pre>
       </div>
 
@@ -66,8 +66,9 @@ watsonx.ai   watsonx          Postgres +     Langfuse /
               layer: "AI platform",
               items: [
                 "IBM watsonx.ai",
-                "Granite 3 (routing + writing)",
-                "Granite Guardian (groundedness)",
+                "Granite 4 (extraction, classification, redaction)",
+                "gpt-oss-120b (appeal writing)",
+                "Llama 3.3 70B (groundedness judge)",
                 "Granite embeddings (768-dim)",
               ],
             },
@@ -132,8 +133,8 @@ watsonx.ai   watsonx          Postgres +     Langfuse /
             { n: 7, name: "Code Validator", desc: "Deterministic Python rules over CPT/ICD-10 tables → CodeIssue[]" },
             { n: 8, name: "Regulation & Deadline", desc: "RAG over state rules + date math → AppealPlan with deadlines" },
             { n: 9, name: "Evidence Builder", desc: "Granite → EvidenceChecklist from policy clauses + code issues" },
-            { n: 10, name: "Appeal Writer", desc: "Granite (writing tier) → AppealDraft with inline [S#] citations" },
-            { n: 11, name: "Groundedness Checker", desc: "Granite Guardian → GroundingReport; triggers rewrite loop (max 2×)" },
+            { n: 10, name: "Appeal Writer", desc: "gpt-oss-120b on watsonx.ai (drafting tier) → AppealDraft with inline [S#] citations" },
+            { n: 11, name: "Groundedness Checker", desc: "Llama 3.3 70B judge, a different model family from the writer → GroundingReport; triggers rewrite loop (max 2×)" },
             { n: 12, name: "Success Scorer", desc: "LightGBM + Granite explanation → SuccessEstimate probability" },
             { n: 13, name: "Follow-up Tracker", desc: "Orchestrate flow → reminders, deadline escalation" },
           ].map(({ n, name, desc }) => (

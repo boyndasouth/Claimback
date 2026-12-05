@@ -187,7 +187,7 @@ export default function DraftPage({ params }: PageProps) {
       {flaggedSpans.length > 0 && (
         <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-3 text-sm text-amber-800">
           <strong>{flaggedSpans.length} sentence(s)</strong> were flagged by
-          Granite Guardian as insufficiently grounded. They are highlighted in
+          the groundedness checker as insufficiently grounded. They are highlighted in
           the draft below. Edit the text and click &ldquo;Save &amp; Re-verify&rdquo; to
           resolve.
         </div>

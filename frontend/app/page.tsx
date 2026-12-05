@@ -89,7 +89,7 @@ export default function HomePage() {
             {
               n: "3",
               title: "Review a grounded appeal draft",
-              desc: "Every sentence links to a source citation. Granite Guardian verifies groundedness before you see it.",
+              desc: "Every sentence links to a source citation. A separate checker model verifies groundedness before you see it.",
             },
             {
               n: "4",

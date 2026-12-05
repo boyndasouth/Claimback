@@ -328,7 +328,7 @@
           "grounding_passed": {
             "type": "boolean",
             "nullable": true,
-            "description": "Whether the draft passed Granite Guardian groundedness checking"
+            "description": "Whether the draft passed the groundedness check"
           }
         }
       },

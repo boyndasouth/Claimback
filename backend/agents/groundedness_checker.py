@@ -1,6 +1,6 @@
 """Agent 11 — Groundedness Checker (§5, §5.2).
 
-Uses the Granite Guardian model tier to verify that every sentence in the
+Uses the ``guardian`` model tier (an LLM judge; see config/models.yaml) to verify that every sentence in the
 appeal draft is grounded in a cited source.  Returns a
 :class:`~app.models.GroundingReport` whose ``passed`` flag drives the
 Writer ⇄ Guardian self-correction loop.
